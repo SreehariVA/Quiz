@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC GK Practice Set: 50 High-Level Questions</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for class-based Dark Mode and Inter font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom scrollbar for a refined study UI */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    /* Smooth card highlight animation when jumping from palette */
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    .jump-highlight {
+      animation: pulse-ring 1.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header / Control Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+      <!-- Row 1: Title, Mode, Theme, Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight truncate">RRB NTPC GK Practice Set</h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">50 High-Level Questions • Progress Auto-Saved</p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700">
+            <button id="modePracticeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all" title="Instant feedback after selecting an option">
+              Practice
+            </button>
+            <button id="modeExamBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all" title="Submit all answers at the end to see results">
+              Exam
+            </button>
+          </div>
+
+          <!-- Optional Timer Widget -->
+          <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-1 text-xs font-mono">
+            <span id="timerDisplay" class="font-semibold text-slate-700 dark:text-slate-200 w-12 text-center">00:00</span>
+            <button id="timerToggleBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Start / Pause Timer" aria-label="Start or pause timer">
+              <svg id="timerPlayIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="timerPauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="timerResetBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Reset Timer" aria-label="Reset timer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+
+          <!-- Dark/Light Theme Toggle -->
+          <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Toggle dark/light mode" aria-label="Toggle dark mode">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Mobile Palette Drawer Button -->
+          <button id="openPaletteBtn" type="button" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span class="hidden sm:inline">Palette</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Progress Bar, Score Badge, Submit & Reset Buttons -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+          <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="progressText" class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">0 / 50 Answered</span>
+          <span id="liveScoreBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 whitespace-nowrap">
+            Score: 0 / 50
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="submitBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            Submit &amp; Grade
+          </button>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+    <!-- Left Column: Filters + Questions List -->
+    <main class="flex-1 min-w-0">
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar" role="tablist" aria-label="Filter questions by category">
+        <!-- Injected by JavaScript -->
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4">
+        <!-- Injected by JavaScript -->
+      </div>
+    </main>
+
+    <!-- Right Column: Desktop Quick Jump Palette Sidebar -->
+    <aside class="hidden lg:block w-72 shrink-0">
+      <div class="sticky top-[132px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">Question Palette</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Quick Jump</span>
+        </div>
+        <div id="desktopPaletteGrid" class="grid grid-cols-5 gap-1.5">
+          <!-- Injected by JavaScript -->
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-y-2 gap-x-2 text-[11px] text-slate-600 dark:text-slate-400">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span>Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600 inline-block"></span>Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>Wrong</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Palette Drawer Modal -->
+  <div id="mobilePaletteModal" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Question Palette">
+    <div id="mobilePaletteBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 shadow-2xl p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold">Question Palette (1–50)</h2>
+        <button id="closePaletteBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Close palette">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobilePaletteGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto py-1">
+        <!-- Injected by JavaScript -->
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unanswered</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Answered</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Correct</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Wrong</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Summary Modal -->
+  <div id="resultsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
+    <div id="resultsBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h2 id="resultsModalTitle" class="text-lg sm:text-xl font-extrabold">Results Summary</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">RRB NTPC GK Practice Set • Performance Breakdown</p>
+        </div>
+        <button id="closeResultsBtn" type="button" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500" aria-label="Close results">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-brand-50 dark:bg-brand-600/15 border border-brand-100 dark:border-brand-500/30 p-3.5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-100">Total Score</p>
+            <p id="resScore" class="text-2xl font-extrabold text-brand-700 dark:text-white mt-1">0/50</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 p-3.5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Accuracy</p>
+            <p id="resAccuracy" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">0%</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 dark:bg-rose-900/20 border border-rose-100 dark:border-rose-800 p-3.5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300">Wrong</p>
+            <p id="resWrong" class="text-2xl font-extrabold text-rose-700 dark:text-rose-300 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3.5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Unanswered</p>
+            <p id="resUnanswered" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Category-wise Breakdown -->
+        <div>
+          <h3 class="text-sm font-bold mb-3">Category-wise Breakdown</h3>
+          <div id="categoryBreakdownList" class="space-y-3">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-wrap items-center justify-end gap-2">
+        <button id="reviewAnswersBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">
+          Review Answers
+        </button>
+        <button id="modalResetBtn" type="button" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition">
+          Reset &amp; Retake
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirmResetTitle">
+    <div id="confirmResetBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <h3 id="confirmResetTitle" class="text-base font-bold">Reset all progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">This will clear all your selected answers, score, and timer. This action cannot be undone.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 mt-8">
+    RRB NTPC GK Practice Set • 50 High-Level Questions
+  </footer>
+
+  <script>
+    // Complete dataset of 50 questions with exact options, timestamps, categories, and answer key
+    const QUESTIONS = [
+      // Geography & Environment (Q1-Q20)
+      { id: 1, category: "Geography & Environment", timestamp: "03:12, 05:37", question: "Which vegetation type represents the largest forest cover in India and is commonly referred to as monsoon forest?", options: { A: "Tropical Evergreen Forest", B: "Tropical Deciduous Forest", C: "Littoral and Swamp Forest", D: "Montane Wet Temperate Forest" }, answer: "B" },
+      { id: 2, category: "Geography & Environment", timestamp: "06:21, 06:38", question: "Which characteristic feature is specifically associated with mangrove vegetation in tidal and swampy regions?", options: { A: "Pneumatophores or breathing roots", B: "Needle-shaped resinous leaves", C: "Deep taproots exceeding 30 meters", D: "Thick waxy cuticles without stomata" }, answer: "A" },
+      { id: 3, category: "Geography & Environment", timestamp: "07:36, 07:53", question: "In the altitudinal zonation of the Himalayas, which forest type typically appears near the foothills before higher montane belts?", options: { A: "Alpine meadows", B: "Tundra lichen mats", C: "Tropical deciduous forests", D: "Sub-alpine birch groves" }, answer: "C" },
+      { id: 4, category: "Geography & Environment", timestamp: "09:57, 10:02", question: "Thorny forests and scrubs in India generally thrive in areas receiving less than what approximate annual rainfall?", options: { A: "50 cm", B: "150 cm", C: "200 cm", D: "250 cm" }, answer: "A" },
+      { id: 5, category: "Geography & Environment", timestamp: "20:01, 21:00", question: "Ground-level ozone and peroxyacetyl nitrate (PAN) are classified as which type of air pollutant?", options: { A: "Primary particulate pollutants", B: "Secondary photochemical pollutants", C: "Inert noble gas pollutants", D: "Primary sulfur pollutants" }, answer: "B" },
+      { id: 6, category: "Geography & Environment", timestamp: "37:28, 37:42", question: "Western disturbances that bring winter rainfall to northwestern India originate primarily over which water body?", options: { A: "Bay of Bengal", B: "Mediterranean Sea", C: "Red Sea", D: "Persian Gulf" }, answer: "B" },
+      { id: 7, category: "Geography & Environment", timestamp: "39:20, 39:25", question: "Winter rainfall from western disturbances is especially beneficial for which cropping season in northern India?", options: { A: "Kharif crops", B: "Zaid crops", C: "Rabi crops", D: "Plantation crops" }, answer: "C" },
+      { id: 8, category: "Geography & Environment", timestamp: "45:02, 48:07", question: "The Mid-Atlantic Ridge and the East African Rift System are primarily associated with which type of tectonic plate boundary?", options: { A: "Convergent boundary", B: "Divergent boundary", C: "Transform boundary", D: "Passive continental margin" }, answer: "B" },
+      { id: 9, category: "Geography & Environment", timestamp: "45:44, 45:52", question: "Which layer beneath the lithosphere allows tectonic plates to slide due to its mechanically weak, ductile nature?", options: { A: "Inner core", B: "Asthenosphere", C: "Mesosphere", D: "Troposphere" }, answer: "B" },
+      { id: 10, category: "Geography & Environment", timestamp: "47:16, 47:45", question: "Why does oceanic crust typically subduct beneath continental crust at a convergent boundary?", options: { A: "Oceanic crust is thicker and lighter", B: "Oceanic crust is denser basaltic rock", C: "Continental crust has higher iron content", D: "Continental crust is always submerged" }, answer: "B" },
+      { id: 11, category: "Geography & Environment", timestamp: "55:27, 56:58", question: "Which of the following is the finest quality iron ore, often containing up to around 70% iron and strong magnetic properties?", options: { A: "Limonite", B: "Siderite", C: "Magnetite", D: "Laterite" }, answer: "C" },
+      { id: 12, category: "Geography & Environment", timestamp: "58:25, 58:58", question: "In India, where are major magnetite iron ore deposits notably concentrated among the given regions?", options: { A: "Karnataka", B: "Rajasthan", C: "Punjab", D: "Gujarat" }, answer: "A" },
+      { id: 13, category: "Geography & Environment", timestamp: "59:26, 59:41", question: "A high Biochemical Oxygen Demand (BOD) value in an aquatic ecosystem typically indicates what condition?", options: { A: "Very high dissolved oxygen levels", B: "Heavy organic pollution and oxygen depletion", C: "Complete absence of microorganisms", D: "High salinity without organic waste" }, answer: "B" },
+      { id: 14, category: "Geography & Environment", timestamp: "59:51, 1:00:10", question: "Which phenomenon occurs when excess nutrients like nitrates and phosphates trigger dense algae growth in water bodies?", options: { A: "Eutrophication", B: "Desertification", C: "Salinization", D: "Laterization" }, answer: "A" },
+      { id: 15, category: "Geography & Environment", timestamp: "1:30:13, 1:30:20", question: "Which glacier in Uttarakhand is associated with the origin of the Gori Ganga river?", options: { A: "Milam Glacier", B: "Siachen Glacier", C: "Zemu Glacier", D: "Pindari Glacier" }, answer: "A" },
+      { id: 16, category: "Geography & Environment", timestamp: "1:30:36, 1:30:55", question: "The Chandra and Bhaga rivers merge to form the Chenab river at which location in Himachal Pradesh?", options: { A: "Tandi", B: "Joshimath", C: "Rudraprayag", D: "Devprayag" }, answer: "A" },
+      { id: 17, category: "Geography & Environment", timestamp: "1:31:54, 1:32:05", question: "Which river originates from the Chorabari Glacier and meets the Alaknanda at Rudraprayag?", options: { A: "Mandakini", B: "Kosi", C: "Teesta", D: "Subansiri" }, answer: "A" },
+      { id: 18, category: "Geography & Environment", timestamp: "1:24:50, 1:25:15", question: "World Wetlands Day is observed annually on which date?", options: { A: "February 2", B: "March 22", C: "April 22", D: "June 5" }, answer: "A" },
+      { id: 19, category: "Geography & Environment", timestamp: "1:11:12, 1:11:27", question: "According to UN demographic estimates discussed in the session, which continent has the highest population density?", options: { A: "Africa", B: "Europe", C: "Asia", D: "South America" }, answer: "C" },
+      { id: 20, category: "Geography & Environment", timestamp: "1:11:42, 1:11:58", question: "Mount Kilimanjaro, the highest peak in Africa, is located in which country?", options: { A: "Kenya", B: "Tanzania", C: "Ethiopia", D: "Uganda" }, answer: "B" },
+
+      // Economics (Q21-Q28)
+      { id: 21, category: "Economics", timestamp: "11:39, 12:07", question: "Which economic phenomenon describes rising government borrowing driving up interest rates and reducing private investment?", options: { A: "Crowding out effect", B: "Multiplier effect", C: "Liquidity trap", D: "Demonstration effect" }, answer: "A" },
+      { id: 22, category: "Economics", timestamp: "13:41, 15:51", question: "When an economy experiences very low interest rates and sluggish aggregate demand where people hoard cash rather than spend or invest, it is called a:", options: { A: "Liquidity trap", B: "Cost-push inflation", C: "Stagflation boom", D: "Fiscal surplus" }, answer: "A" },
+      { id: 23, category: "Economics", timestamp: "15:29, 15:43", question: "The idea that increased individual saving during an economic downturn can reduce overall aggregate demand and income is known as the:", options: { A: "Paradox of thrift", B: "Law of diminishing returns", C: "Phillips curve", D: "Say's law" }, answer: "A" },
+      { id: 24, category: "Economics", timestamp: "1:01:55, 1:05:53", question: "Under the New Industrial Policy of July 1991, the number of industries reserved exclusively for the public sector was reduced from 17 to:", options: { A: "8", B: "12", C: "5", D: "3" }, answer: "A" },
+      { id: 25, category: "Economics", timestamp: "1:23:04, 1:23:25", question: "Which committee's recommendations led to the establishment of NABARD in 1982?", options: { A: "B. Sivaraman Committee", B: "Narasimham Committee", C: "Kelkar Committee", D: "Rangarajan Committee" }, answer: "A" },
+      { id: 26, category: "Economics", timestamp: "1:23:15, 1:23:50", question: "In what year did NABARD launch the Self-Help Group (SHG) Bank Linkage Programme?", options: { A: "1992", B: "1982", C: "1975", D: "1969" }, answer: "A" },
+      { id: 27, category: "Economics", timestamp: "1:24:02, 1:24:18", question: "Under the PM Surya Ghar: Muft Bijli Yojana, eligible households can receive free electricity up to how many units per month?", options: { A: "300 units", B: "100 units", C: "200 units", D: "500 units" }, answer: "A" },
+      { id: 28, category: "Economics", timestamp: "1:24:25, 1:24:30", question: "Which ministry is the nodal ministry for implementing the PM Surya Ghar: Muft Bijli Yojana?", options: { A: "Ministry of New and Renewable Energy", B: "Ministry of Rural Development", C: "Ministry of Finance", D: "Ministry of MSME" }, answer: "A" },
+
+      // Indian Polity & Constitution (Q29-Q35)
+      { id: 29, category: "Indian Polity & Constitution", timestamp: "24:18, 24:32", question: "Which part of the Indian Constitution contains the Directive Principles of State Policy (DPSP)?", options: { A: "Part III", B: "Part IV", C: "Part V", D: "Part IX" }, answer: "B" },
+      { id: 30, category: "Indian Polity & Constitution", timestamp: "24:18, 27:03", question: "Which article of the Indian Constitution directs the state to make provision for securing just and humane conditions of work and maternity relief?", options: { A: "Article 40", B: "Article 41", C: "Article 42", D: "Article 45" }, answer: "C" },
+      { id: 31, category: "Indian Polity & Constitution", timestamp: "27:50, 28:06", question: "Which constitutional amendment modified Article 45 to focus on early childhood care and education for children below six years?", options: { A: "42nd Amendment Act, 1976", B: "44th Amendment Act, 1978", C: "73rd Amendment Act, 1992", D: "86th Amendment Act, 2002" }, answer: "D" },
+      { id: 32, category: "Indian Polity & Constitution", timestamp: "50:27, 50:34", question: "Panchayati Raj institutions are covered under which part and schedule of the Indian Constitution?", options: { A: "Part IX and Eleventh Schedule", B: "Part IXA and Twelfth Schedule", C: "Part VIII and Tenth Schedule", D: "Part X and Fifth Schedule" }, answer: "A" },
+      { id: 33, category: "Indian Polity & Constitution", timestamp: "50:56, 51:01", question: "The three-tier Panchayati Raj system in India was recommended by which committee?", options: { A: "Balwant Rai Mehta Committee", B: "Ashok Mehta Committee", C: "Sarkaria Commission", D: "Verma Committee" }, answer: "A" },
+      { id: 34, category: "Indian Polity & Constitution", timestamp: "50:27, 53:34", question: "If a Panchayat is dissolved before completing its normal five-year term, for what duration does a newly constituted Panchayat generally continue?", options: { A: "A fresh full five-year term", B: "Only for the remainder of the period", C: "Two years fixed", D: "Until the next general election" }, answer: "B" },
+      { id: 35, category: "Indian Polity & Constitution", timestamp: "1:08:35, 1:09:20", question: "Article 239AA of the Indian Constitution deals with special provisions regarding which territory?", options: { A: "National Capital Territory of Delhi", B: "Puducherry", C: "Chandigarh", D: "Ladakh" }, answer: "A" },
+
+      // History & Culture (Q36-Q45)
+      { id: 36, category: "History & Culture", timestamp: "21:50, 23:42", question: "Which Portuguese governor captured Goa from the Sultan of Bijapur in 1510?", options: { A: "Francisco de Almeida", B: "Afonso de Albuquerque", C: "Nino da Cunha", D: "Pedro Alvares Cabral" }, answer: "B" },
+      { id: 37, category: "History & Culture", timestamp: "33:00, 34:37", question: "Who led the 1857 revolt in Faizabad and was famously known as Danka Shah?", options: { A: "Kunwar Singh", B: "Maulvi Ahmadullah Shah", C: "Khan Bahadur Khan", D: "Bakht Khan" }, answer: "B" },
+      { id: 38, category: "History & Culture", timestamp: "39:54, 40:25", question: "Which British officer led the forces that recaptured Jhansi in 1858 and praised Rani Lakshmibai?", options: { A: "Sir Hugh Rose", B: "Colin Campbell", C: "John Nicholson", D: "Henry Lawrence" }, answer: "A" },
+      { id: 39, category: "History & Culture", timestamp: "41:59, 42:06", question: "The Aihole Prashasti praising Pulakeshin II was composed in Sanskrit by which poet?", options: { A: "Harishena", B: "Ravikirti", C: "Banabhatta", D: "Kalidasa" }, answer: "B" },
+      { id: 40, category: "History & Culture", timestamp: "42:41, 42:45", question: "Pulakeshin II defeated the Chalukya-harsha southward advance along which river?", options: { A: "Narmada", B: "Godavari", C: "Krishna", D: "Kaveri" }, answer: "A" },
+      { id: 41, category: "History & Culture", timestamp: "1:32:29, 1:32:44", question: "Dantidurga founded the Rashtrakuta Empire in the mid-eighth century CE after overthrowing which ruler?", options: { A: "Kirtivarman II", B: "Pulakeshin I", C: "Mahendravarman I", D: "Simhavishnu" }, answer: "A" },
+      { id: 42, category: "History & Culture", timestamp: "1:14:47, 1:14:58", question: "Who was the court poet who composed the Prayag Prashasti (Allahabad Pillar Inscription) for Samudragupta?", options: { A: "Harishena", B: "Ravikirti", C: "Vishakhadatta", D: "Aryabhata" }, answer: "A" },
+      { id: 43, category: "History & Culture", timestamp: "1:12:24, 1:13:14", question: "Which Gupta ruler is credited in the Bhitari pillar inscription with repelling Hun invasions?", options: { A: "Chandragupta I", B: "Skandagupta", C: "Kumaragupta I", D: "Samudragupta" }, answer: "B" },
+      { id: 44, category: "History & Culture", timestamp: "1:16:37, 1:16:50", question: "Bijak is a famous compilation of verses attributed to which saint-poet?", options: { A: "Kabir", B: "Tulsidas", C: "Surdas", D: "Mirabai" }, answer: "A" },
+      { id: 45, category: "History & Culture", timestamp: "1:21:18, 1:22:57", question: "Which revolutionary died in Lahore Central Jail in September 1929 after a 63-day hunger strike for prisoners' rights?", options: { A: "Jatin Das (Jatindra Nath Das)", B: "Sukhdev", C: "Rajguru", D: "Bhagat Singh" }, answer: "A" },
+
+      // Science & Current Affairs (Q46-Q50)
+      { id: 46, category: "Science & Current Affairs", timestamp: "1:09:37, 1:10:12", question: "Which nitrogenous base is present in RNA in place of thymine found in DNA?", options: { A: "Uracil", B: "Guanine", C: "Adenine", D: "Cytosine" }, answer: "A" },
+      { id: 47, category: "Science & Current Affairs", timestamp: "1:10:32, 1:11:02", question: "During DNA replication, which enzyme joins Okazaki fragments or seals nicks in the sugar-phosphate backbone?", options: { A: "Helicase", B: "DNA Ligase", C: "Primase", D: "Topoisomerase" }, answer: "B" },
+      { id: 48, category: "Science & Current Affairs", timestamp: "1:18:07, 1:19:07", question: "In green plants during photosynthesis, molecular oxygen is released primarily due to the photolysis of which molecule?", options: { A: "Water (H2O)", B: "Carbon dioxide (CO2)", C: "Glucose (C6H12O6)", D: "Ribulose bisphosphate" }, answer: "A" },
+      { id: 49, category: "Science & Current Affairs", timestamp: "54:13, 54:55", question: "In a thermodynamic system that exchanges energy with its surroundings but does not allow transfer of matter, it is called a:", options: { A: "Closed system", B: "Open system", C: "Isolated system", D: "Isothermal process" }, answer: "A" },
+      { id: 50, category: "Science & Current Affairs", timestamp: "1:26:21, 1:27:14", question: "In nuclear reactors such as Kudankulam, heavy water (deuterium oxide) is commonly used as both a coolant and a:", options: { A: "Moderator", B: "Control rod", C: "Fuel enrichment agent", D: "Radiation shield" }, answer: "A" }
+    ];
+
+    const CATEGORIES = [
+      { id: "All", label: "All (50)" },
+      { id: "Geography & Environment", label: "Geography & Environment (20)" },
+      { id: "Economics", label: "Economics (8)" },
+      { id: "Indian Polity & Constitution", label: "Indian Polity & Constitution (7)" },
+      { id: "History & Culture", label: "History & Culture (10)" },
+      { id: "Science & Current Affairs", label: "Science & Current Affairs (5)" }
+    ];
+
+    const STORAGE_KEY = "rrb_ntpc_gk_50_state_v1";
+
+    // Application State
+    let state = {
+      answers: {},       // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      mode: "practice",  // 'practice' | 'exam'
+      submitted: false,
+      activeCategory: "All",
+      theme: "light",
+      elapsedSeconds: 0
+    };
+
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    // Load saved state safely from localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          state.theme = "dark";
+        }
+      } catch (err) {
+        console.warn("Could not load state from localStorage:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Could not save state to localStorage:", err);
+      }
+    }
+
+    // Apply dark/light mode class
+    function applyTheme() {
+      if (state.theme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    // Format seconds as MM:SS or HH:MM:SS
+    function formatTime(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+      const playIcon = document.getElementById("timerPlayIcon");
+      const pauseIcon = document.getElementById("timerPauseIcon");
+      if (isTimerRunning) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+      } else {
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+      }
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      } else {
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+          state.elapsedSeconds += 1;
+          document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      state.elapsedSeconds = 0;
+      saveState();
+      updateTimerUI();
+    }
+
+    // Calculate score metrics
+    function computeStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      const byCategory = {};
+
+      QUESTIONS.forEach((q) => {
+        if (!byCategory[q.category]) {
+          byCategory[q.category] = { total: 0, answered: 0, correct: 0, wrong: 0 };
+        }
+        byCategory[q.category].total += 1;
+        const userAns = state.answers[q.id];
+        if (userAns) {
+          answered += 1;
+          byCategory[q.category].answered += 1;
+          if (userAns === q.answer) {
+            correct += 1;
+            byCategory[q.category].correct += 1;
+          } else {
+            wrong += 1;
+            byCategory[q.category].wrong += 1;
+          }
+        }
+      });
+
+      const unanswered = QUESTIONS.length - answered;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { total: QUESTIONS.length, answered, correct, wrong, unanswered, accuracy, byCategory };
+    }
+
+    // Render Mode Buttons
+    function renderModeButtons() {
+      const pBtn = document.getElementById("modePracticeBtn");
+      const eBtn = document.getElementById("modeExamBtn");
+      const activeCls = "bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm";
+      const inactiveCls = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+
+      pBtn.className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.mode === "practice" ? activeCls : inactiveCls}`;
+      eBtn.className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.mode === "exam" ? activeCls : inactiveCls}`;
+    }
+
+    // Render Category Filter Pills
+    function renderCategoryFilters() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            role="tab"
+            aria-selected="${active}"
+            class="cat-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition-all shrink-0 ${
+              active
+                ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-slate-600'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.cat;
+          saveState();
+          renderCategoryFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    // Render Progress Bar and Live Score Badge
+    function renderHeaderStats() {
+      const stats = computeStats();
+      const pct = Math.round((stats.answered / stats.total) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${stats.answered} / ${stats.total} Answered`;
+
+      const scoreBadge = document.getElementById("liveScoreBadge");
+      const showScore = state.submitted || (state.mode === "practice" && stats.answered > 0);
+      if (showScore) {
+        scoreBadge.classList.remove("hidden");
+        scoreBadge.textContent = `Score: ${stats.correct} / ${stats.total}`;
+      } else {
+        scoreBadge.classList.add("hidden");
+      }
+    }
+
+    // Render Questions List
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const filtered = state.activeCategory === "All"
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.category === state.activeCategory);
+
+      container.innerHTML = filtered.map((q) => {
+        const userAns = state.answers[q.id];
+        const reveal = state.submitted || (state.mode === "practice" && Boolean(userAns));
+        const isCorrect = userAns === q.answer;
+
+        const optionsHtml = Object.entries(q.options).map(([key, text]) => {
+          const selected = userAns === key;
+          const isKeyCorrect = key === q.answer;
+
+          let rowStyle = "bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80 hover:border-brand-400 dark:hover:border-brand-500";
+          let badgeStyle = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+          let statusIcon = "";
+
+          if (!reveal && selected) {
+            rowStyle = "bg-brand-50 dark:bg-brand-600/15 border-brand-500 ring-1 ring-brand-500";
+            badgeStyle = "bg-brand-600 text-white border-brand-600";
+          } else if (reveal) {
+            if (isKeyCorrect) {
+              rowStyle = "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 ring-1 ring-emerald-500/40";
+              badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+              statusIcon = `<svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+            } else if (selected && !isKeyCorrect) {
+              rowStyle = "bg-rose-50 dark:bg-rose-950/50 border-rose-500 ring-1 ring-rose-500/40";
+              badgeStyle = "bg-rose-600 text-white border-rose-600";
+              statusIcon = `<svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              data-qid="${q.id}"
+              data-opt="${key}"
+              class="option-btn w-full text-left flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border transition-all duration-150 ${rowStyle}"
+              aria-pressed="${selected}"
+            >
+              <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${badgeStyle}">
+                ${key}
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] leading-snug text-slate-800 dark:text-slate-100">${text}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join("");
+
+        let feedbackPill = "";
+        if (reveal && userAns) {
+          feedbackPill = isCorrect
+            ? `<span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/40 px-2.5 py-0.5 rounded-full">Correct</span>`
+            : `<span class="text-xs font-bold text-rose-700 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/40 px-2.5 py-0.5 rounded-full">Incorrect • Answer: ${q.answer}</span>`;
+        } else if (reveal && !userAns) {
+          feedbackPill = `<span class="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-full">Unanswered • Answer: ${q.answer}</span>`;
+        }
+
+        return `
+          <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6 scroll-mt-36 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold">
+                  Q${q.id}
+                </span>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-600/15 text-brand-700 dark:text-brand-100 border border-brand-100 dark:border-brand-500/20">
+                  ${q.category}
+                </span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  ${q.timestamp}
+                </span>
+              </div>
+              ${feedbackPill}
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-semibold leading-relaxed text-slate-900 dark:text-slate-100 mb-4">
+              ${q.question}
+            </h3>
+
+            <div class="grid grid-cols-1 gap-2.5">
+              ${optionsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.qid);
+          const opt = btn.dataset.opt;
+          handleSelectOption(qid, opt);
+        });
+      });
+    }
+
+    function handleSelectOption(qid, opt) {
+      // Prevent changing answers after final submission
+      if (state.submitted) return;
+      state.answers[qid] = opt;
+      saveState();
+      renderHeaderStats();
+      renderQuestions();
+      renderPalettes();
+    }
+
+    // Render Desktop & Mobile Quick Jump Palettes
+    function renderPalettes() {
+      const html = QUESTIONS.map((q) => {
+        const userAns = state.answers[q.id];
+        const reveal = state.submitted || (state.mode === "practice" && Boolean(userAns));
+        let cls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-brand-400";
+
+        if (userAns && !reveal) {
+          cls = "bg-brand-600 text-white border-brand-600";
+        } else if (reveal && userAns) {
+          cls = userAns === q.answer
+            ? "bg-emerald-500 text-white border-emerald-500"
+            : "bg-rose-500 text-white border-rose-500";
+        }
+
+        return `
+          <button
+            type="button"
+            data-jump="${q.id}"
+            class="palette-btn h-9 rounded-lg border text-xs font-bold transition-transform active:scale-95 ${cls}"
+            title="Jump to Question ${q.id}"
+          >
+            ${q.id}
+          </button>
+        `;
+      }).join("");
+
+      const desktopGrid = document.getElementById("desktopPaletteGrid");
+      const mobileGrid = document.getElementById("mobilePaletteGrid");
+      desktopGrid.innerHTML = html;
+      mobileGrid.innerHTML = html;
+
+      document.querySelectorAll(".palette-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.jump);
+          jumpToQuestion(qid);
+        });
+      });
+    }
+
+    function jumpToQuestion(qid) {
+      const q = QUESTIONS.find((item) => item.id === qid);
+      if (!q) return;
+
+      // Close mobile drawer if open
+      document.getElementById("mobilePaletteModal").classList.add("hidden");
+
+      // Switch to 'All' if filtered out
+      if (state.activeCategory !== "All" && state.activeCategory !== q.category) {
+        state.activeCategory = "All";
+        saveState();
+        renderCategoryFilters();
+        renderQuestions();
+      }
+
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`q-card-${qid}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.remove("jump-highlight");
+          void el.offsetWidth;
+          el.classList.add("jump-highlight");
+        }
+      });
+    }
+
+    // Open Results Summary Modal
+    function openResultsModal() {
+      const stats = computeStats();
+      document.getElementById("resScore").textContent = `${stats.correct}/${stats.total}`;
+      document.getElementById("resAccuracy").textContent = `${stats.accuracy}%`;
+      document.getElementById("resWrong").textContent = `${stats.wrong}`;
+      document.getElementById("resUnanswered").textContent = `${stats.unanswered}`;
+
+      const list = document.getElementById("categoryBreakdownList");
+      list.innerHTML = Object.entries(stats.byCategory).map(([cat, data]) => {
+        const pct = Math.round((data.correct / data.total) * 100);
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50/50 dark:bg-slate-800/30">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5">
+              <span>${cat}</span>
+              <span class="font-mono text-slate-600 dark:text-slate-300">${data.correct} / ${data.total} (${pct}%)</span>
+            </div>
+            <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+            </div>
+            <div class="mt-1.5 flex gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="text-emerald-600 dark:text-emerald-400 font-medium">Correct: ${data.correct}</span>
+              <span class="text-rose-600 dark:text-rose-400 font-medium">Wrong: ${data.wrong}</span>
+              <span>Unanswered: ${data.total - data.answered}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("resultsModal").classList.remove("hidden");
+    }
+
+    function submitQuiz() {
+      state.submitted = true;
+      if (isTimerRunning) toggleTimer();
+      saveState();
+      renderHeaderStats();
+      renderQuestions();
+      renderPalettes();
+      openResultsModal();
+    }
+
+    function performReset() {
+      state.answers = {};
+      state.submitted = false;
+      state.elapsedSeconds = 0;
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      saveState();
+      updateTimerUI();
+      renderHeaderStats();
+      renderQuestions();
+      renderPalettes();
+      document.getElementById("confirmResetModal").classList.add("hidden");
+      document.getElementById("resultsModal").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Wire up global UI events
+    function bindEvents() {
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById("modePracticeBtn").addEventListener("click", () => {
+        state.mode = "practice";
+        saveState();
+        renderModeButtons();
+        renderHeaderStats();
+        renderQuestions();
+        renderPalettes();
+      });
+
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        state.mode = "exam";
+        saveState();
+        renderModeButtons();
+        renderHeaderStats();
+        renderQuestions();
+        renderPalettes();
+      });
+
+      document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
+      document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+
+      document.getElementById("submitBtn").addEventListener("click", submitQuiz);
+
+      // Mobile palette drawer controls
+      document.getElementById("openPaletteBtn").addEventListener("click", () => {
+        document.getElementById("mobilePaletteModal").classList.remove("hidden");
+      });
+      document.getElementById("closePaletteBtn").addEventListener("click", () => {
+        document.getElementById("mobilePaletteModal").classList.add("hidden");
+      });
+      document.getElementById("mobilePaletteBackdrop").addEventListener("click", () => {
+        document.getElementById("mobilePaletteModal").classList.add("hidden");
+      });
+
+      // Results modal controls
+      document.getElementById("closeResultsBtn").addEventListener("click", () => {
+        document.getElementById("resultsModal").classList.add("hidden");
+      });
+      document.getElementById("reviewAnswersBtn").addEventListener("click", () => {
+        document.getElementById("resultsModal").classList.add("hidden");
+      });
+      document.getElementById("resultsBackdrop").addEventListener("click", () => {
+        document.getElementById("resultsModal").classList.add("hidden");
+      });
+
+      // Reset confirmation controls
+      const openResetConfirm = () => document.getElementById("confirmResetModal").classList.remove("hidden");
+      document.getElementById("resetBtn").addEventListener("click", openResetConfirm);
+      document.getElementById("modalResetBtn").addEventListener("click", openResetConfirm);
+      document.getElementById("cancelResetBtn").addEventListener("click", () => {
+        document.getElementById("confirmResetModal").classList.add("hidden");
+      });
+      document.getElementById("confirmResetBackdrop").addEventListener("click", () => {
+        document.getElementById("confirmResetModal").classList.add("hidden");
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", performReset);
+    }
+
+    // Initialize App
+    loadState();
+    applyTheme();
+    updateTimerUI();
+    renderModeButtons();
+    renderCategoryFilters();
+    renderHeaderStats();
+    renderQuestions();
+    renderPalettes();
+    bindEvents();
+  </script>
+</body>
+</html>

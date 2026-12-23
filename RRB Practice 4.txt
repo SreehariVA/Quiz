@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC UG &amp; Graduate 2026-27 | GK Expected Paper (Lec - 02) - 100 MCQs</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for class-based Dark Mode & Inter Font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    .jump-highlight { animation: pulse-ring 1.2s ease-out; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Sticky Control Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+      <!-- Row 1: Title & Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0 font-extrabold text-xs">
+            L2
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">RRB NTPC UG &amp; Graduate 2026-27 | GK Expected Paper (Lec - 02)</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">100 High-Level MCQs • High-Yield Revision Notes • Progress Auto-Saved</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700">
+            <button id="modePracticeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all" title="Instant green/red feedback after selecting an option">Practice</button>
+            <button id="modeExamBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all" title="No feedback until Submit Test">Exam</button>
+          </div>
+
+          <!-- Stopwatch Timer -->
+          <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-1 text-xs font-mono">
+            <span id="timerDisplay" class="font-semibold text-slate-700 dark:text-slate-200 w-14 text-center">00:00</span>
+            <button id="timerToggleBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Start / Pause Timer" aria-label="Start or pause timer">
+              <svg id="timerPlayIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="timerPauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="timerResetBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Reset Timer" aria-label="Reset timer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Mobile Palette Drawer Button -->
+          <button id="openPaletteBtn" type="button" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="hidden sm:inline">Palette</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Progress Bar, Live Score, Submit & Reset -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+          <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="progressText" class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">0 / 100 answered</span>
+          <span id="liveScoreBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 whitespace-nowrap">
+            Score: 0 / 100
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="submitBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            Submit Test
+          </button>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+    <!-- Left Column: Revision Notes + Filters + Questions -->
+    <main class="flex-1 min-w-0">
+
+      <!-- Collapsible Additional Revision Notes & High-Yield Facts Panel -->
+      <section class="mb-5 bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 shadow-sm overflow-hidden">
+        <button id="toggleNotesBtn" type="button" class="w-full flex items-center justify-between px-4 sm:px-5 py-3.5 bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition text-left" aria-expanded="false">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Additional Revision Notes &amp; High-Yield Facts</h2>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400">Click to expand 4 key lecture summaries before or during practice</p>
+            </div>
+          </div>
+          <svg id="notesChevron" class="w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="notesContent" class="hidden px-4 sm:px-5 py-4 border-t border-slate-200 dark:border-slate-800 space-y-3 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+            <strong class="text-brand-700 dark:text-brand-100">Indian Rivers:</strong> <em>Godavari</em> (origin: <em>Trimbakeshwar</em> (07:54); tributaries: <em>Manjira, Sabari, Wainganga, Wardha, Indravati, Purna, Penganga, Pranhita</em>) is the longest peninsular river (08:09-08:34). <em>Narmada</em> and <em>Tapi</em> flow westward in rift valleys between the <em>Vindhya</em> and <em>Satpura</em> block mountains (<em>horst</em> and <em>graben</em>) and form estuaries (05:44-06:50). <em>Beas</em> flows entirely within India and meets <em>Sutlej</em> at <em>Harike</em> (55:10-55:36).
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+            <strong class="text-brand-700 dark:text-brand-100">Polity &amp; Constitution:</strong> Schedules are recalled via <em>TEARS OF OLD PM</em> (19:53). <em>Article 143</em> gives the President advisory jurisdiction (borrowed from <em>Canada</em>) (1:33:13-1:33:25). <em>Article 279A</em> covers the <em>GST Council</em> (1:35:00), while <em>Part XVIII</em> covers emergency provisions (57:13-58:00), with <em>Articles 20 and 21</em> never suspended (1:01:09-1:01:14).
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+            <strong class="text-brand-700 dark:text-brand-100">History &amp; Culture:</strong> The 1907 <em>Surat Session</em> was presided over by <em>Rash Behari Ghosh</em> (29:08); reunion occurred at the 1916 <em>Lucknow Session</em> under <em>Ambica Charan Mazumdar</em> (30:50-31:04). <em>Darpana Academy</em> was founded in 1949 in <em>Ahmedabad</em> by <em>Mrinalini Sarabhai</em> (24:02-24:28). <em>Kalbelia</em> is a <em>Rajasthan</em> folk dance added to UNESCO's Intangible Cultural Heritage list in 2010 (38:04-38:48).
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+            <strong class="text-brand-700 dark:text-brand-100">Science &amp; Geography:</strong> Optical fibers work on <strong>Total Internal Reflection (TIR)</strong> (45:09-47:41). Phloem transports food as <strong>sucrose</strong> and stores it as <strong>starch</strong> (48:27-48:53). <em>Moho discontinuity</em> separates the <strong>crust</strong> and <strong>mantle</strong> (1:21:08-1:23:24). <em>Chota Nagpur Plateau</em> is called the <strong>Ruhr of India</strong> (1:35:56-1:36:10).
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Pills: Status + Category -->
+      <div class="space-y-2.5 mb-5">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="statusFilters" role="tablist" aria-label="Filter by status"></div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="categoryFilters" role="tablist" aria-label="Filter by topic category"></div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4"></div>
+    </main>
+
+    <!-- Desktop Right Sidebar: Question Palette (1-100) -->
+    <aside class="hidden lg:block w-80 shrink-0">
+      <div class="sticky top-[128px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 max-h-[calc(100vh-148px)] flex flex-col">
+        <div class="flex items-center justify-between mb-3 shrink-0">
+          <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">Question Palette</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">1–100</span>
+        </div>
+        <div id="desktopPaletteGrid" class="grid grid-cols-5 gap-1.5 overflow-y-auto pr-1 flex-1"></div>
+        <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-y-1.5 gap-x-2 text-[11px] text-slate-600 dark:text-slate-400 shrink-0">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Incorrect</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Palette Drawer Modal -->
+  <div id="mobilePaletteModal" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Question Palette">
+    <div id="mobilePaletteBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 shadow-2xl p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold">Question Palette (1–100)</h2>
+        <button id="closePaletteBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Close palette">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobilePaletteGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto py-1"></div>
+    </div>
+  </div>
+
+  <!-- Results Summary Modal -->
+  <div id="resultsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
+    <div id="resultsBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h2 id="resultsModalTitle" class="text-lg sm:text-xl font-extrabold">Results Summary</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">RRB NTPC UG &amp; Graduate 2026-27 • Lec - 02</p>
+        </div>
+        <button id="closeResultsBtn" type="button" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500" aria-label="Close results">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Negative Marking Toggle -->
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 cursor-pointer">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">Apply RRB NTPC Negative Marking (+1 / -⅓)</p>
+            <p class="text-[11px] text-amber-700 dark:text-amber-300/80">Deducts 0.33 marks for every incorrect answer</p>
+          </div>
+          <input id="negMarkToggle" type="checkbox" class="w-5 h-5 accent-brand-600 rounded cursor-pointer" />
+        </label>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-brand-50 dark:bg-brand-600/15 border border-brand-100 dark:border-brand-500/30 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-100">Total Score</p>
+            <p id="resScore" class="text-xl sm:text-2xl font-extrabold text-brand-700 dark:text-white mt-1">0 / 100</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Accuracy</p>
+            <p id="resAccuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">0%</p>
+          </div>
+          <div class="rounded-2xl bg-sky-50 dark:bg-sky-900/20 border border-sky-100 dark:border-sky-800 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Attempted</p>
+            <p id="resAttempted" class="text-xl sm:text-2xl font-extrabold text-sky-700 dark:text-sky-300 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Unattempted</p>
+            <p id="resUnattempted" class="text-xl sm:text-2xl font-extrabold text-slate-700 dark:text-slate-200 mt-1">100</p>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div>
+          <h3 class="text-sm font-bold mb-2.5">Category-wise Breakdown</h3>
+          <div id="categoryBreakdownList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-wrap justify-end gap-2">
+        <button id="reviewAnswersBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Review Answers</button>
+        <button id="modalResetBtn" type="button" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition">Reset &amp; Retake</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="confirmResetBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <h3 class="text-base font-bold">Reset all progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">This clears all 100 answers, score, and timer. This cannot be undone.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 mt-8">
+    RRB NTPC UG &amp; Graduate 2026-27 | GK Expected Paper (Lec - 02) - 100 MCQs
+  </footer>
+
+  <script>
+    // Complete dataset of 100 exact questions
+    const QUESTIONS = [
+      { id: 1, category: "Geography & Rivers", timestamp: "07:07-09:46", question: "Which of the following river pairs is correctly matched with its place of origin as discussed in the lecture?", options: { A: "Mahanadi – Amarkantak", B: "Godavari – Trimbakeshwar", C: "Krishna – Brahmagiri Hills", D: "Kaveri – Mahabaleshwar" }, answer: "B" },
+      { id: 2, category: "Geography & Rivers", timestamp: "03:44-04:23", question: "Which feature characterizes Himalayan rivers compared to peninsular rivers?", options: { A: "Ephemeral flow dependent only on rain", B: "Perennial flow fed by glaciers", C: "Short courses and shallow valleys", D: "Exclusive flow into the Arabian Sea" }, answer: "B" },
+      { id: 3, category: "Geography & Rivers", timestamp: "04:24-05:06", question: "Antecedent rivers are defined in the lecture as rivers that:", options: { A: "Flow only in the eastern direction", B: "Existed before Himalayan uplift and cut through rocks", C: "Originate in coastal plains", D: "Dry up completely in summer" }, answer: "B" },
+      { id: 4, category: "Geography & Rivers", timestamp: "06:35-07:03", question: "In block mountain topography, what term refers to the raised block and the lowered block respectively?", options: { A: "Graben and Horst", B: "Horst and Graben", C: "Anticline and Syncline", D: "Uvala and Polje" }, answer: "B" },
+      { id: 5, category: "Geography & Rivers", timestamp: "05:44-06:09", question: "Which of the following rivers flows westward through a rift valley and forms an estuary?", options: { A: "Mahanadi", B: "Godavari", C: "Narmada", D: "Kaveri" }, answer: "C" },
+      { id: 6, category: "Geography & Rivers", timestamp: "07:17-07:42", question: "Which group consists entirely of tributaries of the Mahanadi river?", options: { A: "Hasdeo, Mand, Ib, Seonath", B: "Manjira, Sabari, Wainganga, Wardha", C: "Koyna, Bhima, Musi, Ghatprabha", D: "Kabini, Bhavani, Hemavati, Amravati" }, answer: "A" },
+      { id: 7, category: "Geography & Rivers", timestamp: "08:57-09:20", question: "Which city lies on the banks of the Musi river, a tributary of the Krishna?", options: { A: "Surat", B: "Nashik", C: "Hyderabad", D: "Cuttack" }, answer: "C" },
+      { id: 8, category: "Geography & Rivers", timestamp: "09:31-09:36", question: "Which city is located on the banks of the Tapi river?", options: { A: "Hyderabad", B: "Surat", C: "Pune", D: "Mysuru" }, answer: "B" },
+      { id: 9, category: "Geography & Rivers", timestamp: "10:18-10:21", question: "Which river is an exception to the Kaveri tributary naming pattern (-ni / -ti) because it belongs to Godavari?", options: { A: "Kabini", B: "Bhavani", C: "Indravati", D: "Hemavati" }, answer: "C" },
+      { id: 10, category: "History & Culture", timestamp: "10:42-10:55", question: "Under the Delhi Sultanate taxation system, Khams referred to:", options: { A: "Land tax on agricultural produce", B: "Religious tax on wealthy Muslims", C: "One-fifth share of war booty", D: "Poll tax on non-Muslims" }, answer: "C" },
+      { id: 11, category: "History & Culture", timestamp: "10:58-11:13", question: "In Delhi Sultanate taxes, Jizya and Zakat correspond to:", options: { A: "Tax on non-Muslims; religious tax on Muslims", B: "Land tax; war booty tax", C: "Trade tax; irrigation tax", D: "Property tax; custom duty" }, answer: "A" },
+      { id: 12, category: "History & Culture", timestamp: "11:30-11:42", question: "The 12th-century Chennakeshava Temple at Belur features soapstone carvings and a:", options: { A: "Star-shaped (stellate) plan", B: "Purely wooden superstructure", C: "Floating brick dome", D: "Underground rock-cut stupa" }, answer: "A" },
+      { id: 13, category: "History & Culture", timestamp: "11:52-12:04", question: "Vesara temple architecture combines features of which two styles?", options: { A: "Nagara and Dravida", B: "Kalinga and Gopuram", C: "Bhumija and Vihara", D: "Indo-Islamic and Dravida" }, answer: "A" },
+      { id: 14, category: "History & Culture", timestamp: "13:21-13:25", question: "Which pair of temple sites is associated with the Hoysala dynasty?", options: { A: "Belur and Halebidu", B: "Konark and Puri", C: "Khajuraho and Orchha", D: "Sanchi and Bharhut" }, answer: "A" },
+      { id: 15, category: "History & Culture", timestamp: "13:35-13:46", question: "The Virupaksha Temple at Pattadakal was built by Queen Lokamahadevi to commemorate the victory of:", options: { A: "Pulakeshin II", B: "Vikramaditya II", C: "Dantidurga", D: "Amoghavarsha" }, answer: "B" },
+      { id: 16, category: "History & Culture", timestamp: "13:53-14:37", question: "Who founded the Rashtrakuta dynasty and performed the Hiranyagarbha ceremony?", options: { A: "Kirtivarman II", B: "Dantidurga", C: "Rajaraja I", D: "Prataparudra" }, answer: "B" },
+      { id: 17, category: "History & Culture", timestamp: "14:15-14:20", question: "Hiranyagarbha literally translates to:", options: { A: "Silver throne", B: "Golden womb", C: "Sacred fire", D: "Royal crown" }, answer: "B" },
+      { id: 18, category: "History & Culture", timestamp: "14:41-14:47", question: "The Kakatiya dynasty mentioned in the lecture belonged to:", options: { A: "Warangal", B: "Thanjavur", C: "Madurai", D: "Ujjain" }, answer: "A" },
+      { id: 19, category: "Current Affairs & Economy", timestamp: "15:11-15:26", question: "Under the Deendayal Antyodaya Yojana – Lakhpati Didi initiative, rural SHG members are supported to achieve an annual household income of at least:", options: { A: "₹50,000", B: "₹1,00,000", C: "₹2,50,000", D: "₹5,00,000" }, answer: "B" },
+      { id: 20, category: "Science & Tech", timestamp: "15:55-16:10", question: "In the human eye, which part controls the amount of light entering the eye?", options: { A: "Pupil", B: "Optic nerve", C: "Ciliary muscle", D: "Sclera" }, answer: "A" },
+      { id: 21, category: "Science & Tech", timestamp: "16:12-16:30, 18:37-18:43", question: "Which structure in the human eye regulates the size of the pupil and determines eye color?", options: { A: "Iris", B: "Cornea", C: "Retina", D: "Vitreous humor" }, answer: "A" },
+      { id: 22, category: "Science & Tech", timestamp: "16:43-17:09", question: "What type of image is formed on the retina by the eye lens?", options: { A: "Virtual and erect", B: "Real and inverted", C: "Virtual and inverted", D: "Magnified and erect" }, answer: "B" },
+      { id: 23, category: "Science & Tech", timestamp: "18:19-18:35", question: "Which photoreceptor cells in the retina are primarily responsible for color vision and black-and-white vision respectively?", options: { A: "Cones and Rods", B: "Rods and Cones", C: "Bipolar cells and Ganglion cells", D: "Macula and Fovea" }, answer: "A" },
+      { id: 24, category: "Science & Tech", timestamp: "17:34-17:46", question: "Damage to which structure causes permanent vision loss that cannot currently be cured?", options: { A: "Crystalline lens", B: "Optic nerve", C: "Conjunctiva", D: "Eyelid" }, answer: "B" },
+      { id: 25, category: "Science & Tech", timestamp: "17:56-18:15", question: "Increased intraocular pressure damaging the optic nerve is associated with:", options: { A: "Glaucoma", B: "Presbyopia", C: "Astigmatism", D: "Color blindness" }, answer: "A" },
+      { id: 26, category: "Polity & Constitution", timestamp: "19:42-19:49", question: "How many schedules did the Constitution of India originally have, and how many does it have now?", options: { A: "6 originally; 10 now", B: "8 originally; 12 now", C: "10 originally; 12 now", D: "12 originally; 12 now" }, answer: "B" },
+      { id: 27, category: "Polity & Constitution", timestamp: "20:17-20:39", question: "In the TEARS OF OLD PM mnemonic, what does the second letter E (Second Schedule) stand for?", options: { A: "Elections", B: "Emoluments", C: "Emergencies", D: "Equality" }, answer: "B" },
+      { id: 28, category: "Polity & Constitution", timestamp: "19:13-19:40, 20:40-20:58", question: "Which schedule of the Indian Constitution contains forms of oaths or affirmations for Union ministers, Supreme Court judges, and CAG?", options: { A: "Second Schedule", B: "Third Schedule", C: "Fifth Schedule", D: "Seventh Schedule" }, answer: "B" },
+      { id: 29, category: "Current Affairs & Economy", timestamp: "23:18-23:58", question: "Which country held the G20 Presidency and hosted the 2025 G20 Leaders' Summit on African soil for the first time?", options: { A: "Egypt", B: "South Africa", C: "Nigeria", D: "Kenya" }, answer: "B" },
+      { id: 30, category: "History & Culture", timestamp: "24:02-24:29", question: "Darpana Academy of Performing Arts was established in Ahmedabad in 1949 by:", options: { A: "Sonal Mansingh", B: "Mrinalini Sarabhai", C: "Rukmini Devi Arundale", D: "Sitara Devi" }, answer: "B" },
+      { id: 31, category: "History & Culture", timestamp: "24:55-25:10", question: "Mallika Sarabhai is primarily associated with which classical dance forms?", options: { A: "Kathak and Manipuri", B: "Bharatanatyam and Kuchipudi", C: "Odissi and Kathakali", D: "Mohiniyattam and Sattriya" }, answer: "B" },
+      { id: 32, category: "History & Culture", timestamp: "25:18-25:35", question: "Sitara Devi is associated with which classical dance form?", options: { A: "Kathak", B: "Manipuri", C: "Odissi", D: "Kuchipudi" }, answer: "A" },
+      { id: 33, category: "Geography & Rivers", timestamp: "25:38-25:55, 27:31-28:27", question: "Which of the following is a depositional landform of karst topography?", options: { A: "Sinkhole", B: "Uvala", C: "Stalagmite", D: "Lapies" }, answer: "C" },
+      { id: 34, category: "Geography & Rivers", timestamp: "28:13-28:20", question: "In karst topography, when a stalactite and stalagmite meet, they form a:", options: { A: "Dolines", B: "Pillar", C: "Collapse sink", D: "Limestone pavement" }, answer: "B" },
+      { id: 35, category: "History & Culture", timestamp: "28:30-29:15", question: "Who presided over the 1907 Surat Session of the Indian National Congress where Moderates and Extremists split?", options: { A: "Gopal Krishna Gokhale", B: "Rash Behari Ghosh", C: "Dadabhai Naoroji", D: "Ambica Charan Mazumdar" }, answer: "B" },
+      { id: 36, category: "History & Culture", timestamp: "28:54-29:07", question: "The Swadeshi resolution was adopted during the 1905 Benaras Session, which was presided over by:", options: { A: "Gopal Krishna Gokhale", B: "Ferozeshah Mehta", C: "Surendranath Banerjea", D: "Annie Besant" }, answer: "A" },
+      { id: 37, category: "History & Culture", timestamp: "30:50-31:20", question: "The reunion of Moderates and Extremists and the Lucknow Pact took place at the 1916 Lucknow Session presided over by:", options: { A: "Sarojini Naidu", B: "Ambica Charan Mazumdar", C: "Dadabhai Naoroji", D: "W.C. Bonnerjee" }, answer: "B" },
+      { id: 38, category: "History & Culture", timestamp: "31:29-31:37", question: "Who called Muhammad Ali Jinnah the 'Ambassador of Hindu-Muslim Unity' in the lecture's discussion?", options: { A: "Annie Besant", B: "Sarojini Naidu", C: "Gopal Krishna Gokhale", D: "Bal Gangadhar Tilak" }, answer: "B" },
+      { id: 39, category: "History & Culture", timestamp: "31:42-32:10", question: "Who was the first Indian woman to preside over an INC session (Kanpur, 1925)?", options: { A: "Annie Besant", B: "Sarojini Naidu", C: "Sucheta Kriplani", D: "Nellie Sengupta" }, answer: "B" },
+      { id: 40, category: "History & Culture", timestamp: "33:47-34:04", question: "Dadabhai Naoroji authored which famous book introducing the Drain of Wealth theory?", options: { A: "Hind Swaraj", B: "Poverty and Un-British Rule in India", C: "The Arctic Home in the Vedas", D: "Gita Rahasya" }, answer: "B" },
+      { id: 41, category: "History & Culture", timestamp: "33:42-33:46", question: "Which weekly journal was started by Dadabhai Naoroji for the Parsi community?", options: { A: "Rast Goftar", B: "Kesari", C: "New India", D: "Young India" }, answer: "A" },
+      { id: 42, category: "History & Culture", timestamp: "34:16-34:22", question: "Dadabhai Naoroji is known as the:", options: { A: "Frontier Gandhi", B: "Grand Old Man of India", C: "Lion of Punjab", D: "Bard of Brahmaputra" }, answer: "B" },
+      { id: 43, category: "Geography & Rivers", timestamp: "37:06-37:28", question: "The Mundra Ultra Mega Power Project (UMPP) operating on imported coal is located in:", options: { A: "Gujarat", B: "Rajasthan", C: "Maharashtra", D: "Odisha" }, answer: "A" },
+      { id: 44, category: "Current Affairs & Economy", timestamp: "37:30-37:51", question: "Which Union Ministry implements the Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY)?", options: { A: "Ministry of Skill Development and Entrepreneurship", B: "Ministry of Rural Development", C: "Ministry of Panchayati Raj", D: "Ministry of MSME" }, answer: "B" },
+      { id: 45, category: "History & Culture", timestamp: "38:04-38:49", question: "Kalbelia folk dance originated in which Indian state and was inscribed on UNESCO's Intangible Cultural Heritage list in 2010?", options: { A: "Gujarat", B: "Haryana", C: "Rajasthan", D: "Madhya Pradesh" }, answer: "C" },
+      { id: 46, category: "History & Culture", timestamp: "38:34-38:40", question: "Which dancer is a famous exponent of Kalbelia dance?", options: { A: "Gulabo Sapera", B: "Malavika Sarukkai", C: "Padma Subrahmanyam", D: "Yamini Krishnamurthy" }, answer: "A" },
+      { id: 47, category: "History & Culture", timestamp: "39:32-39:37", question: "Which of the following is a stick dance from Gujarat?", options: { A: "Tipani", B: "Ghoomar", C: "Swang", D: "Kacchi Ghodi" }, answer: "A" },
+      { id: 48, category: "Current Affairs & Economy", timestamp: "40:00-40:28", question: "Which country ranked first in the Global Gender Gap Index 2026 published by the World Economic Forum?", options: { A: "Finland", B: "Norway", C: "Iceland", D: "Sweden" }, answer: "C" },
+      { id: 49, category: "Current Affairs & Economy", timestamp: "40:29-40:34", question: "According to the lecture, what rank did India hold in the Global Gender Gap Index 2026?", options: { A: "108th", B: "127th", C: "131st", D: "142nd" }, answer: "C" },
+      { id: 50, category: "Polity & Constitution", timestamp: "40:36-40:42, 43:39-43:44", question: "Which British Act redesignated the Governor-General of Bengal as the Governor-General of India?", options: { A: "Regulating Act of 1773", B: "Pitt's India Act of 1784", C: "Charter Act of 1813", D: "Charter Act of 1833" }, answer: "D" },
+      { id: 51, category: "Polity & Constitution", timestamp: "40:45-41:22", question: "Who became the first Governor-General of Bengal under the Regulating Act of 1773?", options: { A: "Lord Cornwallis", B: "Warren Hastings", C: "William Bentinck", D: "Lord Wellesley" }, answer: "B" },
+      { id: 52, category: "Polity & Constitution", timestamp: "41:24-41:42", question: "Who was appointed the first Chief Justice of the Supreme Court established at Calcutta under the 1773 Act?", options: { A: "Elijah Impey", B: "Thomas Babington Macaulay", C: "Charles Metcalfe", D: "John Shore" }, answer: "A" },
+      { id: 53, category: "Polity & Constitution", timestamp: "41:49-42:23", question: "Pitt's India Act of 1784 introduced dual control by separating commercial functions under the Court of Directors and administrative functions under the:", options: { A: "Board of Control / Board of Governors", B: "Privy Council", C: "Secretary of State", D: "Imperial Legislative Council" }, answer: "A" },
+      { id: 54, category: "Polity & Constitution", timestamp: "42:24-42:57", question: "Under the Charter Act of 1813, the East India Company's trade monopoly ended except for trade with China and trade in:", options: { A: "Spices", B: "Tea", C: "Opium", D: "Indigo" }, answer: "B" },
+      { id: 55, category: "Polity & Constitution", timestamp: "43:39-44:15", question: "Who became the first Governor-General of India and who was added as the first Law Member under the Charter Act of 1833?", options: { A: "Warren Hastings and Elijah Impey", B: "William Bentinck and Thomas Babington Macaulay", C: "Lord Canning and James Stephen", D: "Lord Dalhousie and Charles Wood" }, answer: "B" },
+      { id: 56, category: "Current Affairs & Economy", timestamp: "44:31-45:06", question: "Which ministry releases the annual SDG National Indicator Framework (NIF) Progress Report?", options: { A: "Ministry of Environment, Forest and Climate Change", B: "Ministry of Statistics and Programme Implementation (MoSPI)", C: "Ministry of Finance", D: "NITI Aayog" }, answer: "B" },
+      { id: 57, category: "Science & Tech", timestamp: "45:07-45:18, 47:12-47:42", question: "Light signal transmission through an optical fiber is based on:", options: { A: "Diffraction", B: "Polarization", C: "Dispersion", D: "Total Internal Reflection (TIR)" }, answer: "D" },
+      { id: 58, category: "Science & Tech", timestamp: "47:12-47:31", question: "Which two conditions are required for Total Internal Reflection to occur?", options: { A: "Rare-to-denser medium; angle of incidence less than critical angle", B: "Denser-to-rarer medium; angle of incidence greater than critical angle", C: "Parallel rays; monochromatic light", D: "Vacuum medium; polarization angle" }, answer: "B" },
+      { id: 59, category: "Science & Tech", timestamp: "45:32-46:26", question: "Which wave property allows light waves to be polarized whereas sound waves cannot be polarized?", options: { A: "Light is longitudinal; sound is transverse", B: "Light is transverse; sound is longitudinal", C: "Light travels slower than sound", D: "Light has no wavelength" }, answer: "B" },
+      { id: 60, category: "Science & Tech", timestamp: "47:55-48:55", question: "In vascular plants, synthesized carbohydrates are transported via phloem in the form of ____ and stored as ____:", options: { A: "Glucose; glycogen", B: "Sucrose; starch", C: "Fructose; cellulose", D: "Lactose; maltose" }, answer: "B" },
+      { id: 61, category: "Science & Tech", timestamp: "49:26-50:00", question: "In phloem tissue, which components are living and which one is dead?", options: { A: "Phloem parenchyma is dead; phloem fibers are living", B: "Phloem fibers are dead; sieve tubes, companion cells, and phloem parenchyma are living", C: "Sieve tubes are dead; phloem fibers are living", D: "All phloem elements are dead" }, answer: "B" },
+      { id: 62, category: "Current Affairs & Economy", timestamp: "50:17-50:42", question: "According to NIRF India Rankings 2025, which institution secured first rank in the Universities category?", options: { A: "JNU", B: "Jamia Millia Islamia", C: "IISc Bengaluru", D: "BHU" }, answer: "C" },
+      { id: 63, category: "Geography & Rivers", timestamp: "51:08-51:12, 55:10-55:36", question: "Which tributary of the Indus river system flows entirely within India and meets Sutlej at Harike?", options: { A: "Jhelum", B: "Chenab", C: "Beas", D: "Ravi" }, answer: "C" },
+      { id: 64, category: "Geography & Rivers", timestamp: "51:25-51:46", question: "When the Indus river originates near Bokhar Chu glacier by Lake Manasarovar, what is its Tibetan name?", options: { A: "Langchen Khambab", B: "Senge Khabab (Singi Khamban)", C: "Yarlung Tsangpo", D: "Drangme Chhu" }, answer: "B" },
+      { id: 65, category: "Geography & Rivers", timestamp: "53:49-54:25", question: "Which is the largest tributary of the Indus by volume, formed by the confluence of Chandra and Bhaga at Tandi?", options: { A: "Jhelum", B: "Chenab", C: "Ravi", D: "Sutlej" }, answer: "B" },
+      { id: 66, category: "Geography & Rivers", timestamp: "54:30-55:15", question: "What is the Vedic name of the Ravi river where the Battle of Ten Kings (Dasharajna) took place?", options: { A: "Vitasta", B: "Asikni", C: "Parushni", D: "Shutudri" }, answer: "C" },
+      { id: 67, category: "Polity & Constitution", timestamp: "56:56-57:15, 57:58-58:02", question: "Which part of the Constitution of India deals with Emergency Provisions?", options: { A: "Part XIV", B: "Part XVI", C: "Part XVIII", D: "Part XX" }, answer: "C" },
+      { id: 68, category: "Polity & Constitution", timestamp: "1:01:05-1:01:15", question: "Which fundamental rights cannot be suspended even during an emergency?", options: { A: "Articles 14 and 15", B: "Articles 19 and 22", C: "Articles 20 and 21", D: "Articles 25 and 29" }, answer: "C" },
+      { id: 69, category: "Current Affairs & Economy", timestamp: "1:01:54-1:02:18", question: "After the 18th BRICS Summit in New Delhi in September 2026, which country was slated to host the 2027 BRICS presidency according to the lecture?", options: { A: "Brazil", B: "South Africa", C: "China", D: "Russia" }, answer: "C" },
+      { id: 70, category: "Current Affairs & Economy", timestamp: "1:03:44-1:04:12", question: "Where is the headquarters of the New Development Bank (NDB), established via the Fortaleza agreement in 2014?", options: { A: "New Delhi, India", B: "Moscow, Russia", C: "Shanghai, China", D: "Brasilia, Brazil" }, answer: "C" },
+      { id: 71, category: "Geography & Rivers", timestamp: "1:04:14-1:04:35, 1:05:18-1:05:22", question: "In which state does the southwest monsoon normally make its onset over mainland India in early June?", options: { A: "Tamil Nadu", B: "Kerala", C: "Odisha", D: "West Bengal" }, answer: "B" },
+      { id: 72, category: "Geography & Rivers", timestamp: "1:05:30-1:05:54", question: "Mawsynram, known for high rainfall, is situated in which hills?", options: { A: "Garo Hills", B: "Khasi Hills", C: "Jaintia Hills", D: "Aravalli Hills" }, answer: "B" },
+      { id: 73, category: "Geography & Rivers", timestamp: "1:06:39-1:07:37, 1:09:18-1:09:25", question: "Why does Tamil Nadu receive relatively less rainfall during the summer southwest monsoon season?", options: { A: "It lies on the leeward/rain-shadow side and parallel to the Bay of Bengal branch", B: "It has no coastline", C: "It receives all rainfall in May", D: "It is blocked by the Himalayas" }, answer: "A" },
+      { id: 74, category: "Geography & Rivers", timestamp: "1:08:08-1:08:31", question: "What is 'October heat' described as in the lecture?", options: { A: "Winter snowfall in northern plains", B: "Oppressive heat and humidity as monsoon retreats and skies clear", C: "Sea breeze along the Konkan coast", D: "Heatwaves in April" }, answer: "B" },
+      { id: 75, category: "History & Culture", timestamp: "1:09:34-1:11:02", question: "In the Early Vedic (Rigvedic) period, what did the term Bali primarily mean?", options: { A: "Compulsory land tax of one-sixth produce", B: "Voluntary offering or tribute given by tribesmen to the Rajan", C: "Tax on imported goods", D: "Temple endowment tax" }, answer: "B" },
+      { id: 76, category: "Current Affairs & Economy", timestamp: "1:12:57-1:13:06", question: "Which country chaired the 49th ASEAN Summit in November 2026 according to the lecture?", options: { A: "Indonesia", B: "Thailand", C: "Philippines", D: "Vietnam" }, answer: "C" },
+      { id: 77, category: "Current Affairs & Economy", timestamp: "1:13:11-1:14:03", question: "Where are the headquarters of ASEAN, SAARC, and BIMSTEC located respectively?", options: { A: "Jakarta, Kathmandu, Dhaka", B: "Manila, Dhaka, Kathmandu", C: "Bangkok, New Delhi, Colombo", D: "Singapore, Kathmandu, Yangon" }, answer: "A" },
+      { id: 78, category: "Geography & Rivers", timestamp: "1:14:30-1:15:12", question: "In India, coffee cultivation is primarily concentrated in the Western Ghats, including the Baba Budan Hills in:", options: { A: "Karnataka", B: "Assam", C: "Himachal Pradesh", D: "Jharkhand" }, answer: "A" },
+      { id: 79, category: "Geography & Rivers", timestamp: "1:15:14-1:16:31", question: "Pre-monsoon showers aiding coffee blossoms and mango ripening in southern India are called:", options: { A: "Kalbaishakhi and Bordoisila", B: "Blossom showers and Mango showers", C: "Loo and Nor'westers", D: "Western disturbances" }, answer: "B" },
+      { id: 80, category: "History & Culture", timestamp: "1:16:35-1:17:15", question: "Who wrote Humayun Nama and who commissioned Humayun's Tomb?", options: { A: "Abul Fazl; Akbar", B: "Gulbadan Begum; Bega Begum", C: "Babur; Shah Jahan", D: "Jahangir; Nur Jahan" }, answer: "B" },
+      { id: 81, category: "History & Culture", timestamp: "1:17:34-1:18:45", question: "Who was the first musician awarded the Bharat Ratna, and who received it in 2001 while playing the shehnai?", options: { A: "M.S. Subbulakshmi; Ustad Bismillah Khan", B: "Ravi Shankar; Bhimsen Joshi", C: "Lata Mangeshkar; Bhupen Hazarika", D: "Zakir Hussain; Ali Akbar Khan" }, answer: "A" },
+      { id: 82, category: "History & Culture", timestamp: "1:19:45-1:20:05", question: "Which three composers form the Trinity of Carnatic Music mentioned in the lecture?", options: { A: "Tyagaraja, Muthuswami Dikshitar, Shyama Shastri", B: "Tansen, Amir Khusrau, Purandara Dasa", C: "Swathi Thirunal, Annamacharya, Jayadeva", D: "Bhimsen Joshi, Kumar Gandharva, Mallikarjun Mansur" }, answer: "A" },
+      { id: 83, category: "Current Affairs & Economy", timestamp: "1:20:26-1:20:41", question: "Bhupen Hazarika, awarded the Bharat Ratna posthumously in 2019, is associated with the Dhola-Sadiya bridge over which river?", options: { A: "Ganga", B: "Brahmaputra", C: "Godavari", D: "Narmada" }, answer: "B" },
+      { id: 84, category: "Current Affairs & Economy", timestamp: "1:20:47-1:21:06", question: "What does BioE3 stand for in the Union Cabinet's biomanufacturing policy?", options: { A: "Biotechnology for Energy, Ecology, and Exports", B: "Biotechnology for Economy, Environment, and Employment", C: "Bio-engineering for Earth, Energy, and Environment", D: "Biotech for Enterprise, Education, and Equity" }, answer: "B" },
+      { id: 85, category: "Geography & Rivers", timestamp: "1:21:08-1:21:12, 1:23:02-1:23:24", question: "The Mohorovičić (Moho) discontinuity marks the boundary between:", options: { A: "Upper crust and lower crust", B: "Crust and mantle", C: "Mantle and core", D: "Outer core and inner core" }, answer: "B" },
+      { id: 86, category: "Geography & Rivers", timestamp: "1:22:18-1:22:39", question: "Which layer of the Earth is liquid and generates Earth's magnetic field?", options: { A: "Inner core", B: "Outer core", C: "Continental crust", D: "Oceanic crust" }, answer: "B" },
+      { id: 87, category: "Current Affairs & Economy", timestamp: "1:23:51-1:24:17", question: "The Guru Ghasidas-Tamor Pingla Tiger Reserve (notified as India's 56th tiger reserve in November 2024) is located in:", options: { A: "Madhya Pradesh", B: "Chhattisgarh", C: "Maharashtra", D: "Rajasthan" }, answer: "B" },
+      { id: 88, category: "History & Culture", timestamp: "1:24:19-1:24:52, 1:27:07-1:27:14", question: "Which Mesolithic site on the Kothari river in Rajasthan yielded early evidence of animal domestication in India?", options: { A: "Bagor", B: "Langhnaj", C: "Adamgarh", D: "Hathnora" }, answer: "A" },
+      { id: 89, category: "History & Culture", timestamp: "1:25:27-1:25:38", question: "The Mesolithic period is especially associated with small stone tools called:", options: { A: "Microliths", B: "Polished celts", C: "Bronze axes", D: "Iron ploughshares" }, answer: "A" },
+      { id: 90, category: "History & Culture", timestamp: "1:29:06-1:29:26", question: "Who led the Dharasana salt raid after Mahatma Gandhi's arrest during the 1930 Civil Disobedience Movement?", options: { A: "Sarojini Naidu, Imam Saheb, and Manilal Gandhi", B: "Subhas Chandra Bose, Jawaharlal Nehru, and Bhagat Singh", C: "V.O. Chidambaram Pillai, C. Rajagopalachari, and K. Kamaraj", D: "Khan Abdul Ghaffar Khan, M.A. Ansari, and Abul Kalam Azad" }, answer: "A" },
+      { id: 91, category: "History & Culture", timestamp: "1:28:42-1:29:05", question: "V.O. Chidambaram Pillai is noted in the lecture for establishing the Swadeshi Steam Navigation Company in:", options: { A: "1906", B: "1919", C: "1928", D: "1942" }, answer: "A" },
+      { id: 92, category: "Science & Tech", timestamp: "1:29:31-1:29:45, 1:30:22-1:30:29", question: "For an object falling freely under gravity (neglecting air resistance), what happens to its total mechanical energy?", options: { A: "It increases continuously", B: "It decreases continuously", C: "It remains conserved (constant)", D: "It becomes zero at mid-height" }, answer: "C" },
+      { id: 93, category: "Science & Tech", timestamp: "1:30:33-1:30:46", question: "Which device converts mechanical energy into electrical energy?", options: { A: "Electric motor", B: "Generator / Dynamo", C: "Transformer", D: "Galvanometer" }, answer: "B" },
+      { id: 94, category: "Current Affairs & Economy", timestamp: "1:30:48-1:30:58", question: "Who authored the book Sankalp Se Siddhi Ka Modi Yug released in August 2026?", options: { A: "Ghanshyam Tiwari", B: "Shashi Tharoor", C: "Vikram Seth", D: "Chetan Bhagat" }, answer: "A" },
+      { id: 95, category: "Polity & Constitution", timestamp: "1:30:59-1:31:16", question: "Which constitutional article declares laws inconsistent with or in derogation of Fundamental Rights to be void?", options: { A: "Article 13", B: "Article 15", C: "Article 17", D: "Article 143" }, answer: "A" },
+      { id: 96, category: "Polity & Constitution", timestamp: "1:31:18-1:31:53", question: "Article 15 prohibits discrimination solely on grounds of religion, race, caste, sex, or:", options: { A: "Language", B: "Place of birth", C: "Income", D: "Education" }, answer: "B" },
+      { id: 97, category: "Polity & Constitution", timestamp: "1:33:00-1:33:25, 1:33:57-1:34:02", question: "Under which article can the President consult the Supreme Court on questions of law or fact of public importance (advisory jurisdiction)?", options: { A: "Article 123", B: "Article 136", C: "Article 143", D: "Article 148" }, answer: "C" },
+      { id: 98, category: "Polity & Constitution", timestamp: "1:34:39-1:35:07", question: "Who serves as the ex-officio chairperson of the GST Council under Article 279A?", options: { A: "Prime Minister", B: "Union Finance Minister", C: "RBI Governor", D: "Vice President" }, answer: "B" },
+      { id: 99, category: "Geography & Rivers", timestamp: "1:35:56-1:36:14", question: "Which industrial region is famously called the Ruhr of India for its rich mineral deposits and iron and steel concentration?", options: { A: "Deccan Plateau", B: "Chota Nagpur Plateau", C: "Malwa Plateau", D: "Meghalaya Plateau" }, answer: "B" },
+      { id: 100, category: "History & Culture", timestamp: "1:38:00-1:38:52", question: "Khan Abdul Ghaffar Khan, known as Frontier Gandhi, founded Khudai Khidmatgar and led the Red Shirt Movement in:", options: { A: "Bengal", B: "North-West Frontier Province (NWFP)", C: "Bihar", D: "Odisha" }, answer: "B" }
+    ];
+
+    const TOPICS = [
+      "All Topics",
+      "Geography & Rivers",
+      "History & Culture",
+      "Polity & Constitution",
+      "Science & Tech",
+      "Current Affairs & Economy"
+    ];
+
+    const STORAGE_KEY = "rrb_ntpc_lec02_100_v1";
+
+    let state = {
+      answers: {},
+      mode: "practice",      // 'practice' | 'exam'
+      submitted: false,
+      statusFilter: "all",   // 'all' | 'unanswered' | 'answered' | 'wrong'
+      topicFilter: "All Topics",
+      theme: "light",
+      elapsedSeconds: 0,
+      negativeMarking: false
+    };
+
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          state.theme = "dark";
+        }
+      } catch (e) { console.warn("localStorage load failed:", e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.warn("localStorage save failed:", e); }
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const p = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+      document.getElementById("timerPlayIcon").classList.toggle("hidden", isTimerRunning);
+      document.getElementById("timerPauseIcon").classList.toggle("hidden", !isTimerRunning);
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      } else {
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+          state.elapsedSeconds += 1;
+          document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      state.elapsedSeconds = 0;
+      saveState();
+      updateTimerUI();
+    }
+
+    function computeStats() {
+      let answered = 0, correct = 0, wrong = 0;
+      const byCategory = {};
+      QUESTIONS.forEach((q) => {
+        if (!byCategory[q.category]) byCategory[q.category] = { total: 0, answered: 0, correct: 0, wrong: 0 };
+        byCategory[q.category].total += 1;
+        const a = state.answers[q.id];
+        if (a) {
+          answered += 1;
+          byCategory[q.category].answered += 1;
+          if (a === q.answer) {
+            correct += 1;
+            byCategory[q.category].correct += 1;
+          } else {
+            wrong += 1;
+            byCategory[q.category].wrong += 1;
+          }
+        }
+      });
+      const unanswered = QUESTIONS.length - answered;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const netScore = Math.max(-100, +(correct - (wrong / 3)).toFixed(2));
+      return { total: QUESTIONS.length, answered, correct, wrong, unanswered, accuracy, netScore, byCategory };
+    }
+
+    function renderModeButtons() {
+      const active = "bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm";
+      const idle = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      document.getElementById("modePracticeBtn").className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.mode === "practice" ? active : idle}`;
+      document.getElementById("modeExamBtn").className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.mode === "exam" ? active : idle}`;
+    }
+
+    function renderHeaderStats() {
+      const s = computeStats();
+      document.getElementById("progressBar").style.width = `${Math.round((s.answered / s.total) * 100)}%`;
+      document.getElementById("progressText").textContent = `${s.answered} / ${s.total} answered`;
+      const badge = document.getElementById("liveScoreBadge");
+      const showScore = state.submitted || (state.mode === "practice" && s.answered > 0);
+      badge.classList.toggle("hidden", !showScore);
+      if (showScore) badge.textContent = `Score: ${s.correct} / ${s.total}`;
+    }
+
+    function renderFilters() {
+      const s = computeStats();
+      const showWrong = state.submitted || state.mode === "practice";
+      const statusItems = [
+        { id: "all", label: `All (${s.total})` },
+        { id: "unanswered", label: `Unanswered (${s.unanswered})` },
+        { id: "answered", label: `Answered (${s.answered})` }
+      ];
+      if (showWrong) statusItems.push({ id: "wrong", label: `Wrong (${s.wrong})` });
+
+      const sfEl = document.getElementById("statusFilters");
+      sfEl.innerHTML = statusItems.map(item => `
+        <button type="button" data-status="${item.id}" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition shrink-0 ${
+          state.statusFilter === item.id
+            ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white"
+            : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400"
+        }">${item.label}</button>
+      `).join("");
+
+      sfEl.querySelectorAll(".status-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.statusFilter = btn.dataset.status;
+          saveState();
+          renderFilters();
+          renderQuestions();
+        });
+      });
+
+      const tfEl = document.getElementById("categoryFilters");
+      tfEl.innerHTML = TOPICS.map(cat => {
+        const count = cat === "All Topics" ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat).length;
+        const active = state.topicFilter === cat;
+        return `
+          <button type="button" data-topic="${cat}" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition shrink-0 ${
+            active
+              ? "bg-brand-600 text-white border-brand-600 shadow-sm"
+              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-400"
+          }">${cat} (${count})</button>
+        `;
+      }).join("");
+
+      tfEl.querySelectorAll(".topic-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.topicFilter = btn.dataset.topic;
+          saveState();
+          renderFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        if (state.topicFilter !== "All Topics" && q.category !== state.topicFilter) return false;
+        const userAns = state.answers[q.id];
+        if (state.statusFilter === "unanswered" && userAns) return false;
+        if (state.statusFilter === "answered" && !userAns) return false;
+        if (state.statusFilter === "wrong") {
+          const reveal = state.submitted || state.mode === "practice";
+          if (!reveal || !userAns || userAns === q.answer) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const list = getFilteredQuestions();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No questions match the current filter.</p>
+            <button id="clearFiltersBtn" type="button" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition">Show All 100 Questions</button>
+          </div>`;
+        document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+          state.statusFilter = "all";
+          state.topicFilter = "All Topics";
+          saveState();
+          renderFilters();
+          renderQuestions();
+        });
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.answers[q.id];
+        const reveal = state.submitted || (state.mode === "practice" && Boolean(userAns));
+        const isCorrect = userAns === q.answer;
+
+        const optionsHtml = Object.entries(q.options).map(([key, text]) => {
+          const selected = userAns === key;
+          const isKey = key === q.answer;
+          let rowCls = "bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80 hover:border-brand-400";
+          let badgeCls = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+          let icon = "";
+
+          if (!reveal && selected) {
+            rowCls = "bg-brand-50 dark:bg-brand-600/15 border-brand-500 ring-1 ring-brand-500";
+            badgeCls = "bg-brand-600 text-white border-brand-600";
+          } else if (reveal) {
+            if (isKey) {
+              rowCls = "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 ring-1 ring-emerald-500/40";
+              badgeCls = "bg-emerald-600 text-white border-emerald-600";
+              icon = `<svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+            } else if (selected && !isKey) {
+              rowCls = "bg-rose-50 dark:bg-rose-950/50 border-rose-500 ring-1 ring-rose-500/40";
+              badgeCls = "bg-rose-600 text-white border-rose-600";
+              icon = `<svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+            }
+          }
+
+          return `
+            <button type="button" data-qid="${q.id}" data-opt="${key}" class="option-btn w-full text-left flex items-center gap-3 p-3 rounded-xl border transition-all ${rowCls}">
+              <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${key}</span>
+              <span class="flex-1 text-sm leading-snug text-slate-800 dark:text-slate-100">${text}</span>
+              ${icon}
+            </button>`;
+        }).join("");
+
+        let pill = "";
+        if (reveal && userAns) {
+          pill = isCorrect
+            ? `<span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/40 px-2.5 py-0.5 rounded-full">Correct</span>`
+            : `<span class="text-[11px] font-bold text-rose-700 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/40 px-2.5 py-0.5 rounded-full">Wrong • Ans: ${q.answer}</span>`;
+        } else if (reveal && !userAns) {
+          pill = `<span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-full">Unanswered • Ans: ${q.answer}</span>`;
+        }
+
+        return `
+          <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold">Q${q.id}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-600/15 text-brand-700 dark:text-brand-100 border border-brand-100 dark:border-brand-500/20">${q.category}</span>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-lg">${q.timestamp}</span>
+              </div>
+              ${pill}
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold leading-relaxed text-slate-900 dark:text-slate-100 mb-3.5">${q.question}</h3>
+            <div class="grid grid-cols-1 gap-2">${optionsHtml}</div>
+          </article>`;
+      }).join("");
+
+      container.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          state.answers[Number(btn.dataset.qid)] = btn.dataset.opt;
+          saveState();
+          renderHeaderStats();
+          renderFilters();
+          renderQuestions();
+          renderPalettes();
+        });
+      });
+    }
+
+    function renderPalettes() {
+      const html = QUESTIONS.map(q => {
+        const userAns = state.answers[q.id];
+        const reveal = state.submitted || (state.mode === "practice" && Boolean(userAns));
+        let cls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+        if (userAns && !reveal) cls = "bg-brand-600 text-white border-brand-600";
+        else if (reveal && userAns) cls = userAns === q.answer ? "bg-emerald-500 text-white border-emerald-500" : "bg-rose-500 text-white border-rose-500";
+        return `<button type="button" data-jump="${q.id}" class="palette-btn h-8 rounded-lg border text-[11px] font-bold transition active:scale-95 ${cls}">${q.id}</button>`;
+      }).join("");
+
+      document.getElementById("desktopPaletteGrid").innerHTML = html;
+      document.getElementById("mobilePaletteGrid").innerHTML = html;
+      document.querySelectorAll(".palette-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.jump);
+          document.getElementById("mobilePaletteModal").classList.add("hidden");
+          state.statusFilter = "all";
+          state.topicFilter = "All Topics";
+          saveState();
+          renderFilters();
+          renderQuestions();
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`q-card-${qid}`);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.remove("jump-highlight");
+              void el.offsetWidth;
+              el.classList.add("jump-highlight");
+            }
+          });
+        });
+      });
+    }
+
+    function updateResultsModalContent() {
+      const s = computeStats();
+      const scoreVal = state.negativeMarking ? `${s.netScore} / ${s.total}` : `${s.correct} / ${s.total}`;
+      document.getElementById("resScore").textContent = scoreVal;
+      document.getElementById("resAccuracy").textContent = `${s.accuracy}%`;
+      document.getElementById("resAttempted").textContent = s.answered;
+      document.getElementById("resUnattempted").textContent = s.unanswered;
+      document.getElementById("negMarkToggle").checked = state.negativeMarking;
+
+      document.getElementById("categoryBreakdownList").innerHTML = Object.entries(s.byCategory).map(([cat, d]) => {
+        const pct = Math.round((d.correct / d.total) * 100);
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 bg-slate-50/50 dark:bg-slate-800/30">
+            <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+              <span>${cat}</span>
+              <span class="font-mono text-slate-600 dark:text-slate-300">${d.correct}/${d.total} (${pct}%)</span>
+            </div>
+            <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+            <div class="mt-1 flex gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="text-emerald-600 dark:text-emerald-400">Correct: ${d.correct}</span>
+              <span class="text-rose-600 dark:text-rose-400">Wrong: ${d.wrong}</span>
+              <span>Unattempted: ${d.total - d.answered}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function bindEvents() {
+      document.getElementById("toggleNotesBtn").addEventListener("click", () => {
+        const content = document.getElementById("notesContent");
+        const isHidden = content.classList.toggle("hidden");
+        document.getElementById("notesChevron").classList.toggle("rotate-180", !isHidden);
+        document.getElementById("toggleNotesBtn").setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById("modePracticeBtn").addEventListener("click", () => {
+        state.mode = "practice"; saveState(); renderModeButtons(); renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+      });
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        state.mode = "exam"; saveState(); renderModeButtons(); renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+      });
+
+      document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
+      document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        state.submitted = true;
+        if (isTimerRunning) toggleTimer();
+        saveState();
+        renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+        updateResultsModalContent();
+        document.getElementById("resultsModal").classList.remove("hidden");
+      });
+
+      document.getElementById("negMarkToggle").addEventListener("change", (e) => {
+        state.negativeMarking = e.target.checked;
+        saveState();
+        updateResultsModalContent();
+      });
+
+      document.getElementById("openPaletteBtn").addEventListener("click", () => document.getElementById("mobilePaletteModal").classList.remove("hidden"));
+      document.getElementById("closePaletteBtn").addEventListener("click", () => document.getElementById("mobilePaletteModal").classList.add("hidden"));
+      document.getElementById("mobilePaletteBackdrop").addEventListener("click", () => document.getElementById("mobilePaletteModal").classList.add("hidden"));
+
+      document.getElementById("closeResultsBtn").addEventListener("click", () => document.getElementById("resultsModal").classList.add("hidden"));
+      document.getElementById("reviewAnswersBtn").addEventListener("click", () => document.getElementById("resultsModal").classList.add("hidden"));
+      document.getElementById("resultsBackdrop").addEventListener("click", () => document.getElementById("resultsModal").classList.add("hidden"));
+
+      const openReset = () => document.getElementById("confirmResetModal").classList.remove("hidden");
+      document.getElementById("resetBtn").addEventListener("click", openReset);
+      document.getElementById("modalResetBtn").addEventListener("click", openReset);
+      document.getElementById("cancelResetBtn").addEventListener("click", () => document.getElementById("confirmResetModal").classList.add("hidden"));
+      document.getElementById("confirmResetBackdrop").addEventListener("click", () => document.getElementById("confirmResetModal").classList.add("hidden"));
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        state.answers = {};
+        state.submitted = false;
+        state.elapsedSeconds = 0;
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        saveState();
+        updateTimerUI(); renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+        document.getElementById("confirmResetModal").classList.add("hidden");
+        document.getElementById("resultsModal").classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    loadState();
+    applyTheme();
+    updateTimerUI();
+    renderModeButtons();
+    renderHeaderStats();
+    renderFilters();
+    renderQuestions();
+    renderPalettes();
+    bindEvents();
+  </script>
+</body>
+</html>

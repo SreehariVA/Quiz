@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC GK GS 2026-27 | GK Expected Paper (Lec - 04) - 105 MCQs</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for class-based Dark Mode & Inter Font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    .jump-highlight { animation: pulse-ring 1.2s ease-out; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Sticky Control Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+      <!-- Row 1: Title & Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0 font-extrabold text-xs">
+            L4
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">RRB NTPC GK GS 2026-27 | GK Expected Paper (Lec - 04)</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">105 High-Level MCQs • Progress Auto-Saved</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700">
+            <button id="modePracticeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all" title="Instant feedback after selecting an option">Practice</button>
+            <button id="modeExamBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all" title="Hide answers until Submit Test">Exam</button>
+          </div>
+
+          <!-- Stopwatch Timer -->
+          <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-1 text-xs font-mono">
+            <span id="timerDisplay" class="font-semibold text-slate-700 dark:text-slate-200 w-14 text-center">00:00</span>
+            <button id="timerToggleBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Start / Pause Timer" aria-label="Start or pause timer">
+              <svg id="timerPlayIcon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="timerPauseIcon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="timerResetBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" title="Reset Timer" aria-label="Reset timer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Mobile Palette Drawer Button -->
+          <button id="openPaletteBtn" type="button" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="hidden sm:inline">Palette</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Progress Bar, Live Score, Submit & Reset -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+          <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="progressText" class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">0 / 105 answered</span>
+          <span id="liveScoreBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 whitespace-nowrap">
+            Score: 0 / 105
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="submitBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            Submit Test
+          </button>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+    <!-- Left Column: Filters + Questions -->
+    <main class="flex-1 min-w-0">
+      <!-- Dual Filter Pills: Status + Topic Category -->
+      <div class="space-y-2.5 mb-5">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="statusFilters" role="tablist" aria-label="Filter by status"></div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="categoryFilters" role="tablist" aria-label="Filter by topic category"></div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4"></div>
+    </main>
+
+    <!-- Desktop Right Sidebar: Question Palette (1-105) -->
+    <aside class="hidden lg:block w-80 shrink-0">
+      <div class="sticky top-[128px] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 max-h-[calc(100vh-148px)] flex flex-col">
+        <div class="flex items-center justify-between mb-3 shrink-0">
+          <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">Question Palette</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">1–105</span>
+        </div>
+        <div id="desktopPaletteGrid" class="grid grid-cols-5 gap-1.5 overflow-y-auto pr-1 flex-1"></div>
+        <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-y-1.5 gap-x-2 text-[11px] text-slate-600 dark:text-slate-400 shrink-0">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></span>Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span>Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Incorrect</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Palette Drawer Modal -->
+  <div id="mobilePaletteModal" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Question Palette">
+    <div id="mobilePaletteBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="fixed bottom-0 left-0 right-0 max-h-[82vh] bg-white dark:bg-slate-900 rounded-t-3xl border-t border-slate-200 dark:border-slate-800 shadow-2xl p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold">Question Palette (1–105)</h2>
+        <button id="closePaletteBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Close palette">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobilePaletteGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto py-1"></div>
+    </div>
+  </div>
+
+  <!-- Results Summary Modal -->
+  <div id="resultsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resultsModalTitle">
+    <div id="resultsBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h2 id="resultsModalTitle" class="text-lg sm:text-xl font-extrabold">Results Summary</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">RRB NTPC GK GS 2026-27 • Lec - 04 (105 MCQs)</p>
+        </div>
+        <button id="closeResultsBtn" type="button" class="p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500" aria-label="Close results">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- Negative Marking Toggle -->
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 cursor-pointer">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">Apply RRB NTPC Negative Marking (+1 / -⅓)</p>
+            <p class="text-[11px] text-amber-700 dark:text-amber-300/80">Deducts 0.33 marks for every incorrect answer</p>
+          </div>
+          <input id="negMarkToggle" type="checkbox" class="w-5 h-5 accent-brand-600 rounded cursor-pointer" />
+        </label>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-brand-50 dark:bg-brand-600/15 border border-brand-100 dark:border-brand-500/30 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-100">Total Score</p>
+            <p id="resScore" class="text-xl sm:text-2xl font-extrabold text-brand-700 dark:text-white mt-1">0 / 105</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Accuracy</p>
+            <p id="resAccuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">0%</p>
+          </div>
+          <div class="rounded-2xl bg-sky-50 dark:bg-sky-900/20 border border-sky-100 dark:border-sky-800 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Attempted</p>
+            <p id="resAttempted" class="text-xl sm:text-2xl font-extrabold text-sky-700 dark:text-sky-300 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Unattempted</p>
+            <p id="resUnattempted" class="text-xl sm:text-2xl font-extrabold text-slate-700 dark:text-slate-200 mt-1">105</p>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div>
+          <h3 class="text-sm font-bold mb-2.5">Category-wise Breakdown</h3>
+          <div id="categoryBreakdownList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-wrap justify-end gap-2">
+        <button id="reviewAnswersBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Review Answers</button>
+        <button id="modalResetBtn" type="button" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition">Reset &amp; Retake</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="confirmResetModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="confirmResetBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <h3 class="text-base font-bold">Reset all progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">This clears all 105 answers, score, and timer. This cannot be undone.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 mt-8">
+    RRB NTPC GK GS 2026-27 | GK Expected Paper (Lec - 04) - 105 MCQs
+  </footer>
+
+  <script>
+    // Complete dataset of 105 exact questions, options A–D, and answer keys
+    const QUESTIONS = [
+      // PART 1: Modern History & Socio-Religious Reforms (Q1–Q18)
+      { id: 1, category: "Modern History & Socio-Religious Reforms", question: "Who primarily drafted the historic resolution on Fundamental Rights and National Economic Policy at the Karachi Session of the Indian National Congress (March 1931)?", options: { A: "Sardar Vallabhbhai Patel", B: "Mahatma Gandhi", C: "Jawaharlal Nehru", D: "Subhas Chandra Bose" }, answer: "C" },
+      { id: 2, category: "Modern History & Socio-Religious Reforms", question: "Which of the following pacts was endorsed at the 1931 Karachi Session of the INC?", options: { A: "Poona Pact", B: "Gandhi-Irwin Pact", C: "Lucknow Pact", D: "Shimla Pact" }, answer: "B" },
+      { id: 3, category: "Modern History & Socio-Religious Reforms", question: "In which Round Table Conference (RTC) did the Indian National Congress participate, represented solely by Mahatma Gandhi?", options: { A: "First RTC (1930)", B: "Second RTC (1931)", C: "Third RTC (1932)", D: "Both First and Second RTCs" }, answer: "B" },
+      { id: 4, category: "Modern History & Socio-Religious Reforms", question: "At which INC session was the goal of 'Purna Swaraj' (Complete Independence) first declared?", options: { A: "Calcutta Session, 1928", B: "Lahore Session, 1929", C: "Karachi Session, 1931", D: "Haripura Session, 1938" }, answer: "B" },
+      { id: 5, category: "Modern History & Socio-Religious Reforms", question: "Why is January 26 chosen as India's Republic Day instead of November 26?", options: { A: "The Constituent Assembly first met on January 26, 1946", B: "The First Independence Day was celebrated on January 26, 1930", C: "The Gandhi-Irwin Pact was signed on January 26, 1931", D: "The Quit India Movement began on January 26, 1942" }, answer: "B" },
+      { id: 6, category: "Modern History & Socio-Religious Reforms", question: "Whom did Subhas Chandra Bose defeat in the 1939 Tripuri Session election for the INC Presidency?", options: { A: "Maulana Abul Kalam Azad", B: "Rajendra Prasad", C: "Pattabhi Sitaramayya", D: "C. Rajagopalachari" }, answer: "C" },
+      { id: 7, category: "Modern History & Socio-Religious Reforms", question: "Which political party was founded by Subhas Chandra Bose in 1939 after resigning from the INC?", options: { A: "Swaraj Party", B: "All India Forward Bloc", C: "Hindustan Socialist Republican Association", D: "Azad Hind Party" }, answer: "B" },
+      { id: 8, category: "Modern History & Socio-Religious Reforms", question: "Who was appointed as the first Chairperson of the National Planning Committee constituted in 1938 by Subhas Chandra Bose?", options: { A: "Jawaharlal Nehru", B: "Sardar Patel", C: "M. Visvesvaraya", D: "Subhas Chandra Bose" }, answer: "A" },
+      { id: 9, category: "Modern History & Socio-Religious Reforms", question: "The Hindu Widows' Remarriage Act of 1856 was enacted primarily due to the sustained efforts of which reformer?", options: { A: "Raja Ram Mohan Roy", B: "Ishwar Chandra Vidyasagar", C: "Dayananda Saraswati", D: "Keshab Chandra Sen" }, answer: "B" },
+      { id: 10, category: "Modern History & Socio-Religious Reforms", question: "Which Governor-General abolished the practice of Sati in 1829 with the help of Raja Ram Mohan Roy?", options: { A: "Lord Dalhousie", B: "Lord Canning", C: "Lord William Bentinck", D: "Lord Cornwallis" }, answer: "C" },
+      { id: 11, category: "Modern History & Socio-Religious Reforms", question: "Which organization was founded by Raja Ram Mohan Roy in 1814 before the Brahmo Sabha/Samaj?", options: { A: "Tattvabodhini Sabha", B: "Atmiya Sabha", C: "Prarthana Samaj", D: "Satyashodhak Samaj" }, answer: "B" },
+      { id: 12, category: "Modern History & Socio-Religious Reforms", question: "Who founded the Vidhwa Vivah Punruttejak Mandal (1865) and who founded the Widow Remarriage Association (1861), respectively?", options: { A: "Vishnu Shastri Pandit and M.G. Ranade", B: "M.G. Ranade and Ishwar Chandra Vidyasagar", C: "Keshab Chandra Sen and Raja Ram Mohan Roy", D: "Jyotirao Phule and Atmaram Pandurang" }, answer: "A" },
+      { id: 13, category: "Modern History & Socio-Religious Reforms", question: "The Battle of Bedara (also known as Battle of Chinsura or Hooghly) in 1759 was fought between which two European powers?", options: { A: "British and French", B: "British and Portuguese", C: "British and Dutch", D: "French and Dutch" }, answer: "C" },
+      { id: 14, category: "Modern History & Socio-Religious Reforms", question: "Who founded the Servants of India Society in 1905?", options: { A: "Lala Lajpat Rai", B: "Gopal Krishna Gokhale", C: "Bal Gangadhar Tilak", D: "Dadabhai Naoroji" }, answer: "B" },
+      { id: 15, category: "Modern History & Socio-Religious Reforms", question: "The Paramahansa Mandali was established in Maharashtra in 1849 by:", options: { A: "Jyotirao Phule", B: "Atmaram Pandurang", C: "Dadoba Pandurang", D: "M.G. Ranade" }, answer: "C" },
+      { id: 16, category: "Modern History & Socio-Religious Reforms", question: "Which of the following statements regarding the Theosophical Society is INCORRECT?", options: { A: "It was founded in 1875 in New York by H.P. Blavatsky and H.S. Olcott", B: "Its headquarters shifted to Adyar, Madras in 1882", C: "Annie Besant was one of its founding members", D: "Annie Besant later assumed its chairmanship" }, answer: "C" },
+      { id: 17, category: "Modern History & Socio-Religious Reforms", question: "Who led the Young Bengal Movement in the 1830s?", options: { A: "Henry Vivian Derozio", B: "Debendranath Tagore", C: "Swami Vivekananda", D: "Bankim Chandra Chattopadhyay" }, answer: "A" },
+      { id: 18, category: "Modern History & Socio-Religious Reforms", question: "In which year did Swami Vivekananda deliver his famous Chicago speech at the Parliament of the World's Religions?", options: { A: "1863", B: "1893", C: "1897", D: "1902" }, answer: "B" },
+
+      // PART 2: Ancient & Medieval History, Art & Culture (Q19–Q32)
+      { id: 19, category: "Ancient & Medieval History, Art & Culture", question: "In the Gupta-period district (Vishaya) administration documented in the Damodarpur copper plate inscriptions, who was designated as the head of the guild of artisans and craftsmen?", options: { A: "Prathama Kayastha", B: "Prathama Kulika", C: "Nagara Shreshthin", D: "Sarthavaha" }, answer: "B" },
+      { id: 20, category: "Ancient & Medieval History, Art & Culture", question: "In Gupta administration, what was the role of the Sarthavaha?", options: { A: "Chief Banker", B: "Chief Scribe/Clerk", C: "Leader of Merchant Caravans", D: "Officer of Justice" }, answer: "C" },
+      { id: 21, category: "Ancient & Medieval History, Art & Culture", question: "Which of the following Gupta administrative offices was NOT held by Harisena, the court poet of Samudragupta?", options: { A: "Kumaramatya", B: "Sandhivigrahika", C: "Mahadandanayaka", D: "Nagara Shreshthin" }, answer: "D" },
+      { id: 22, category: "Ancient & Medieval History, Art & Culture", question: "The Sandhivigrahika in the Gupta Empire was the officer in charge of:", options: { A: "Land Revenue", B: "War and Peace (Foreign Affairs)", C: "Royal Treasury", D: "Market Regulation" }, answer: "B" },
+      { id: 23, category: "Ancient & Medieval History, Art & Culture", question: "Which monument in Delhi is considered the earliest surviving specimen to incorporate a true 'Double Dome' in India?", options: { A: "Humayun's Tomb", B: "Tomb of Sikandar Lodi", C: "Qutub Minar", D: "Jama Masjid" }, answer: "B" },
+      { id: 24, category: "Ancient & Medieval History, Art & Culture", question: "Humayun's Tomb in Delhi was designed by which Persian architect in the Charbagh style?", options: { A: "Ustad Ahmad Lahori", B: "Mirak Mirza Ghiyas", C: "Yaqut of Dabul", D: "Behzad" }, answer: "B" },
+      { id: 25, category: "Ancient & Medieval History, Art & Culture", question: "The Gol Gumbaz in Bijapur (built under the Adil Shahi dynasty) was designed by:", options: { A: "Yaqut of Dabul", B: "Mirak Mirza Ghiyas", C: "Quli Qutb Shah", D: "Ismail Khan" }, answer: "A" },
+      { id: 26, category: "Ancient & Medieval History, Art & Culture", question: "The Chennakeshava Temple at Belur and Hoysaleswara Temple at Halebidu, known for their star-shaped (stellate) ground plans, were built by which dynasty?", options: { A: "Chalukyas of Badami", B: "Hoysalas", C: "Pallavas", D: "Cholas" }, answer: "B" },
+      { id: 27, category: "Ancient & Medieval History, Art & Culture", question: "Match the following literary works with their authors: 1. Mitakshara — (a) Jimutavahana, 2. Dayabhaga — (b) Dandin, 3. Dashakumaracharita — (c) Vijnaneshwara, 4. Mattavilasa Prahasana — (d) Mahendravarman I", options: { A: "1-c, 2-a, 3-b, 4-d", B: "1-a, 2-c, 3-b, 4-d", C: "1-c, 2-b, 3-a, 4-d", D: "1-d, 2-a, 3-b, 4-c" }, answer: "A" },
+      { id: 28, category: "Ancient & Medieval History, Art & Culture", question: "The famous Dilwara Jain Temples at Mount Abu, Rajasthan, are predominantly constructed using:", options: { A: "Red Sandstone", B: "White Marble", C: "Black Basalt", D: "Soapstone" }, answer: "B" },
+      { id: 29, category: "Ancient & Medieval History, Art & Culture", question: "In which style of temple architecture are the Dilwara Temples built?", options: { A: "Dravida style", B: "Maru-Gurjara (Solanki) style", C: "Vesara style", D: "Kalinga style" }, answer: "B" },
+      { id: 30, category: "Ancient & Medieval History, Art & Culture", question: "Terah Taali, a traditional folk dance of Rajasthan, is predominantly performed by women of the Kamad community in reverence of which deity?", options: { A: "Baba Ramdevji", B: "Tejaji", C: "Gogaji", D: "Pabuji" }, answer: "A" },
+      { id: 31, category: "Ancient & Medieval History, Art & Culture", question: "Tertali, a folk dance often confused with Rajasthan's Terah Taali, belongs to which state?", options: { A: "Gujarat", B: "Madhya Pradesh", C: "Chhattisgarh", D: "Uttar Pradesh" }, answer: "B" },
+      { id: 32, category: "Ancient & Medieval History, Art & Culture", question: "Which Indian language was officially accorded Classical Language status in 2014?", options: { A: "Malayalam", B: "Odia", C: "Telugu", D: "Kannada" }, answer: "B" },
+
+      // PART 3: Indian Polity & Constitution (Q33–Q50)
+      { id: 33, category: "Indian Polity & Constitution", question: "In the context of the Preamble to the Indian Constitution, what does the term 'Republic' signify?", options: { A: "The state has no official religion", B: "The head of the state is elected for a fixed term rather than being a hereditary monarch", C: "Parliamentary laws cannot be reviewed by courts", D: "Citizens make all laws directly through referendums" }, answer: "B" },
+      { id: 34, category: "Indian Polity & Constitution", question: "Who famously called the Preamble the \"Identity Card of the Constitution\"?", options: { A: "K.M. Munshi", B: "N.A. Palkhivala", C: "B.R. Ambedkar", D: "Alladi Krishnaswami Aiyar" }, answer: "B" },
+      { id: 35, category: "Indian Polity & Constitution", question: "Who described the Preamble as the \"Political Horoscope\" of our sovereign democratic republic?", options: { A: "N.A. Palkhivala", B: "K.M. Munshi", C: "Jawaharlal Nehru", D: "Rajendra Prasad" }, answer: "B" },
+      { id: 36, category: "Indian Polity & Constitution", question: "How many types of Justice, Liberty, and Equality are mentioned in the Preamble of India, respectively?", options: { A: "2, 5, 3", B: "3, 5, 2", C: "3, 4, 2", D: "2, 4, 3" }, answer: "B" },
+      { id: 37, category: "Indian Polity & Constitution", question: "Which of the following is NOT prescribed as a Fundamental Duty under Article 51A of the Constitution?", options: { A: "To cast vote in general elections", B: "To safeguard public property and abjure violence", C: "To develop scientific temper and humanism", D: "To promote harmony and common brotherhood" }, answer: "A" },
+      { id: 38, category: "Indian Polity & Constitution", question: "Fundamental Duties were added to the Indian Constitution on the recommendation of which committee?", options: { A: "Sarkaria Commission", B: "Swaran Singh Committee", C: "Balwant Rai Mehta Committee", D: "Verma Committee" }, answer: "B" },
+      { id: 39, category: "Indian Polity & Constitution", question: "Which Constitutional Amendment added the 11th Fundamental Duty (Article 51A(k)) requiring parents/guardians to provide education to children aged 6–14 years?", options: { A: "42nd Amendment Act, 1976", B: "44th Amendment Act, 1978", C: "86th Amendment Act, 2002", D: "91st Amendment Act, 2003" }, answer: "C" },
+      { id: 40, category: "Indian Polity & Constitution", question: "Which sub-clause of Article 51A deals with protecting and improving the natural environment including forests, lakes, rivers, and wildlife?", options: { A: "51A(f)", B: "51A(g)", C: "51A(h)", D: "51A(i)" }, answer: "B" },
+      { id: 41, category: "Indian Polity & Constitution", question: "Which Article empowers the State to make provisions for reservation of appointments or posts in favor of any backward class not adequately represented in state services?", options: { A: "Article 15(4)", B: "Article 16(4)", C: "Article 16(6)", D: "Article 19(2)" }, answer: "B" },
+      { id: 42, category: "Indian Polity & Constitution", question: "Reasonable restrictions on Freedom of Speech and Expression (such as defamation, contempt of court, sovereignty and integrity of India) are listed under:", options: { A: "Article 19(1)(a)", B: "Article 19(2)", C: "Article 20", D: "Article 21" }, answer: "B" },
+      { id: 43, category: "Indian Polity & Constitution", question: "Under Article 243E, if a Panchayat is dissolved before the expiration of its normal 5-year duration, the newly elected Panchayat serves for:", options: { A: "A full fresh term of 5 years", B: "The remainder of the term only", C: "3 years", D: "Until the next general assembly election" }, answer: "B" },
+      { id: 44, category: "Indian Polity & Constitution", question: "Which Article of the Constitution deals with the composition and constitution of the State Finance Commission for Panchayats?", options: { A: "Article 243G", B: "Article 243H", C: "Article 243I", D: "Article 243K" }, answer: "C" },
+      { id: 45, category: "Indian Polity & Constitution", question: "What is the minimum age required to contest a Panchayat election in India?", options: { A: "18 years", B: "21 years", C: "25 years", D: "30 years" }, answer: "B" },
+      { id: 46, category: "Indian Polity & Constitution", question: "The PESA Act (Panchayats Extension to Scheduled Areas Act) was enacted in which year?", options: { A: "1992", B: "1993", C: "1996", D: "1999" }, answer: "C" },
+      { id: 47, category: "Indian Polity & Constitution", question: "Which of the following statements about the Vice President of India is INCORRECT?", options: { A: "Elected by an electoral college of members of both Houses of Parliament", B: "Nominated members of both Houses participate in the election", C: "A resolution for removal can be initiated in either House of Parliament", D: "Acts as ex-officio Chairperson of the Rajya Sabha" }, answer: "C" },
+      { id: 48, category: "Indian Polity & Constitution", question: "By what majority must the Rajya Sabha pass a resolution to remove the Vice President of India?", options: { A: "Simple Majority", B: "Effective Majority", C: "Special Majority (2/3rd of total membership)", D: "Two-thirds of members present and voting" }, answer: "B" },
+      { id: 49, category: "Indian Polity & Constitution", question: "Under which Article is the President empowered to establish an Inter-State Council to coordinate policy and resolve disputes between states?", options: { A: "Article 262", B: "Article 263", C: "Article 280", D: "Article 312" }, answer: "B" },
+      { id: 50, category: "Indian Polity & Constitution", question: "Who is the ex-officio Chairperson of the Zonal Councils established under the States Reorganisation Act, 1956?", options: { A: "Prime Minister", B: "President of India", C: "Union Home Minister", D: "Chief Justice of India" }, answer: "C" },
+
+      // PART 4: Geography & Environment (Q51–Q66)
+      { id: 51, category: "Geography & Environment", question: "Where is the headquarters of the Rubber Board of India and the Coffee Board of India located, respectively?", options: { A: "Bengaluru and Kottayam", B: "Kottayam and Bengaluru", C: "Kochi and Mysuru", D: "Thiruvananthapuram and Chickmagalur" }, answer: "B" },
+      { id: 52, category: "Geography & Environment", question: "The Baba Budan Hills in Karnataka are famous for the cultivation of which crop?", options: { A: "Tea", B: "Rubber", C: "Coffee (Arabica, Robusta, Liberica)", D: "Cardamom" }, answer: "C" },
+      { id: 53, category: "Geography & Environment", question: "Natural rubber is an equatorial crop requiring:", options: { A: "Rainfall >200 cm and temperature >25°C", B: "Rainfall 50–100 cm and temperature 15–20°C", C: "Rainfall >150 cm and frost-free winters", D: "Black cotton soil and dry heat" }, answer: "A" },
+      { id: 54, category: "Geography & Environment", question: "Tarapur Atomic Power Station (TAPS 1 & 2) in Maharashtra was built with Boiling Water Reactors (BWRs) in collaboration with which country?", options: { A: "Soviet Union", B: "Canada", C: "United States", D: "France" }, answer: "C" },
+      { id: 55, category: "Geography & Environment", question: "The Rajasthan Atomic Power Station (Rawatbhata) was set up with the technical assistance of:", options: { A: "Russia", B: "Canada", C: "USA", D: "Germany" }, answer: "B" },
+      { id: 56, category: "Geography & Environment", question: "Which nuclear power plant in Tamil Nadu operates a Fast Breeder Reactor established with Russian help?", options: { A: "Kudankulam", B: "Kalpakkam", C: "Kaiga", D: "Narora" }, answer: "B" },
+      { id: 57, category: "Geography & Environment", question: "Which of the following ranges is NOT part of the Trans-Himalayas?", options: { A: "Karakoram", B: "Ladakh", C: "Zanskar", D: "Shiwalik" }, answer: "D" },
+      { id: 58, category: "Geography & Environment", question: "The Indus River flows northwestward between which two mountain ranges?", options: { A: "Karakoram and Ladakh", B: "Ladakh and Zanskar", C: "Greater Himalayas and Lesser Himalayas", D: "Pir Panjal and Dhauladhar" }, answer: "B" },
+      { id: 59, category: "Geography & Environment", question: "The Main Central Thrust (MCT) separates which two Himalayan zones?", options: { A: "Trans-Himalayas and Greater Himalayas", B: "Greater Himalayas and Lesser Himalayas", C: "Lesser Himalayas and Shiwaliks", D: "Shiwaliks and Northern Plains" }, answer: "B" },
+      { id: 60, category: "Geography & Environment", question: "The Siachen Glacier is located in which mountain range and feeds which river?", options: { A: "Ladakh Range; Shyok River", B: "Karakoram Range; Nubra River", C: "Zanskar Range; Zanskar River", D: "Greater Himalayas; Bhagirathi River" }, answer: "B" },
+      { id: 61, category: "Geography & Environment", question: "The longest tributary of the Indus River, which enters India through the Shipki La pass, is:", options: { A: "Chenab", B: "Jhelum", C: "Satluj", D: "Beas" }, answer: "C" },
+      { id: 62, category: "Geography & Environment", question: "Where does the Beas River join the Satluj River, giving rise to India's longest canal (Indira Gandhi Canal)?", options: { A: "Harike (Punjab)", B: "Ropar (Punjab)", C: "Devprayag (Uttarakhand)", D: "Mithankot (Pakistan)" }, answer: "A" },
+      { id: 63, category: "Geography & Environment", question: "The Bailadila range of hills in Dantewada district, Chhattisgarh, is famous for:", options: { A: "Bauxite", B: "Iron Ore", C: "Coal", D: "Manganese" }, answer: "B" },
+      { id: 64, category: "Geography & Environment", question: "Panchpatmali deposits in Odisha are well-known reserves of which mineral?", options: { A: "Iron Ore", B: "Bauxite", C: "Copper", D: "Mica" }, answer: "B" },
+      { id: 65, category: "Geography & Environment", question: "Hawaiian volcanoes like Mauna Loa and Mauna Kea are prominent examples of which type of volcano?", options: { A: "Composite Volcano", B: "Shield Volcano", C: "Caldera", D: "Flood Basalt Province" }, answer: "B" },
+      { id: 66, category: "Geography & Environment", question: "Which of the following Solar Power Parks is INCORRECTLY matched with its state?", options: { A: "Pavagada Solar Park — Karnataka", B: "Kurnool Ultra Mega Solar Park — Andhra Pradesh", C: "Charanka Solar Park — Rajasthan", D: "Rewa Solar Park — Madhya Pradesh" }, answer: "C" },
+
+      // PART 5: Physics, Chemistry & Biology (Q67–Q88)
+      { id: 67, category: "Physics, Chemistry & Biology", question: "To obtain a virtual, erect, and magnified image using a concave mirror, where should the object be placed?", options: { A: "At the center of curvature (C)", B: "Between focus (F) and center of curvature (C)", C: "Between the pole (P) and principal focus (F)", D: "Beyond the center of curvature (C)" }, answer: "C" },
+      { id: 68, category: "Physics, Chemistry & Biology", question: "A concave mirror forms a real, inverted image of the same size as the object at a distance of 30 cm. What is its focal length?", options: { A: "30 cm", B: "15 cm", C: "60 cm", D: "10 cm" }, answer: "B" },
+      { id: 69, category: "Physics, Chemistry & Biology", question: "Which type of mirror ALWAYS forms a virtual, erect, and diminished image regardless of object position?", options: { A: "Concave mirror", B: "Convex mirror", C: "Plane mirror", D: "Parabolic mirror" }, answer: "B" },
+      { id: 70, category: "Physics, Chemistry & Biology", question: "A converging lens (convex lens) behaves identically in image formation to which type of mirror?", options: { A: "Convex mirror", B: "Concave mirror", C: "Plane mirror", D: "None of the above" }, answer: "B" },
+      { id: 71, category: "Physics, Chemistry & Biology", question: "Why does steam at 100°C cause significantly more severe burns than boiling water at 100°C?", options: { A: "Steam has higher specific heat capacity", B: "Steam possesses extra latent heat of vaporization", C: "Steam has a higher boiling point under normal pressure", D: "Steam conducts heat faster through air" }, answer: "B" },
+      { id: 72, category: "Physics, Chemistry & Biology", question: "Which of the following elements does NOT belong to the Alkaline Earth Metals (Group 2)?", options: { A: "Magnesium", B: "Calcium", C: "Potassium", D: "Barium" }, answer: "C" },
+      { id: 73, category: "Physics, Chemistry & Biology", question: "How many total elements, naturally occurring elements, groups, and periods are in the Modern Periodic Table, respectively?", options: { A: "118, 94, 18, 7", B: "118, 92, 7, 18", C: "114, 94, 18, 7", D: "118, 98, 16, 7" }, answer: "A" },
+      { id: 74, category: "Physics, Chemistry & Biology", question: "Group 17 elements in the periodic table are commonly known as:", options: { A: "Alkali Metals", B: "Chalcogens", C: "Halogens", D: "Noble Gases" }, answer: "C" },
+      { id: 75, category: "Physics, Chemistry & Biology", question: "In 1932, James Chadwick discovered the neutron by bombarding a thin sheet of which element with alpha particles?", options: { A: "Gold", B: "Beryllium", C: "Boron", D: "Carbon" }, answer: "B" },
+      { id: 76, category: "Physics, Chemistry & Biology", question: "Rutherford used a thin gold foil in 1911 to discover the:", options: { A: "Electron", B: "Neutron", C: "Atomic Nucleus", D: "Proton mass" }, answer: "C" },
+      { id: 77, category: "Physics, Chemistry & Biology", question: "During Alpha (α) decay, the atomic number and mass number of a nucleus decrease by:", options: { A: "1 and 2, respectively", B: "2 and 4, respectively", C: "4 and 2, respectively", D: "1 and 0, respectively" }, answer: "B" },
+      { id: 78, category: "Physics, Chemistry & Biology", question: "According to Graham's Law of Diffusion, under constant temperature and pressure, the rate of diffusion of a gas is inversely proportional to the square root of its:", options: { A: "Volume", B: "Density or Molar Mass", C: "Pressure", D: "Absolute Temperature" }, answer: "B" },
+      { id: 79, category: "Physics, Chemistry & Biology", question: "Which cell organelle is primarily responsible for lipid synthesis, steroid hormone synthesis, and detoxification of drugs?", options: { A: "Rough Endoplasmic Reticulum (RER)", B: "Smooth Endoplasmic Reticulum (SER)", C: "Golgi Apparatus", D: "Lysosome" }, answer: "B" },
+      { id: 80, category: "Physics, Chemistry & Biology", question: "Who discovered the living cell in 1674?", options: { A: "Robert Hooke", B: "Antonie van Leeuwenhoek", C: "Robert Brown", D: "Rudolf Virchow" }, answer: "B" },
+      { id: 81, category: "Physics, Chemistry & Biology", question: "The cell wall in bacteria, fungi, and plants is made up of which materials, respectively?", options: { A: "Cellulose, Chitin, Peptidoglycan", B: "Peptidoglycan, Chitin, Cellulose", C: "Chitin, Peptidoglycan, Cellulose", D: "Peptidoglycan, Cellulose, Chitin" }, answer: "B" },
+      { id: 82, category: "Physics, Chemistry & Biology", question: "Which cell organelle is known as the \"Post Office of the Cell\" because it packages and dispatches materials?", options: { A: "Mitochondria", B: "Ribosome", C: "Golgi Apparatus", D: "Lysosome" }, answer: "C" },
+      { id: 83, category: "Physics, Chemistry & Biology", question: "Who discovered ribosomes, the site of protein synthesis?", options: { A: "George E. Palade", B: "Christian de Duve", C: "Robert Brown", D: "J.E. Purkinje" }, answer: "A" },
+      { id: 84, category: "Physics, Chemistry & Biology", question: "Which two cell organelles possess their own DNA and ribosomes?", options: { A: "Golgi apparatus and Lysosome", B: "Mitochondria and Plastids", C: "Endoplasmic Reticulum and Vacuole", D: "Nucleus and Centrosome" }, answer: "B" },
+      { id: 85, category: "Physics, Chemistry & Biology", question: "Who coined the term protoplasm (cytoplasm + nucleoplasm)?", options: { A: "Schleiden and Schwann", B: "J.E. Purkinje", C: "Rudolf Virchow", D: "Robert Hooke" }, answer: "B" },
+      { id: 86, category: "Physics, Chemistry & Biology", question: "What is the main energy currency of the cell produced in the inner folded membrane (cristae) of mitochondria?", options: { A: "DNA", B: "RNA", C: "ATP (Adenosine Triphosphate)", D: "NADPH" }, answer: "C" },
+      { id: 87, category: "Physics, Chemistry & Biology", question: "Which organelle is called the \"Suicidal Bag of the Cell\" due to the presence of hydrolytic enzymes?", options: { A: "Peroxisome", B: "Lysosome", C: "Centriole", D: "Nucleolus" }, answer: "B" },
+      { id: 88, category: "Physics, Chemistry & Biology", question: "Which organelle removes toxins by forming oxidative crystals?", options: { A: "Peroxisome", B: "Centrosome", C: "Ribosome", D: "Vacuole" }, answer: "A" },
+
+      // PART 6: Computers, Static GK & Current Affairs (Q89–Q105)
+      { id: 89, category: "Computers, Static GK & Current Affairs", question: "Which of the following is an example of a Single-User, Single-Tasking Operating System?", options: { A: "Windows 10", B: "macOS", C: "MS-DOS", D: "Linux" }, answer: "C" },
+      { id: 90, category: "Computers, Static GK & Current Affairs", question: "Linux and UNIX belong to which category of Operating Systems?", options: { A: "Single-User, Single-Tasking", B: "Single-User, Multi-Tasking", C: "Multi-User, Multi-Tasking", D: "Real-Time Batch Only" }, answer: "C" },
+      { id: 91, category: "Computers, Static GK & Current Affairs", question: "In Windows File Explorer, which keyboard shortcut is used to create a new folder?", options: { A: "Ctrl + N", B: "Ctrl + Shift + N", C: "Ctrl + Alt + F", D: "Alt + Shift + N" }, answer: "B" },
+      { id: 92, category: "Computers, Static GK & Current Affairs", question: "In Windows File Explorer, what does the shortcut Ctrl + N do?", options: { A: "Creates a new folder", B: "Opens a new File Explorer window", C: "Renames the selected file", D: "Deletes the folder permanently" }, answer: "B" },
+      { id: 93, category: "Computers, Static GK & Current Affairs", question: "Group Captain Shubhanshu Shukla was selected by ISRO to fly to the International Space Station (ISS) as an Indian Gaganyatri under which space mission?", options: { A: "Artemis II", B: "Axiom-4", C: "Polaris Dawn", D: "Crew-9" }, answer: "B" },
+      { id: 94, category: "Computers, Static GK & Current Affairs", question: "Who was the Commander of the Axiom-4 mission?", options: { A: "Peggy Whitson", B: "Tibor Kapu", C: "Sławosz Uznański", D: "Sunita Williams" }, answer: "A" },
+      { id: 95, category: "Computers, Static GK & Current Affairs", question: "Which rocket was used to launch the Axiom-4 mission to the International Space Station?", options: { A: "PSLV-XL", B: "Falcon 9 (SpaceX)", C: "Atlas V", D: "Ariane 6" }, answer: "B" },
+      { id: 96, category: "Computers, Static GK & Current Affairs", question: "In January 2026, the Indian Navy's indigenously constructed stitched sailing vessel INSV Kaundinya arrived in which overseas city after completing its maiden voyage from Porbandar?", options: { A: "Dubai", B: "Muscat (Oman)", C: "Colombo", D: "Malé" }, answer: "B" },
+      { id: 97, category: "Computers, Static GK & Current Affairs", question: "What was the official theme for World Mental Health Day (observed on 10 October 2026)?", options: { A: "Mental Health is a Universal Human Right", B: "Lived Experiences Heard: Real Voices, Real Change", C: "It is Time to Prioritize Mental Health in the Workplace", D: "Make Mental Health & Well-Being for All a Global Priority" }, answer: "B" },
+      { id: 98, category: "Computers, Static GK & Current Affairs", question: "India's first indigenously developed CAR-T cell therapy (NexCAR19) for blood cancer was developed collaboratively by Tata Memorial Centre, ImmunoACT, and which IIT?", options: { A: "IIT Delhi", B: "IIT Madras", C: "IIT Bombay", D: "IIT Kanpur" }, answer: "C" },
+      { id: 99, category: "Computers, Static GK & Current Affairs", question: "Under PMGSY Phase IV (approved with an outlay of ₹70,125 crore for 2024–25 to 2028–29), approximately how many eligible unconnected habitations are targeted for all-weather road connectivity?", options: { A: "10,000", B: "25,000", C: "40,000", D: "50,000" }, answer: "B" },
+      { id: 100, category: "Computers, Static GK & Current Affairs", question: "Who won the Ballon d'Or 2024 award for the Best Men's Footballer of the World?", options: { A: "Vinícius Júnior", B: "Rodri (Spain)", C: "Jude Bellingham", D: "Erling Haaland" }, answer: "B" },
+      { id: 101, category: "Computers, Static GK & Current Affairs", question: "In January 2026, the Ministry of Panchayati Raj launched which WhatsApp-based digital assistant/chatbot in collaboration with UNICEF?", options: { A: "e-Gram", B: "Pancham", C: "GraminSetu", D: "Samvad" }, answer: "B" },
+      { id: 102, category: "Computers, Static GK & Current Affairs", question: "Which is the largest Solar Power Park in India (located in Rajasthan, capacity 2,245 MW)?", options: { A: "Pavagada Solar Park", B: "Bhadla Solar Park", C: "Charanka Solar Park", D: "Kurnool Solar Park" }, answer: "B" },
+      { id: 103, category: "Computers, Static GK & Current Affairs", question: "How many total languages currently hold Classical Language status in India after the 2024 additions (Pali, Prakrit, Bengali, Marathi, Assamese)?", options: { A: "6", B: "9", C: "11", D: "12" }, answer: "C" },
+      { id: 104, category: "Computers, Static GK & Current Affairs", question: "The Sarkaria Commission (1983), which led to the creation of the first Inter-State Council in 1990, dealt with:", options: { A: "Banking Reforms", B: "Centre-State Relations", C: "Panchayati Raj", D: "Judicial Appointments" }, answer: "B" },
+      { id: 105, category: "Computers, Static GK & Current Affairs", question: "Where is the headquarters of the International Solar Alliance (ISA) located?", options: { A: "Geneva, Switzerland", B: "Paris, France", C: "Gurugram, India", D: "Nairobi, Kenya" }, answer: "C" }
+    ];
+
+    const TOPICS = [
+      "All Topics",
+      "Modern History & Socio-Religious Reforms",
+      "Ancient & Medieval History, Art & Culture",
+      "Indian Polity & Constitution",
+      "Geography & Environment",
+      "Physics, Chemistry & Biology",
+      "Computers, Static GK & Current Affairs"
+    ];
+
+    const STORAGE_KEY = "rrb_ntpc_lec04_105_v1";
+
+    let state = {
+      answers: {},
+      mode: "practice",      // 'practice' | 'exam'
+      submitted: false,
+      statusFilter: "all",   // 'all' | 'unanswered' | 'answered' | 'wrong'
+      topicFilter: "All Topics",
+      theme: "light",
+      elapsedSeconds: 0,
+      negativeMarking: false
+    };
+
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          state.theme = "dark";
+        }
+      } catch (e) { console.warn("localStorage load failed:", e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.warn("localStorage save failed:", e); }
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+    }
+
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      const p = (n) => String(n).padStart(2, "0");
+      return h > 0 ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+      document.getElementById("timerPlayIcon").classList.toggle("hidden", isTimerRunning);
+      document.getElementById("timerPauseIcon").classList.toggle("hidden", !isTimerRunning);
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+      } else {
+        isTimerRunning = true;
+        timerInterval = setInterval(() => {
+          state.elapsedSeconds += 1;
+          document.getElementById("timerDisplay").textContent = formatTime(state.elapsedSeconds);
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      state.elapsedSeconds = 0;
+      saveState();
+      updateTimerUI();
+    }
+
+    function computeStats() {
+      let answered = 0, correct = 0, wrong = 0;
+      const byCategory = {};
+      QUESTIONS.forEach((q) => {
+        if (!byCategory[q.category]) byCategory[q.category] = { total: 0, answered: 0, correct: 0, wrong: 0 };
+        byCategory[q.category].total += 1;
+        const a = state.answers[q.id];
+        if (a) {
+          answered += 1;
+          byCategory[q.category].answered += 1;
+          if (a === q.answer) {
+            correct += 1;
+            byCategory[q.category].correct += 1;
+          } else {
+            wrong += 1;
+            byCategory[q.category].wrong += 1;
+          }
+        }
+      });
+      const unanswered = QUESTIONS.length - answered;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const netScore = Math.max(-105, +(correct - (wrong / 3)).toFixed(2));
+      return { total: QUESTIONS.length, answered, correct, wrong, unanswered, accuracy, netScore, byCategory };
+    }
+
+    function renderModeButtons() {
+      const active = "bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-sm";
+      const idle = "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      document.getElementById("modePracticeBtn").className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.mode === "practice" ? active : idle}`;
+      document.getElementById("modeExamBtn").className = `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.mode === "exam" ? active : idle}`;
+    }
+
+    function renderHeaderStats() {
+      const s = computeStats();
+      document.getElementById("progressBar").style.width = `${Math.round((s.answered / s.total) * 100)}%`;
+      document.getElementById("progressText").textContent = `${s.answered} / ${s.total} answered`;
+      const badge = document.getElementById("liveScoreBadge");
+      const showScore = state.submitted || (state.mode === "practice" && s.answered > 0);
+      badge.classList.toggle("hidden", !showScore);
+      if (showScore) badge.textContent = `Score: ${s.correct} / ${s.total}`;
+    }
+
+    function renderFilters() {
+      const s = computeStats();
+      const showWrong = state.submitted || state.mode === "practice";
+      const statusItems = [
+        { id: "all", label: `All (${s.total})` },
+        { id: "unanswered", label: `Unanswered (${s.unanswered})` },
+        { id: "answered", label: `Answered (${s.answered})` }
+      ];
+      if (showWrong) statusItems.push({ id: "wrong", label: `Wrong (${s.wrong})` });
+
+      const sfEl = document.getElementById("statusFilters");
+      sfEl.innerHTML = statusItems.map(item => `
+        <button type="button" data-status="${item.id}" class="status-pill px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition shrink-0 ${
+          state.statusFilter === item.id
+            ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white"
+            : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400"
+        }">${item.label}</button>
+      `).join("");
+
+      sfEl.querySelectorAll(".status-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.statusFilter = btn.dataset.status;
+          saveState();
+          renderFilters();
+          renderQuestions();
+        });
+      });
+
+      const tfEl = document.getElementById("categoryFilters");
+      tfEl.innerHTML = TOPICS.map(cat => {
+        const count = cat === "All Topics" ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat).length;
+        const active = state.topicFilter === cat;
+        return `
+          <button type="button" data-topic="${cat}" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition shrink-0 ${
+            active
+              ? "bg-brand-600 text-white border-brand-600 shadow-sm"
+              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-brand-400"
+          }">${cat} (${count})</button>
+        `;
+      }).join("");
+
+      tfEl.querySelectorAll(".topic-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.topicFilter = btn.dataset.topic;
+          saveState();
+          renderFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        if (state.topicFilter !== "All Topics" && q.category !== state.topicFilter) return false;
+        const userAns = state.answers[q.id];
+        if (state.statusFilter === "unanswered" && userAns) return false;
+        if (state.statusFilter === "answered" && !userAns) return false;
+        if (state.statusFilter === "wrong") {
+          const reveal = state.submitted || state.mode === "practice";
+          if (!reveal || !userAns || userAns === q.answer) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const list = getFilteredQuestions();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No questions match the current filter.</p>
+            <button id="clearFiltersBtn" type="button" class="mt-3 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition">Show All 105 Questions</button>
+          </div>`;
+        document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+          state.statusFilter = "all";
+          state.topicFilter = "All Topics";
+          saveState();
+          renderFilters();
+          renderQuestions();
+        });
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = state.answers[q.id];
+        const reveal = state.submitted || (state.mode === "practice" && Boolean(userAns));
+        const isCorrect = userAns === q.answer;
+
+        const optionsHtml = Object.entries(q.options).map(([key, text]) => {
+          const selected = userAns === key;
+          const isKey = key === q.answer;
+          let rowCls = "bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80 hover:border-brand-400";
+          let badgeCls = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+          let icon = "";
+
+          if (!reveal && selected) {
+            rowCls = "bg-brand-50 dark:bg-brand-600/15 border-brand-500 ring-1 ring-brand-500";
+            badgeCls = "bg-brand-600 text-white border-brand-600";
+          } else if (reveal) {
+            if (isKey) {
+              rowCls = "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 ring-1 ring-emerald-500/40";
+              badgeCls = "bg-emerald-600 text-white border-emerald-600";
+              icon = `<svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+            } else if (selected && !isKey) {
+              rowCls = "bg-rose-50 dark:bg-rose-950/50 border-rose-500 ring-1 ring-rose-500/40";
+              badgeCls = "bg-rose-600 text-white border-rose-600";
+              icon = `<svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+            }
+          }
+
+          return `
+            <button type="button" data-qid="${q.id}" data-opt="${key}" class="option-btn w-full text-left flex items-center gap-3 p-3 rounded-xl border transition-all ${rowCls}">
+              <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${key}</span>
+              <span class="flex-1 text-sm leading-snug text-slate-800 dark:text-slate-100">${text}</span>
+              ${icon}
+            </button>`;
+        }).join("");
+
+        let pill = "";
+        if (reveal && userAns) {
+          pill = isCorrect
+            ? `<span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/40 px-2.5 py-0.5 rounded-full">Correct</span>`
+            : `<span class="text-[11px] font-bold text-rose-700 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/40 px-2.5 py-0.5 rounded-full">Wrong • Ans: ${q.answer}</span>`;
+        } else if (reveal && !userAns) {
+          pill = `<span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-full">Unanswered • Ans: ${q.answer}</span>`;
+        }
+
+        return `
+          <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 scroll-mt-36">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold">Q${q.id}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-600/15 text-brand-700 dark:text-brand-100 border border-brand-100 dark:border-brand-500/20">${q.category}</span>
+              </div>
+              ${pill}
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold leading-relaxed text-slate-900 dark:text-slate-100 mb-3.5">${q.question}</h3>
+            <div class="grid grid-cols-1 gap-2">${optionsHtml}</div>
+          </article>`;
+      }).join("");
+
+      container.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.submitted) return;
+          state.answers[Number(btn.dataset.qid)] = btn.dataset.opt;
+          saveState();
+          renderHeaderStats();
+          renderFilters();
+          renderQuestions();
+          renderPalettes();
+        });
+      });
+    }
+
+    function renderPalettes() {
+      const html = QUESTIONS.map(q => {
+        const userAns = state.answers[q.id];
+        const reveal = state.submitted || (state.mode === "practice" && Boolean(userAns));
+        let cls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+        if (userAns && !reveal) cls = "bg-brand-600 text-white border-brand-600";
+        else if (reveal && userAns) cls = userAns === q.answer ? "bg-emerald-500 text-white border-emerald-500" : "bg-rose-500 text-white border-rose-500";
+        return `<button type="button" data-jump="${q.id}" class="palette-btn h-8 rounded-lg border text-[11px] font-bold transition active:scale-95 ${cls}">${q.id}</button>`;
+      }).join("");
+
+      document.getElementById("desktopPaletteGrid").innerHTML = html;
+      document.getElementById("mobilePaletteGrid").innerHTML = html;
+      document.querySelectorAll(".palette-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.jump);
+          document.getElementById("mobilePaletteModal").classList.add("hidden");
+          state.statusFilter = "all";
+          state.topicFilter = "All Topics";
+          saveState();
+          renderFilters();
+          renderQuestions();
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`q-card-${qid}`);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "center" });
+              el.classList.remove("jump-highlight");
+              void el.offsetWidth;
+              el.classList.add("jump-highlight");
+            }
+          });
+        });
+      });
+    }
+
+    function updateResultsModalContent() {
+      const s = computeStats();
+      const scoreVal = state.negativeMarking ? `${s.netScore} / ${s.total}` : `${s.correct} / ${s.total}`;
+      document.getElementById("resScore").textContent = scoreVal;
+      document.getElementById("resAccuracy").textContent = `${s.accuracy}%`;
+      document.getElementById("resAttempted").textContent = s.answered;
+      document.getElementById("resUnattempted").textContent = s.unanswered;
+      document.getElementById("negMarkToggle").checked = state.negativeMarking;
+
+      document.getElementById("categoryBreakdownList").innerHTML = Object.entries(s.byCategory).map(([cat, d]) => {
+        const pct = Math.round((d.correct / d.total) * 100);
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-3 bg-slate-50/50 dark:bg-slate-800/30">
+            <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+              <span>${cat}</span>
+              <span class="font-mono text-slate-600 dark:text-slate-300">${d.correct}/${d.total} (${pct}%)</span>
+            </div>
+            <div class="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full" style="width:${pct}%"></div>
+            </div>
+            <div class="mt-1 flex gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="text-emerald-600 dark:text-emerald-400">Correct: ${d.correct}</span>
+              <span class="text-rose-600 dark:text-rose-400">Wrong: ${d.wrong}</span>
+              <span>Unattempted: ${d.total - d.answered}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function bindEvents() {
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById("modePracticeBtn").addEventListener("click", () => {
+        state.mode = "practice"; saveState(); renderModeButtons(); renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+      });
+      document.getElementById("modeExamBtn").addEventListener("click", () => {
+        state.mode = "exam"; saveState(); renderModeButtons(); renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+      });
+
+      document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
+      document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        state.submitted = true;
+        if (isTimerRunning) toggleTimer();
+        saveState();
+        renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+        updateResultsModalContent();
+        document.getElementById("resultsModal").classList.remove("hidden");
+      });
+
+      document.getElementById("negMarkToggle").addEventListener("change", (e) => {
+        state.negativeMarking = e.target.checked;
+        saveState();
+        updateResultsModalContent();
+      });
+
+      document.getElementById("openPaletteBtn").addEventListener("click", () => document.getElementById("mobilePaletteModal").classList.remove("hidden"));
+      document.getElementById("closePaletteBtn").addEventListener("click", () => document.getElementById("mobilePaletteModal").classList.add("hidden"));
+      document.getElementById("mobilePaletteBackdrop").addEventListener("click", () => document.getElementById("mobilePaletteModal").classList.add("hidden"));
+
+      document.getElementById("closeResultsBtn").addEventListener("click", () => document.getElementById("resultsModal").classList.add("hidden"));
+      document.getElementById("reviewAnswersBtn").addEventListener("click", () => document.getElementById("resultsModal").classList.add("hidden"));
+      document.getElementById("resultsBackdrop").addEventListener("click", () => document.getElementById("resultsModal").classList.add("hidden"));
+
+      const openReset = () => document.getElementById("confirmResetModal").classList.remove("hidden");
+      document.getElementById("resetBtn").addEventListener("click", openReset);
+      document.getElementById("modalResetBtn").addEventListener("click", openReset);
+      document.getElementById("cancelResetBtn").addEventListener("click", () => document.getElementById("confirmResetModal").classList.add("hidden"));
+      document.getElementById("confirmResetBackdrop").addEventListener("click", () => document.getElementById("confirmResetModal").classList.add("hidden"));
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        state.answers = {};
+        state.submitted = false;
+        state.elapsedSeconds = 0;
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        saveState();
+        updateTimerUI(); renderHeaderStats(); renderFilters(); renderQuestions(); renderPalettes();
+        document.getElementById("confirmResetModal").classList.add("hidden");
+        document.getElementById("resultsModal").classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    loadState();
+    applyTheme();
+    updateTimerUI();
+    renderModeButtons();
+    renderHeaderStats();
+    renderFilters();
+    renderQuestions();
+    renderPalettes();
+    bindEvents();
+  </script>
+</body>
+</html>

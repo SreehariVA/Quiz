@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments Quiz: 100 MCQs</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/20">
+
+  <!-- Top Navigation & Stats Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Appointments Quiz: 100 MCQs</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Video segment 0:55 – 40:55</p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <button id="toggle-nav-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            <span class="hidden sm:inline">Navigator</span>
+          </button>
+
+          <button id="home-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+            </svg>
+            <span class="hidden sm:inline">Setup</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Quiz Dashboard Stats Bar (visible during quiz) -->
+      <div id="stats-bar" class="hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center sm:text-left mb-2.5">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Score</div>
+            <div id="stat-score" class="text-sm font-bold text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Answered</div>
+            <div id="stat-answered" class="text-sm font-bold">0 / 100</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Streak</div>
+            <div id="stat-streak" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 🔥</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Accuracy</div>
+            <div id="stat-accuracy" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">0%</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 flex sm:block items-center justify-between">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Timer</div>
+            <div id="stat-timer" class="text-sm font-bold tabular-nums">00:00</div>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- START / SETUP SCREEN -->
+    <section id="start-screen" class="max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-4">
+          <span>100 Curated Questions</span>
+          <span>•</span>
+          <span>Timestamps 0:55 – 40:55</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Master Recent Appointments</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-6">
+          Customize your quiz session below. Use keyboard shortcuts (<kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">A–D</kbd> or <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">1–4</kbd> to answer, <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">←</kbd> <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">→</kbd> to navigate).
+        </p>
+
+        <!-- Mode Selector -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Quiz Mode</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button data-mode="practice" class="mode-option text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-500/10 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sm">Instant Feedback</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-semibold">Practice</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">See right/wrong colors and the correct answer immediately after clicking.</p>
+            </button>
+
+            <button data-mode="exam" class="mode-option text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sm">Exam Mode</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">Check at End</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Answers are recorded silently and graded when you submit the quiz.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Range Selector -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Question Set / Range</label>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button data-range="all" class="range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 transition">All 100</button>
+            <button data-range="1-25" class="range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">Q1–25</button>
+            <button data-range="26-50" class="range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">Q26–50</button>
+            <button data-range="51-75" class="range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">Q51–75</button>
+            <button data-range="76-100" class="range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">Q76–100</button>
+          </div>
+        </div>
+
+        <!-- Shuffle Option -->
+        <div class="mb-8 flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <div>
+            <div class="font-semibold text-sm">Shuffle Questions</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Randomize the order of questions in the selected set.</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="shuffle-toggle" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+          <span>Start Quiz</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVE QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Question Card Column -->
+        <div class="lg:col-span-8">
+          <div id="review-banner" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
+            <span id="review-banner-text" class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300">Review Mode</span>
+            <button id="exit-review-btn" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 hover:bg-amber-300/70 transition">Exit Review</button>
+          </div>
+
+          <div id="question-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-8 animate-fade-in">
+            <!-- Card Top Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-2">
+                <span id="q-counter-badge" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                  Question 1 of 100
+                </span>
+                <span id="q-timestamp-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="q-timestamp">0:55</span>
+                </span>
+                <span id="q-orig-num" class="text-xs text-slate-400 dark:text-slate-500 font-medium">(#1)</span>
+              </div>
+
+              <!-- Flag Button -->
+              <button id="flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg id="flag-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+                <span id="flag-text">Flag</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-lg sm:text-xl font-bold leading-snug mb-6 text-slate-900 dark:text-slate-50">
+              Loading question...
+            </h2>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3 mb-6">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Feedback Pill -->
+            <div id="feedback-box" class="hidden mb-6 p-3.5 rounded-2xl text-sm font-medium flex items-center gap-2.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="prev-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                  Prev
+                </button>
+                <button id="skip-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 transition">
+                  Skip
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="finish-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-sm font-bold transition">
+                  Finish Quiz
+                </button>
+                <button id="next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                  Next
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shortcut Hint -->
+          <div class="mt-3 text-center text-xs text-slate-400 dark:text-slate-500">
+            Shortcuts: <span class="font-semibold">A–D</span> / <span class="font-semibold">1–4</span> answer &bull; <span class="font-semibold">← / →</span> navigate &bull; <span class="font-semibold">F</span> flag
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside id="navigator-panel" class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Question Navigator</h3>
+            <span id="nav-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/100</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Wrong</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Flagged</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700"></span> Unanswered</span>
+          </div>
+
+          <!-- Grid -->
+          <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="hidden max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 text-center">
+        <div id="results-emoji" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 flex items-center justify-center text-3xl">
+          🏆
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1">Quiz Complete!</h2>
+        <p id="results-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mb-6">Here is how you performed on the Appointments Quiz.</p>
+
+        <!-- Primary Score Display -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Score</div>
+            <div id="res-score" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Percentage</div>
+            <div id="res-percent" class="text-xl font-extrabold">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Time Taken</div>
+            <div id="res-time" class="text-xl font-extrabold tabular-nums">00:00</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Max Streak</div>
+            <div id="res-streak" class="text-xl font-extrabold text-amber-600 dark:text-amber-400">0</div>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="grid grid-cols-3 gap-3 mb-8 text-sm">
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span id="res-correct" class="block text-lg font-extrabold">0</span>
+            Correct
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold">
+            <span id="res-wrong" class="block text-lg font-extrabold">0</span>
+            Incorrect
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+            <span id="res-skipped" class="block text-lg font-extrabold">0</span>
+            Unanswered
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="review-wrong-btn" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition disabled:opacity-40 disabled:pointer-events-none">
+            Review Wrong Answers
+          </button>
+          <button id="review-flagged-btn" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition disabled:opacity-40 disabled:pointer-events-none">
+            Review Flagged
+          </button>
+          <button id="restart-btn" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">
+            Restart Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Complete dataset of 100 multiple-choice questions
+    const ALL_QUESTIONS = [
+      { id: 1, q: "Who received a one-year extension as Prime Minister Narendra Modi's advisor?", ts: "0:55", o: ["Tushar Mehta", "Tarun Kapoor", "Anurag Jain", "Rajesh Kumar Singh"], a: "B" },
+      { id: 2, q: "Which cadre did Tarun Kapoor belong to before becoming an advisor in the PMO?", ts: "0:55", o: ["1987-batch IAS officer of Himachal Pradesh cadre", "1990-batch IPS officer of Kerala cadre", "1988-batch IFS officer of Gujarat cadre", "1985-batch IAS officer of Tamil Nadu cadre"], a: "A" },
+      { id: 3, q: "Who was appointed as Inspector General (IG) of the National Investigation Agency (NIA)?", ts: "1:27", o: ["Amit Garg", "Praveer Ranjan", "Sundarraj Pattilingam", "Jitendra Kumar"], a: "C" },
+      { id: 4, q: "Which state's anti-Maoist operations in Bastar was Sundarraj Pattilingam associated with?", ts: "1:27", o: ["Jharkhand", "Chhattisgarh", "Odisha", "Maharashtra"], a: "B" },
+      { id: 5, q: "Who was appointed as the new Army Chief in the video?", ts: "2:33", o: ["Lt. Gen. Dhiraj Seth", "Air Marshal Ashutosh Dixit", "Vice Admiral Krishna Swaminathan", "Gen. Anil Chauhan"], a: "A" },
+      { id: 6, q: "Who was appointed Chairman of the High-Level Technical Expert Committee on Labour Statistics?", ts: "3:41", o: ["Ashok Kumar Lahiri", "Alakh N. Sharma", "Suman Ray", "Ravi Agrawal"], a: "B" },
+      { id: 7, q: "What is the primary focus of the High-Level Technical Expert Committee on Labour Statistics?", ts: "3:41", o: ["Periodic review of labour market indicators and evolving labour market structure", "Setting minimum wages across states", "Conducting census enumeration", "Managing pension funds"], a: "A" },
+      { id: 8, q: "Who took charge as CEO of the IndiaAI Mission?", ts: "5:13", o: ["Saurabh Vijay", "Mandeep Bhandari", "Anurag Jain", "Deepti Gaur Mukherjee"], a: "A" },
+      { id: 9, q: "Which organization's CEO role was Saurabh Vijay previously associated with alongside IndiaAI Mission?", ts: "5:13", o: ["UIDAI", "SEBI", "TRAI", "IRDAI"], a: "A" },
+      { id: 10, q: "Who was appointed as CBSE Chairman?", ts: "6:18", o: ["Deepti Gaur Mukherjee", "Mandeep Bhandari", "Govind Mohan", "T.V. Somanathan"], a: "B" },
+      { id: 11, q: "For how many years was Tushar Mehta reappointed as Solicitor General of India?", ts: "7:21", o: ["One year", "Two years", "Three years", "Five years"], a: "C" },
+      { id: 12, q: "Which committee approves the appointment of the Solicitor General of India?", ts: "7:21", o: ["Appointments Committee of the Cabinet (ACC)", "Parliamentary Standing Committee on Law", "Finance Commission", "Election Commission"], a: "A" },
+      { id: 13, q: "Who was appointed Chief of the National Commission for Minorities (NCM)?", ts: "8:58", o: ["Sadhvi Niranjan Jyoti", "Harjit Singh Grewal", "V. Ramasubramanian", "Ravneet Kaur"], a: "B" },
+      { id: 14, q: "The National Commission for Minorities functions under which union ministry?", ts: "8:58", o: ["Ministry of Home Affairs", "Ministry of Minority Affairs", "Ministry of Social Justice and Empowerment", "Ministry of Law and Justice"], a: "B" },
+      { id: 15, q: "Who was appointed Chairperson of the National Commission for Backward Classes (NCBC)?", ts: "10:47", o: ["Sadhvi Niranjan Jyoti", "Harjit Singh Grewal", "Ranjana Prakash Desai", "Manisha Mhaiskar"], a: "A" },
+      { id: 16, q: "Who was appointed as the CEO of NITI Aayog?", ts: "12:33", o: ["Ashok Kumar Lahiri", "Anurag Jain", "Tarun Kapoor", "T.V. Somanathan"], a: "B" },
+      { id: 17, q: "Who was appointed Vice-Chairperson of NITI Aayog in the video?", ts: "13:11", o: ["Alakh N. Sharma", "Ashok Kumar Lahiri", "Suman Ray", "Santosh Kumar Yadav"], a: "B" },
+      { id: 18, q: "Who was appointed Minister of Education in the discussed cabinet/ministry updates?", ts: "14:14", o: ["Pralhad Joshi", "Sadhvi Niranjan Jyoti", "Govind Mohan", "Rajesh Kumar Singh"], a: "A" },
+      { id: 19, q: "Who was appointed as the Union Cabinet Secretary?", ts: "15:31", o: ["Govind Mohan", "T.V. Somanathan", "Deepti Gaur Mukherjee", "Rajesh Kumar Singh"], a: "B" },
+      { id: 20, q: "Who was appointed as the Union Home Secretary?", ts: "15:31", o: ["T.V. Somanathan", "Govind Mohan", "Anurag Jain", "Saurabh Vijay"], a: "B" },
+      { id: 21, q: "Who was appointed as Higher Education Secretary?", ts: "17:52", o: ["Deepti Gaur Mukherjee", "Manisha Mhaiskar", "Ravneet Kaur", "Ranjana Prakash Desai"], a: "A" },
+      { id: 22, q: "Who became Kargil's first woman officer?", ts: "18:41", o: ["Stanzin Tsangyang", "Manisha Mhaiskar", "Ravneet Kaur", "Sadhvi Niranjan Jyoti"], a: "A" },
+      { id: 23, q: "Who was appointed Executive Director of the Reserve Bank of India (RBI)?", ts: "19:22", o: ["Suman Ray", "Ashok Kumar Lahiri", "Ravi Agrawal", "Sunil Kumar"], a: "A" },
+      { id: 24, q: "Who was appointed Governor of Tamil Nadu among the six new state governors discussed?", ts: "20:42", o: ["Om Prakash Mathur", "Rajendra Vishwanath Arlekar", "Dushyant Gautam", "Raghubar Das"], a: "B" },
+      { id: 25, q: "Who was appointed Governor of Kerala in the governors segment?", ts: "20:42", o: ["Rajendra Vishwanath Arlekar", "Om Prakash Mathur", "Hari Babu Kambhampati", "Vijayashankar"], a: "B" },
+      { id: 26, q: "Who was appointed Governor of Sikkim in the video's governor appointments?", ts: "20:42", o: ["Dushyant Gautam", "Om Prakash Mathur", "Rajendra Vishwanath Arlekar", "Arif Mohammed Khan"], a: "A" },
+      { id: 27, q: "Who received a one-year extension as Defence Secretary?", ts: "23:01", o: ["Rajesh Kumar Singh", "T.V. Somanathan", "Govind Mohan", "Anugraha Narayana Das"], a: "A" },
+      { id: 28, q: "Who was appointed Chief of Air Staff?", ts: "24:26", o: ["Ashutosh Dixit", "Dhiraj Seth", "Krishna Swaminathan", "Praveer Ranjan"], a: "A" },
+      { id: 29, q: "Who was appointed Chief of Naval Staff in the appointments section?", ts: "26:17", o: ["Ashutosh Dixit", "Krishna Swaminathan", "Dhiraj Seth", "Amit Garg"], a: "B" },
+      { id: 30, q: "Who became Maharashtra's second woman Chief Secretary?", ts: "26:43", o: ["Deepti Gaur Mukherjee", "Manisha Mhaiskar", "Ravneet Kaur", "Stanzin Tsangyang"], a: "B" },
+      { id: 31, q: "Who was appointed Director General of Akashvani?", ts: "27:21", o: ["Prasoon Joshi", "L. Madhu Nag", "Sandeep Sarkar", "Alok Kumar Mittal"], a: "B" },
+      { id: 32, q: "Who was appointed Chairman of Prasar Bharati?", ts: "28:01", o: ["L. Madhu Nag", "Prasoon Joshi", "Ranjana Prakash Desai", "Jay Shah"], a: "B" },
+      { id: 33, q: "Who was appointed Secretary of the Central Vigilance Commission (CVC)?", ts: "28:23", o: ["Sandeep Sarkar", "Amit Garg", "Praveer Ranjan", "Jitendra Kumar"], a: "A" },
+      { id: 34, q: "Who was re-elected unopposed as Chairman of the International Cricket Council (ICC)?", ts: "29:17", o: ["Roger Binny", "Jay Shah", "Sourav Ganguly", "Arun Dhumal"], a: "B" },
+      { id: 35, q: "Who was appointed Director General of the Central Industrial Security Force (CISF)?", ts: "29:36", o: ["Amit Garg", "Praveer Ranjan", "Jitendra Kumar", "Alok Kumar Mittal"], a: "B" },
+      { id: 36, q: "Who was appointed Director of the National Crime Records Bureau (NCRB)?", ts: "30:29", o: ["Praveer Ranjan", "Amit Garg", "Mahesh Dixit", "Parag Jain"], a: "B" },
+      { id: 37, q: "Who was appointed Chairperson of the National Human Rights Commission (NHRC)?", ts: "31:14", o: ["Justice Rajesh Bindal", "V. Ramasubramanian", "Ranjana Prakash Desai", "Tushar Mehta"], a: "B" },
+      { id: 38, q: "Who became the first woman Chairperson of the Competition Commission of India (CCI)?", ts: "32:11", o: ["Ravneet Kaur", "Manisha Mhaiskar", "Deepti Gaur Mukherjee", "Sadhvi Niranjan Jyoti"], a: "A" },
+      { id: 39, q: "Who was appointed Chairperson of the National Company Law Appellate Tribunal (NCLAT)?", ts: "32:58", o: ["V. Ramasubramanian", "Justice Rajesh Bindal", "Ranjana Prakash Desai", "Tushar Mehta"], a: "B" },
+      { id: 40, q: "Whose tenure was extended as Chairperson of the Central Board of Direct Taxes (CBDT)?", ts: "33:26", o: ["Ravi Agrawal", "Suman Ray", "Ashok Kumar Lahiri", "Alakh N. Sharma"], a: "A" },
+      { id: 41, q: "Who was appointed Chairman of the National Highways Authority of India (NHAI)?", ts: "33:56", o: ["Santosh Kumar Yadav", "Tarun Kapoor", "Anurag Jain", "Deepak Gupta"], a: "A" },
+      { id: 42, q: "Who was appointed brand ambassador for Census 2027?", ts: "34:59", o: ["Prasoon Joshi", "Sudarsan Pattnaik", "Amitabh Bachchan", "Neeraj Chopra"], a: "B" },
+      { id: 43, q: "Who was appointed Director General of the Bureau of Police Research and Development (BPR&D)?", ts: "36:03", o: ["Alok Kumar Mittal", "Sundarraj Pattilingam", "Praveer Ranjan", "Jitendra Kumar"], a: "A" },
+      { id: 44, q: "Who was appointed Chairperson of the Press Council of India (PCI)?", ts: "36:56", o: ["Ranjana Prakash Desai", "Ravneet Kaur", "V. Ramasubramanian", "Justice Rajesh Bindal"], a: "A" },
+      { id: 45, q: "Who was appointed Chairman of the Atomic Energy Regulatory Board (AERB)?", ts: "38:36", o: ["A.K. Balasubramanian", "Sunil Kumar", "Deepak Gupta", "Anugraha Narayana Das"], a: "A" },
+      { id: 46, q: "Who was appointed Chairman of Oil and Natural Gas Corporation (ONGC)?", ts: "38:56", o: ["Deepak Gupta", "Sunil Kumar", "A.K. Balasubramanian", "Santosh Kumar Yadav"], a: "B" },
+      { id: 47, q: "Who was appointed Chairman and Managing Director (CMD) of GAIL?", ts: "39:18", o: ["Sunil Kumar", "Deepak Gupta", "Suman Ray", "Ravi Agrawal"], a: "B" },
+      { id: 48, q: "Who was appointed Controller General of Defence Accounts (CGDA)?", ts: "39:39", o: ["Anugraha Narayana Das", "Rajesh Kumar Singh", "T.V. Somanathan", "Govind Mohan"], a: "A" },
+      { id: 49, q: "Who was appointed Intelligence Bureau (IB) Chief in the video?", ts: "40:07", o: ["Parag Jain", "Mahesh Dixit", "Amit Garg", "Jitendra Kumar"], a: "B" },
+      { id: 50, q: "Who was appointed as the new RAW Chief?", ts: "40:18", o: ["Mahesh Dixit", "Parag Jain", "Praveer Ranjan", "Alok Kumar Mittal"], a: "B" },
+      { id: 51, q: "Who was appointed Director General of the Railway Protection Force (RPF)?", ts: "40:33", o: ["Jitendra Kumar", "Amit Garg", "Sundarraj Pattilingam", "Parag Jain"], a: "A" },
+      { id: 52, q: "Which agency's Inspector General post did Sundarraj Pattilingam take up?", ts: "1:27", o: ["NIA", "CBI", "ED", "BSF"], a: "A" },
+      { id: 53, q: "What is the full form of NIA mentioned in the video?", ts: "1:27", o: ["National Investigation Agency", "National Intelligence Academy", "Naval Investigation Authority", "Northern Intelligence Agency"], a: "A" },
+      { id: 54, q: "What military rank does Dhiraj Seth hold as Army Chief?", ts: "2:33", o: ["Lt. Gen.", "Air Marshal", "Admiral", "Major General"], a: "A" },
+      { id: 55, q: "Who chairs the High-Level Technical Expert Committee on Labour Statistics?", ts: "3:41", o: ["Prof. Alakh N. Sharma", "Prof. Kaushik Basu", "Prof. Arvind Panagariya", "Prof. Raghuram Rajan"], a: "A" },
+      { id: 56, q: "What mission is Saurabh Vijay heading as CEO?", ts: "5:13", o: ["IndiaAI Mission", "Digital India Mission", "National Quantum Mission", "Make in India Mission"], a: "A" },
+      { id: 57, q: "Which board is Mandeep Bhandari heading as Chairman?", ts: "6:18", o: ["CBSE", "UPSC", "NTA", "NCERT"], a: "A" },
+      { id: 58, q: "Tushar Mehta serves as which legal officer of India?", ts: "7:21", o: ["Attorney General", "Solicitor General", "Chief Justice", "Law Secretary"], a: "B" },
+      { id: 59, q: "Which commission is Harjit Singh Grewal leading?", ts: "8:58", o: ["National Commission for Minorities", "National Commission for Women", "National Commission for Scheduled Castes", "National Commission for Scheduled Tribes"], a: "A" },
+      { id: 60, q: "Which commission is Sadhvi Niranjan Jyoti leading?", ts: "10:47", o: ["National Commission for Backward Classes", "National Commission for Minorities", "Law Commission of India", "Finance Commission"], a: "A" },
+      { id: 61, q: "Which think tank's CEO role was Anurag Jain appointed to?", ts: "12:33", o: ["NITI Aayog", "Planning Commission", "Economic Advisory Council", "National Statistical Commission"], a: "A" },
+      { id: 62, q: "Which think tank's Vice-Chairperson role was Ashok Kumar Lahiri appointed to?", ts: "13:11", o: ["NITI Aayog", "Finance Commission", "RBI Monetary Policy Committee", "SEBI Board"], a: "A" },
+      { id: 63, q: "Which ministry did Pralhad Joshi get appointed to lead in this update?", ts: "14:14", o: ["Ministry of Education", "Ministry of Home Affairs", "Ministry of Defence", "Ministry of Finance"], a: "A" },
+      { id: 64, q: "T.V. Somanathan was appointed to which top administrative post?", ts: "15:31", o: ["Union Cabinet Secretary", "Home Secretary", "Foreign Secretary", "Finance Secretary"], a: "A" },
+      { id: 65, q: "Govind Mohan was appointed to which ministry's top bureaucratic post?", ts: "15:31", o: ["Home Secretary", "Cabinet Secretary", "Defence Secretary", "Education Secretary"], a: "A" },
+      { id: 66, q: "Deepti Gaur Mukherjee was appointed to which secretary post?", ts: "17:52", o: ["Higher Education Secretary", "Cabinet Secretary", "Home Secretary", "Commerce Secretary"], a: "A" },
+      { id: 67, q: "Stanzin Tsangyang achieved which milestone in Kargil?", ts: "18:41", o: ["First woman officer in Kargil", "First woman governor", "First woman chief secretary", "First woman judge"], a: "A" },
+      { id: 68, q: "Suman Ray was appointed to which position at the RBI?", ts: "19:22", o: ["Executive Director", "Governor", "Deputy Governor", "Chief Economist"], a: "A" },
+      { id: 69, q: "How many new state governors were discussed together starting around 20:42?", ts: "20:42", o: ["Six", "Three", "Four", "Eight"], a: "A" },
+      { id: 70, q: "Which of the following states was NOT among the governors listed around 20:42-23:00?", ts: "20:42", o: ["Tamil Nadu", "Kerala", "Sikkim", "Punjab"], a: "D" },
+      { id: 71, q: "Rajesh Kumar Singh received an extension of what duration as Defence Secretary?", ts: "23:01", o: ["One year", "Two years", "Six months", "Three years"], a: "A" },
+      { id: 72, q: "Ashutosh Dixit was appointed to lead which branch of the armed forces?", ts: "24:26", o: ["Indian Air Force (Chief of Air Staff)", "Indian Army", "Indian Navy", "Coast Guard"], a: "A" },
+      { id: 73, q: "Krishna Swaminathan was appointed to lead which branch of the armed forces?", ts: "26:17", o: ["Indian Navy (Chief of Naval Staff)", "Indian Army", "Indian Air Force", "BSF"], a: "A" },
+      { id: 74, q: "Manisha Mhaiskar became the second woman Chief Secretary of which state?", ts: "26:43", o: ["Maharashtra", "Gujarat", "Rajasthan", "Karnataka"], a: "A" },
+      { id: 75, q: "L. Madhu Nag was appointed Director General of which broadcaster?", ts: "27:21", o: ["Akashvani", "Doordarshan", "All India Radio Sports", "Sansad TV"], a: "A" },
+      { id: 76, q: "Prasoon Joshi was appointed Chairman of which body?", ts: "28:01", o: ["Prasar Bharati", "Press Council of India", "Sahitya Akademi", "National Film Development Corporation"], a: "A" },
+      { id: 77, q: "Sandeep Sarkar was appointed Secretary of which commission?", ts: "28:23", o: ["Central Vigilance Commission", "Election Commission of India", "Union Public Service Commission", "National Human Rights Commission"], a: "A" },
+      { id: 78, q: "Jay Shah was re-elected unopposed to which global sports body?", ts: "29:17", o: ["ICC (International Cricket Council)", "FIFA", "IOC", "BWF"], a: "A" },
+      { id: 79, q: "Praveer Ranjan was appointed Director General of which force?", ts: "29:36", o: ["CISF", "CRPF", "ITBP", "SSB"], a: "A" },
+      { id: 80, q: "Amit Garg was appointed Director of which bureau?", ts: "30:29", o: ["National Crime Records Bureau", "Central Bureau of Investigation", "Enforcement Directorate", "Narcotics Control Bureau"], a: "A" },
+      { id: 81, q: "V. Ramasubramanian was appointed Chairperson of which commission?", ts: "31:14", o: ["National Human Rights Commission", "National Commission for Women", "Competition Commission of India", "Press Council of India"], a: "A" },
+      { id: 82, q: "Ravneet Kaur became the first woman Chairperson of which commission?", ts: "32:11", o: ["Competition Commission of India", "National Human Rights Commission", "Central Vigilance Commission", "National Commission for Backward Classes"], a: "A" },
+      { id: 83, q: "Justice Rajesh Bindal was appointed Chairperson of which tribunal?", ts: "32:58", o: ["NCLAT (National Company Law Appellate Tribunal)", "National Green Tribunal", "Armed Forces Tribunal", "Central Administrative Tribunal"], a: "A" },
+      { id: 84, q: "Ravi Agrawal's tenure extension was for which tax body?", ts: "33:26", o: ["CBDT (Central Board of Direct Taxes)", "CBIC", "GST Council", "Income Tax Appellate Tribunal"], a: "A" },
+      { id: 85, q: "Santosh Kumar Yadav was appointed Chairman of which authority?", ts: "33:56", o: ["NHAI (National Highways Authority of India)", "Airports Authority of India", "Inland Waterways Authority", "National Skill Development Authority"], a: "A" },
+      { id: 86, q: "For which upcoming census was Sudarsan Pattnaik named brand ambassador?", ts: "34:59", o: ["Census 2027", "Census 2025", "Census 2026", "Census 2030"], a: "A" },
+      { id: 87, q: "Alok Kumar Mittal was appointed Director General of which bureau?", ts: "36:03", o: ["Bureau of Police Research and Development", "National Crime Records Bureau", "Intelligence Bureau", "Research and Analysis Wing"], a: "A" },
+      { id: 88, q: "Ranjana Prakash Desai was appointed Chairperson of which council?", ts: "36:56", o: ["Press Council of India", "Bar Council of India", "Medical Council of India", "All India Council for Technical Education"], a: "A" },
+      { id: 89, q: "A.K. Balasubramanian was appointed Chairman of which regulatory board?", ts: "38:36", o: ["Atomic Energy Regulatory Board", "Securities and Exchange Board of India", "Insurance Regulatory and Development Authority", "Telecom Regulatory Authority"], a: "A" },
+      { id: 90, q: "Sunil Kumar was appointed Chairman of which energy PSU?", ts: "38:56", o: ["ONGC (Oil and Natural Gas Corporation)", "GAIL", "NTPC", "IOCL"], a: "A" },
+      { id: 91, q: "Deepak Gupta was appointed CMD of which gas utility company?", ts: "39:18", o: ["GAIL", "ONGC", "BPCL", "HPCL"], a: "A" },
+      { id: 92, q: "Anugraha Narayana Das was appointed to which defence accounts post?", ts: "39:39", o: ["Controller General of Defence Accounts", "Defence Secretary", "Chief of Defence Staff", "Director General of Defence Estates"], a: "A" },
+      { id: 93, q: "Mahesh Dixit was appointed to head which intelligence agency?", ts: "40:07", o: ["Intelligence Bureau (IB)", "Research and Analysis Wing (RAW)", "National Investigation Agency (NIA)", "Directorate of Revenue Intelligence"], a: "A" },
+      { id: 94, q: "Parag Jain was appointed to head which external intelligence agency?", ts: "40:18", o: ["RAW (Research and Analysis Wing)", "Intelligence Bureau (IB)", "Central Bureau of Investigation (CBI)", "National Technical Research Organisation"], a: "A" },
+      { id: 95, q: "Jitendra Kumar was appointed Director General of which railway force?", ts: "40:33", o: ["Railway Protection Force (RPF)", "Border Security Force (BSF)", "Central Reserve Police Force (CRPF)", "Sashastra Seema Bal (SSB)"], a: "A" },
+      { id: 96, q: "Around what time in the video does the appointments section conclude and transition to awards?", ts: "40:55", o: ["Around 40:55", "Around 15:00", "Around 25:00", "Around 55:00"], a: "A" },
+      { id: 97, q: "Which of the following individuals was appointed to a statutory/constitutional commission in the 8:58-12:33 segment?", ts: "8:58", o: ["Harjit Singh Grewal and Sadhvi Niranjan Jyoti", "Tarun Kapoor and Tushar Mehta", "Dhiraj Seth and Ashutosh Dixit", "Prasoon Joshi and L. Madhu Nag"], a: "A" },
+      { id: 98, q: "Which of the following pairs of top bureaucrats were featured together around 15:31?", ts: "15:31", o: ["T.V. Somanathan and Govind Mohan", "Anurag Jain and Ashok Kumar Lahiri", "Amit Garg and Praveer Ranjan", "Sunil Kumar and Deepak Gupta"], a: "A" },
+      { id: 99, q: "Which of the following pairs of intelligence chiefs were featured right after one another around 40:07-40:18?", ts: "40:07", o: ["Mahesh Dixit (IB) and Parag Jain (RAW)", "Tushar Mehta and V. Ramasubramanian", "Ravneet Kaur and Justice Rajesh Bindal", "Santosh Kumar Yadav and Ravi Agrawal"], a: "A" },
+      { id: 100, q: "Which of the following is a defence leadership appointment discussed in the first 40 minutes?", ts: "2:33", o: ["Lt. Gen. Dhiraj Seth as Army Chief", "Mandeep Bhandari as CBSE Chairman", "Ravneet Kaur as CCI Chairperson", "Ranjana Prakash Desai as PCI Chairperson"], a: "A" }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    // Quiz State
+    let state = {
+      mode: 'practice',         // 'practice' | 'exam'
+      range: 'all',             // 'all' | '1-25' | '26-50' | '51-75' | '76-100'
+      shuffle: false,
+      questions: [],
+      displayQuestions: [],     // used in review mode
+      currentIndex: 0,
+      answers: {},              // { questionId: 'A' | 'B' | 'C' | 'D' }
+      flagged: new Set(),
+      streak: 0,
+      maxStreak: 0,
+      timerSeconds: 0,
+      timerInterval: null,
+      inReviewMode: false,
+      reviewFilter: null        // 'wrong' | 'flagged'
+    };
+
+    // DOM Elements
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+    const statsBar = document.getElementById('stats-bar');
+    const toggleNavBtn = document.getElementById('toggle-nav-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const navigatorPanel = document.getElementById('navigator-panel');
+
+    // Theme handling
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Mode Selection
+    document.querySelectorAll('.mode-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-option').forEach(b => {
+          b.className = 'mode-option text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition';
+        });
+        btn.className = 'mode-option text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-500/10 transition';
+      });
+    });
+
+    // Range Selection
+    document.querySelectorAll('.range-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.range = btn.dataset.range;
+        document.querySelectorAll('.range-option').forEach(b => {
+          b.className = 'range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition';
+        });
+        btn.className = 'range-option py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 transition';
+      });
+    });
+
+    // Toggle Navigator Panel
+    toggleNavBtn.addEventListener('click', () => {
+      navigatorPanel.classList.toggle('hidden');
+    });
+
+    // Back to Setup
+    homeBtn.addEventListener('click', () => {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      statsBar.classList.add('hidden');
+      toggleNavBtn.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    // Start Quiz
+    document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      resultsScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+      statsBar.classList.add('hidden');
+      toggleNavBtn.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+    });
+
+    function startQuiz() {
+      state.shuffle = document.getElementById('shuffle-toggle').checked;
+      let pool = [...ALL_QUESTIONS];
+      if (state.range !== 'all') {
+        const [start, end] = state.range.split('-').map(Number);
+        pool = pool.filter(q => q.id >= start && q.id <= end);
+      }
+      if (state.shuffle) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+
+      state.questions = pool;
+      state.displayQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.timerSeconds = 0;
+      state.inReviewMode = false;
+      state.reviewFilter = null;
+
+      startScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      statsBar.classList.remove('hidden');
+      toggleNavBtn.classList.remove('hidden');
+      homeBtn.classList.remove('hidden');
+      navigatorPanel.classList.remove('hidden');
+      document.getElementById('review-banner').classList.add('hidden');
+
+      startTimer();
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        document.getElementById('stat-timer').textContent = formatTime(state.timerSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const list = state.displayQuestions;
+      if (!list.length) return;
+
+      const q = list[state.currentIndex];
+      const userAnswer = state.answers[q.id];
+      const showFeedback = (state.mode === 'practice' && userAnswer) || state.inReviewMode;
+
+      // Meta
+      document.getElementById('q-counter-badge').textContent = `Question ${state.currentIndex + 1} of ${list.length}`;
+      document.getElementById('q-timestamp').textContent = q.ts;
+      document.getElementById('q-orig-num').textContent = `(Q#${q.id})`;
+      document.getElementById('q-text').textContent = q.q;
+
+      // Flag button state
+      const isFlagged = state.flagged.has(q.id);
+      const flagBtn = document.getElementById('flag-btn');
+      const flagIcon = document.getElementById('flag-icon');
+      const flagText = document.getElementById('flag-text');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-xs font-bold text-amber-700 dark:text-amber-300 transition';
+        flagIcon.setAttribute('fill', 'currentColor');
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        flagIcon.setAttribute('fill', 'none');
+        flagText.textContent = 'Flag';
+      }
+
+      // Options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.o.forEach((optText, idx) => {
+        const letter = LETTERS[idx];
+        const btn = document.createElement('button');
+        btn.className = 'option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 text-sm sm:text-base font-medium';
+
+        let badgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ';
+
+        if (showFeedback) {
+          btn.disabled = true;
+          if (letter === q.a) {
+            btn.className += ' border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200';
+            badgeClass += 'bg-emerald-500 text-white';
+          } else if (letter === userAnswer && letter !== q.a) {
+            btn.className += ' border-rose-500 bg-rose-50 dark:bg-rose-500/10 text-rose-900 dark:text-rose-200';
+            badgeClass += 'bg-rose-500 text-white';
+          } else {
+            btn.className += ' border-slate-200 dark:border-slate-800 opacity-60';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-500';
+          }
+        } else {
+          if (letter === userAnswer) {
+            btn.className += ' border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15 text-indigo-900 dark:text-indigo-100';
+            badgeClass += 'bg-indigo-600 text-white';
+          } else {
+            btn.className += ' border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+          btn.addEventListener('click', () => selectOption(q, letter));
+        }
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="flex-1 leading-snug">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Feedback Box
+      const fb = document.getElementById('feedback-box');
+      if (showFeedback) {
+        fb.classList.remove('hidden');
+        if (!userAnswer) {
+          fb.className = 'mb-6 p-3.5 rounded-2xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          fb.textContent = `Not answered. Correct answer: ${q.a}) ${q.o[LETTERS.indexOf(q.a)]}`;
+        } else if (userAnswer === q.a) {
+          fb.className = 'mb-6 p-3.5 rounded-2xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30';
+          fb.textContent = `✓ Correct! The answer is ${q.a}) ${q.o[LETTERS.indexOf(q.a)]}`;
+        } else {
+          fb.className = 'mb-6 p-3.5 rounded-2xl text-sm font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30';
+          fb.textContent = `✕ Incorrect. Correct answer is ${q.a}) ${q.o[LETTERS.indexOf(q.a)]}`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Nav Buttons
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = state.currentIndex === list.length - 1 ? 'Done' : 'Next';
+      document.getElementById('skip-btn').classList.toggle('hidden', state.inReviewMode || !!userAnswer);
+    }
+
+    function selectOption(q, letter) {
+      if (state.mode === 'practice' && state.answers[q.id]) return;
+
+      const wasAnswered = !!state.answers[q.id];
+      state.answers[q.id] = letter;
+
+      if (state.mode === 'practice' && !wasAnswered) {
+        if (letter === q.a) {
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        } else {
+          state.streak = 0;
+        }
+      }
+
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = state.questions.length;
+      const answeredIds = Object.keys(state.answers);
+      const answeredCount = answeredIds.length;
+
+      let correctCount = 0;
+      state.questions.forEach(q => {
+        if (state.answers[q.id] === q.a) correctCount++;
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progress = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('stat-score').textContent = state.mode === 'practice' || state.inReviewMode ? correctCount : '—';
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-streak').textContent = state.mode === 'practice' ? `${state.streak} 🔥` : '—';
+      document.getElementById('stat-accuracy').textContent = state.mode === 'practice' || state.inReviewMode ? `${accuracy}%` : '—';
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('nav-summary').textContent = `${answeredCount}/${total}`;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
+
+      state.displayQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        const ans = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = state.flagged.has(q.id);
+
+        let cls = 'h-9 rounded-xl text-xs font-bold transition relative border ';
+
+        if (ans) {
+          if (state.mode === 'practice' || state.inReviewMode) {
+            if (ans === q.a) {
+              cls += 'bg-emerald-500 text-white border-emerald-600';
+            } else {
+              cls += 'bg-rose-500 text-white border-rose-600';
+            }
+          } else {
+            cls += 'bg-indigo-500 text-white border-indigo-600';
+          }
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        }
+
+        if (isCurrent) {
+          cls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+        }
+
+        btn.className = cls;
+        btn.textContent = q.id;
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderNavigator();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // Navigation buttons
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.displayQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      } else if (!state.inReviewMode) {
+        finishQuiz();
+      }
+    });
+
+    document.getElementById('skip-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.displayQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('flag-btn').addEventListener('click', toggleFlag);
+
+    function toggleFlag() {
+      const q = state.displayQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.flagged.has(q.id)) {
+        state.flagged.delete(q.id);
+      } else {
+        state.flagged.add(q.id);
+      }
+      renderQuestion();
+      renderNavigator();
+    }
+
+    document.getElementById('finish-btn').addEventListener('click', finishQuiz);
+
+    function finishQuiz() {
+      stopTimer();
+      state.inReviewMode = false;
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+
+      const total = state.questions.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      state.questions.forEach(q => {
+        const ans = state.answers[q.id];
+        if (!ans) skipped++;
+        else if (ans === q.a) correct++;
+        else wrong++;
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('res-score').textContent = `${correct}/${total}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(state.timerSeconds);
+      document.getElementById('res-streak').textContent = state.maxStreak || (correct > 0 ? correct : 0);
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-skipped').textContent = skipped;
+
+      const emoji = document.getElementById('results-emoji');
+      if (pct >= 80) emoji.textContent = '🏆';
+      else if (pct >= 50) emoji.textContent = '🎯';
+      else emoji.textContent = '📚';
+
+      const reviewWrongBtn = document.getElementById('review-wrong-btn');
+      const reviewFlaggedBtn = document.getElementById('review-flagged-btn');
+
+      reviewWrongBtn.disabled = wrong === 0;
+      reviewFlaggedBtn.disabled = state.flagged.size === 0;
+      updateStats();
+    }
+
+    // Review Modes
+    document.getElementById('review-wrong-btn').addEventListener('click', () => {
+      const wrongList = state.questions.filter(q => state.answers[q.id] && state.answers[q.id] !== q.a);
+      if (!wrongList.length) return;
+      enterReviewMode(wrongList, 'Reviewing Wrong Answers');
+    });
+
+    document.getElementById('review-flagged-btn').addEventListener('click', () => {
+      const flaggedList = state.questions.filter(q => state.flagged.has(q.id));
+      if (!flaggedList.length) return;
+      enterReviewMode(flaggedList, 'Reviewing Flagged Questions');
+    });
+
+    document.getElementById('exit-review-btn').addEventListener('click', () => {
+      state.inReviewMode = false;
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+    });
+
+    function enterReviewMode(list, title) {
+      state.inReviewMode = true;
+      state.displayQuestions = list;
+      state.currentIndex = 0;
+
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      document.getElementById('review-banner').classList.remove('hidden');
+      document.getElementById('review-banner-text').textContent = `${title} (${list.length})`;
+
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden')) return;
+      const key = e.key.toUpperCase();
+      const q = state.displayQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (['A', 'B', 'C', 'D'].includes(key) && !state.inReviewMode) {
+        selectOption(q, key);
+      } else if (['1', '2', '3', '4'].includes(key) && !state.inReviewMode) {
+        selectOption(q, LETTERS[Number(key) - 1]);
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('next-btn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('prev-btn').click();
+      } else if (key === 'F') {
+        toggleFlag();
+      }
+    });
+  </script>
+</body>
+</html>

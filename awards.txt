@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awards & Honours Quiz (40:58–1:26:04)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/20">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Awards & Honours Quiz</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Video segment 40:58 – 1:26:04 &bull; 36 MCQs</p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <button id="toggle-nav-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            <span class="hidden sm:inline">Navigator</span>
+          </button>
+
+          <button id="home-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+            </svg>
+            <span class="hidden sm:inline">Setup</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Stats Bar (hidden on setup screen) -->
+      <div id="stats-bar" class="hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center sm:text-left mb-2.5">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Score</div>
+            <div id="stat-score" class="text-sm font-bold text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Answered</div>
+            <div id="stat-answered" class="text-sm font-bold">0 / 36</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Streak</div>
+            <div id="stat-streak" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 🔥</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Accuracy</div>
+            <div id="stat-accuracy" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">0%</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 flex sm:block items-center justify-between">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Timer</div>
+            <div id="stat-timer" class="text-sm font-bold tabular-nums">00:00</div>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- START / SETUP SCREEN -->
+    <section id="start-screen" class="max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs font-semibold mb-4">
+          <span>36 Questions</span>
+          <span>•</span>
+          <span>All 32 Awards & Honours</span>
+          <span>•</span>
+          <span>40:58 – 1:26:04</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Awards & Honours Quiz</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-6">
+          Test your recall on every award, prize, and recipient covered from <strong>40:58 to 1:26:04</strong>. Use <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">A–D</kbd> or <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">1–4</kbd> to answer and <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">←</kbd> <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">→</kbd> to navigate.
+        </p>
+
+        <!-- Mode Selector -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Quiz Mode</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button data-mode="practice" class="mode-option text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-500/10 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sm">Instant Feedback</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-semibold">Practice</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">See right/wrong colors and the correct answer immediately upon clicking.</p>
+            </button>
+
+            <button data-mode="exam" class="mode-option text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sm">Exam Mode</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">Submit at End</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Record answers silently and grade everything together when you submit.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-3 mb-8">
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div>
+              <div class="font-semibold text-sm">Shuffle Questions</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize the order of all 36 questions.</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="shuffle-q-toggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div>
+              <div class="font-semibold text-sm">Shuffle Options</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize the A–D answer choices inside each question.</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="shuffle-opt-toggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+          <span>Start Quiz</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVE QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Question Card Column -->
+        <div class="lg:col-span-8">
+          <div id="review-banner" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
+            <span id="review-banner-text" class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300">Review Mode</span>
+            <button id="exit-review-btn" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 hover:bg-amber-300/70 transition">Back to Results</button>
+          </div>
+
+          <div id="question-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-8 animate-fade-in">
+            <!-- Top Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-counter-badge" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                  Question 1 of 36
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="q-timestamp">00:40:58</span>
+                </span>
+              </div>
+
+              <!-- Flag Button -->
+              <button id="flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg id="flag-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+                <span id="flag-text">Flag</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-lg sm:text-xl font-bold leading-snug mb-6 text-slate-900 dark:text-slate-50">
+              Loading question...
+            </h2>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3 mb-6">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Feedback Pill -->
+            <div id="feedback-box" class="hidden mb-6 p-3.5 rounded-2xl text-sm font-medium flex items-center gap-2.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="prev-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                  Prev
+                </button>
+                <button id="skip-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 transition">
+                  Skip
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="finish-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-sm font-bold transition">
+                  Submit Quiz
+                </button>
+                <button id="next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                  Next
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-center text-xs text-slate-400 dark:text-slate-500">
+            Shortcuts: <span class="font-semibold">A–D</span> / <span class="font-semibold">1–4</span> answer &bull; <span class="font-semibold">← / →</span> navigate &bull; <span class="font-semibold">F</span> flag
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside id="navigator-panel" class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Question Navigator</h3>
+            <span id="nav-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/36</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Wrong</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Flagged</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700"></span> Unanswered</span>
+          </div>
+
+          <!-- Grid -->
+          <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-9 lg:grid-cols-6 gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="hidden max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 text-center">
+        <div id="results-emoji" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 flex items-center justify-center text-3xl">
+          🏆
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1">Quiz Complete!</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Here is your breakdown for the Awards & Honours Quiz (40:58–1:26:04).</p>
+
+        <!-- Primary Score Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Score</div>
+            <div id="res-score" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0/36</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Accuracy</div>
+            <div id="res-percent" class="text-xl font-extrabold">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Time Taken</div>
+            <div id="res-time" class="text-xl font-extrabold tabular-nums">00:00</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Max Streak</div>
+            <div id="res-streak" class="text-xl font-extrabold text-amber-600 dark:text-amber-400">0</div>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="grid grid-cols-3 gap-3 mb-8 text-sm">
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span id="res-correct" class="block text-lg font-extrabold">0</span>
+            Correct
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold">
+            <span id="res-wrong" class="block text-lg font-extrabold">0</span>
+            Incorrect
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+            <span id="res-skipped" class="block text-lg font-extrabold">0</span>
+            Unanswered
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="review-all-btn" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 text-white text-sm font-bold transition">
+            Review All
+          </button>
+          <button id="review-wrong-btn" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition disabled:opacity-40 disabled:pointer-events-none">
+            Review Wrong
+          </button>
+          <button id="restart-btn" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">
+            Restart Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Complete dataset: 36 MCQs covering every single award & recipient from 40:58 to 1:26:04
+    const RAW_QUESTIONS = [
+      { id: 1, ts: "00:40:58", q: "Who received the Dadasaheb Phalke Award at the 72nd National Film Awards? (00:40:58)", o: ["Anant Nag", "Mammootty", "Ilaiyaraaja", "Vairamuthu"], a: "Anant Nag" },
+      { id: 2, ts: "00:41:53", q: "Which film and actor were highlighted alongside the Dadasaheb Phalke winner at the 72nd National Film Awards? (00:41:53)", o: ["Article 370 and Mammootty", "Bo and Soubair Lassi", "Lily and M. John Harrison", "Article 370 and Anant Nag"], a: "Article 370 and Mammootty" },
+      { id: 3, ts: "00:43:56", q: "Who was selected as the recipient of the Lokmanya Tilak National Award? (00:43:56)", o: ["Ajit Doval", "Sunil Bharti Mittal", "Sudarsan Pattnaik", "Smit Machchhar"], a: "Ajit Doval" },
+      { id: 4, ts: "00:45:08", q: "Who won the 2026 Cambridge Dedicated Teacher Award for South Asia? (00:45:08)", o: ["Soma Mandal", "Supriya Sahu", "Barkha Subba", "Runa Khan"], a: "Soma Mandal" },
+      { id: 5, ts: "00:46:07", q: "Which organization was awarded the Guillermo Cano World Press Freedom Prize? (00:46:07)", o: ["Sudanese Journalists Syndicate", "International Press Institute", "Reporters Without Borders", "Committee to Protect Journalists"], a: "Sudanese Journalists Syndicate" },
+      { id: 6, ts: "00:47:36", q: "Which two journalists/creators won the 2026 Pulitzer Prize mentioned in the video? (00:47:36)", o: ["Anand RK and Suparna Sharma", "Cipra Mukherjee and Mrinmoy Pramanik", "Barkha Subba and Parveen Shaikh", "Tommy Koh and Bo Kyi"], a: "Anand RK and Suparna Sharma" },
+      { id: 7, ts: "00:49:20", q: "Who won the Russia Grand Sand Master Cup 2026? (00:49:20)", o: ["Sudarsan Pattnaik", "Naina Kalu", "Ilaiyaraaja", "Mahesh Kakde"], a: "Sudarsan Pattnaik" },
+      { id: 8, ts: "00:50:35", q: "Who won the Whitley Awards for conservation work? (00:50:35)", o: ["Barkha Subba and Parveen Shaikh", "Anand RK and Suparna Sharma", "Supriya Sahu and Soma Mandal", "Cipra Mukherjee and Mrinmoy Pramanik"], a: "Barkha Subba and Parveen Shaikh" },
+      { id: 9, ts: "00:51:58", q: "Who was crowned Miss World 2026? (00:51:58)", o: ["Joheirry Mola (Dominican Republic)", "Alexia Putellas (Spain)", "Graca Machel (Mozambique)", "Runa Khan (Bangladesh)"], a: "Joheirry Mola (Dominican Republic)" },
+      { id: 10, ts: "00:52:27", q: "Which trio of recipients was named for the Ramon Magsaysay Awards? (00:52:27)", o: ["Tommy Koh, Bo Kyi, and Runa Khan", "Anant Nag, Mammootty, and Vairamuthu", "Mahesh Kakde, Kaveh Madani, and Veerbhadra Ramanathan", "Sunil Bharti Mittal, Ajit Doval, and Smit Machchhar"], a: "Tommy Koh, Bo Kyi, and Runa Khan" },
+      { id: 11, ts: "00:55:15", q: "Which Indian pilot received the UAE First Class Order of Zayed II? (00:55:15)", o: ["Smit Machchhar", "Sudarsan Pattnaik", "Sunil Bharti Mittal", "Anand RK"], a: "Smit Machchhar" },
+      { id: 12, ts: "00:56:26", q: "Who won the 2026 Ramanujan Prize for algebraic number theory? (00:56:26)", o: ["Mahesh Kakde", "Veerbhadra Ramanathan", "Kaveh Madani", "Cipra Mukherjee"], a: "Mahesh Kakde" },
+      { id: 13, ts: "00:57:47", q: "Which Indian business leader received France's highest civilian honour, the Legion d'Honneur? (00:57:47)", o: ["Sunil Bharti Mittal", "Ajit Doval", "Smit Machchhar", "Ilaiyaraaja"], a: "Sunil Bharti Mittal" },
+      { id: 14, ts: "00:58:45", q: "Who won the 2026 Ballon d'Or titles in the football awards segment? (00:58:45)", o: ["Harry Kane and Alexia Putellas", "Kylian Mbappé and Aitana Bonmatí", "Erling Haaland and Sam Kerr", "Jude Bellingham and Alexia Putellas"], a: "Harry Kane and Alexia Putellas" },
+      { id: 15, ts: "00:58:45", q: "Which two additional football trophies were announced alongside the 2026 Ballon d'Or? (00:58:45)", o: ["Kopa and Yashin trophies", "Puskás and Golden Boot", "Fair Play and Golden Glove", "The Best and Gerd Müller trophies"], a: "Kopa and Yashin trophies" },
+      { id: 16, ts: "01:00:15", q: "Which event set a Guinness World Record with its drone display? (01:00:15)", o: ["Mysore Dasara Drone Show", "Archery Premier League Opening", "Ajanta-Ellora Film Festival", "57th IFFI Closing Ceremony"], a: "Mysore Dasara Drone Show" },
+      { id: 17, ts: "01:01:30", q: "Who was awarded the 2026 Indira Gandhi Peace Prize? (01:01:30)", o: ["Graca Machel", "Dalai Lama", "Joheirry Mola", "Tommy Koh"], a: "Graca Machel" },
+      { id: 18, ts: "01:02:50", q: "Which major award's winners were announced at the 57th International Film Festival of India (IFFI)? (01:02:50)", o: ["Golden Peacock Award", "Padmapani Award", "Turner Prize", "Crafoord Prize"], a: "Golden Peacock Award" },
+      { id: 19, ts: "01:04:22", q: "Who won the 2026 Booker Prize for 'The End of Everything'? (01:04:22)", o: ["M. John Harrison", "Vairamuthu", "Cipra Mukherjee", "Mrinmoy Pramanik"], a: "M. John Harrison" },
+      { id: 20, ts: "01:06:23", q: "Which two initiatives are covered together from 01:06:23 to 01:12:14 for urban cleanliness and scheme awards? (01:06:23–01:12:14)", o: ["Swachh Survekshan 2026 and PM SVANidhi Awards", "Whitley Awards and Sanctuary Wildlife Service Award", "BAFTA 2026 and Oscars 2026", "Ramon Magsaysay and Crafoord Prize"], a: "Swachh Survekshan 2026 and PM SVANidhi Awards" },
+      { id: 21, ts: "01:12:15", q: "Who received the Padmapani Award at the Ajanta-Ellora Film Festival? (01:12:15)", o: ["Ilaiyaraaja", "Anant Nag", "Mammootty", "Vairamuthu"], a: "Ilaiyaraaja" },
+      { id: 22, ts: "01:12:32", q: "Which edition of the Golden Globe Awards discussed best motion pictures and performances? (01:12:32)", o: ["83rd Golden Globe Awards", "82nd Golden Globe Awards", "84th Golden Globe Awards", "80th Golden Globe Awards"], a: "83rd Golden Globe Awards" },
+      { id: 23, ts: "01:14:36", q: "Who won the Largest AI Film Award for the film 'Lily'? (01:14:36)", o: ["Soubair Lassi (Tunisian filmmaker)", "M. John Harrison", "Bo Kyi", "Naina Kalu"], a: "Soubair Lassi (Tunisian filmmaker)" },
+      { id: 24, ts: "01:15:24", q: "Which league was named the Emerging Professional Sport Event of the Year? (01:15:24)", o: ["Archery Premier League", "Pro Kabaddi League", "Indian Super League", "Premier Badminton League"], a: "Archery Premier League" },
+      { id: 25, ts: "01:15:37", q: "Who won the Crafoord Prize for geoscience? (01:15:37)", o: ["Veerbhadra Ramanathan", "Mahesh Kakde", "Kaveh Madani", "Supriya Sahu"], a: "Veerbhadra Ramanathan" },
+      { id: 26, ts: "01:16:17", q: "Who won the A.K. Ramanujan Prize? (01:16:17)", o: ["Cipra Mukherjee and Mrinmoy Pramanik", "Anand RK and Suparna Sharma", "Barkha Subba and Parveen Shaikh", "Mahesh Kakde and Veerbhadra Ramanathan"], a: "Cipra Mukherjee and Mrinmoy Pramanik" },
+      { id: 27, ts: "01:17:04", q: "Who won Best Audio Book at the 2026 Grammy Awards? (01:17:04)", o: ["Dalai Lama", "Ilaiyaraaja", "Vairamuthu", "Graca Machel"], a: "Dalai Lama" },
+      { id: 28, ts: "01:18:23", q: "Which Manipuri film was among the winners at BAFTA 2026? (01:18:23)", o: ["Bo", "Article 370", "Lily", "The End of Everything"], a: "Bo" },
+      { id: 29, ts: "01:21:06", q: "Which sports honour is highlighted at 01:21:06 in the video? (01:21:06)", o: ["BBC Sports Woman of the Year 2026", "Ballon d'Or 2026", "Emerging Professional Sport Event of the Year", "Yashin Trophy 2026"], a: "BBC Sports Woman of the Year 2026" },
+      { id: 30, ts: "01:21:46", q: "Who won the Sanctuary Wildlife Service Award? (01:21:46)", o: ["Parveen Shaikh", "Barkha Subba", "Supriya Sahu", "Soma Mandal"], a: "Parveen Shaikh" },
+      { id: 31, ts: "01:22:36", q: "Who received the UNEP Champions of the Earth Award? (01:22:36)", o: ["Supriya Sahu", "Parveen Shaikh", "Graca Machel", "Runa Khan"], a: "Supriya Sahu" },
+      { id: 32, ts: "01:23:37", q: "Who won the Turner Prize for contemporary art? (01:23:37)", o: ["Naina Kalu", "Sudarsan Pattnaik", "Soubair Lassi", "Soma Mandal"], a: "Naina Kalu" },
+      { id: 33, ts: "01:24:01", q: "Who won the 60th Jnanpith Award? (01:24:01)", o: ["Vairamuthu", "Anant Nag", "Ilaiyaraaja", "M. John Harrison"], a: "Vairamuthu" },
+      { id: 34, ts: "01:24:40", q: "Who won the Stockholm Water Prize covered alongside Oscars 2026? (01:24:40)", o: ["Kaveh Madani", "Veerbhadra Ramanathan", "Mahesh Kakde", "Tommy Koh"], a: "Kaveh Madani" },
+      { id: 35, ts: "00:50:35", q: "Which awardee won BOTH the Whitley Award (00:50:35) and the Sanctuary Wildlife Service Award (01:21:46)?", o: ["Parveen Shaikh", "Barkha Subba", "Supriya Sahu", "Runa Khan"], a: "Parveen Shaikh" },
+      { id: 36, ts: "00:56:26", q: "Which prize honours Mahesh Kakde (00:56:26) versus Cipra Mukherjee and Mrinmoy Pramanik (01:16:17)?", o: ["2026 Ramanujan Prize vs. A.K. Ramanujan Prize", "Crafoord Prize vs. Booker Prize", "Whitley Award vs. Turner Prize", "Pulitzer Prize vs. Jnanpith Award"], a: "2026 Ramanujan Prize vs. A.K. Ramanujan Prize" }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Quiz State
+    let state = {
+      mode: 'practice',       // 'practice' | 'exam'
+      shuffleQ: false,
+      shuffleOpt: false,
+      questions: [],          // processed with options & correctLetter
+      displayQuestions: [],   // active list (all or review subset)
+      currentIndex: 0,
+      answers: {},            // { id: 'A'|'B'|'C'|'D' }
+      flagged: new Set(),
+      streak: 0,
+      maxStreak: 0,
+      timerSeconds: 0,
+      timerInterval: null,
+      inReviewMode: false
+    };
+
+    // DOM References
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+    const statsBar = document.getElementById('stats-bar');
+    const toggleNavBtn = document.getElementById('toggle-nav-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const navigatorPanel = document.getElementById('navigator-panel');
+
+    // Theme Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Mode Selection
+    document.querySelectorAll('.mode-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-option').forEach(b => {
+          b.className = 'mode-option text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition';
+        });
+        btn.className = 'mode-option text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/50 dark:bg-indigo-500/10 transition';
+      });
+    });
+
+    toggleNavBtn.addEventListener('click', () => {
+      navigatorPanel.classList.toggle('hidden');
+    });
+
+    homeBtn.addEventListener('click', () => {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      statsBar.classList.add('hidden');
+      toggleNavBtn.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      resultsScreen.classList.add('hidden');
+      statsBar.classList.add('hidden');
+      toggleNavBtn.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    function startQuiz() {
+      state.shuffleQ = document.getElementById('shuffle-q-toggle').checked;
+      state.shuffleOpt = document.getElementById('shuffle-opt-toggle').checked;
+
+      let pool = state.shuffleQ ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+
+      state.questions = pool.map(item => {
+        const opts = state.shuffleOpt ? shuffleArray(item.o) : [...item.o];
+        const correctIdx = opts.indexOf(item.a);
+        return {
+          id: item.id,
+          ts: item.ts,
+          q: item.q,
+          o: opts,
+          correctLetter: LETTERS[correctIdx],
+          correctText: item.a
+        };
+      });
+
+      state.displayQuestions = state.questions;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.timerSeconds = 0;
+      state.inReviewMode = false;
+
+      startScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      statsBar.classList.remove('hidden');
+      toggleNavBtn.classList.remove('hidden');
+      homeBtn.classList.remove('hidden');
+      navigatorPanel.classList.remove('hidden');
+      document.getElementById('review-banner').classList.add('hidden');
+
+      startTimer();
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        document.getElementById('stat-timer').textContent = formatTime(state.timerSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const list = state.displayQuestions;
+      if (!list.length) return;
+
+      const q = list[state.currentIndex];
+      const userAnswer = state.answers[q.id];
+      const showFeedback = (state.mode === 'practice' && !!userAnswer) || state.inReviewMode;
+
+      document.getElementById('q-counter-badge').textContent = `Question ${state.currentIndex + 1} of ${list.length}`;
+      document.getElementById('q-timestamp').textContent = q.ts;
+      document.getElementById('q-text').textContent = q.q;
+
+      // Flag Button
+      const isFlagged = state.flagged.has(q.id);
+      const flagBtn = document.getElementById('flag-btn');
+      const flagIcon = document.getElementById('flag-icon');
+      const flagText = document.getElementById('flag-text');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-xs font-bold text-amber-700 dark:text-amber-300 transition';
+        flagIcon.setAttribute('fill', 'currentColor');
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        flagIcon.setAttribute('fill', 'none');
+        flagText.textContent = 'Flag';
+      }
+
+      // Options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.o.forEach((optText, idx) => {
+        const letter = LETTERS[idx];
+        const btn = document.createElement('button');
+        btn.className = 'option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 text-sm sm:text-base font-medium';
+
+        let badgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ';
+
+        if (showFeedback) {
+          btn.disabled = true;
+          if (letter === q.correctLetter) {
+            btn.className += ' border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200';
+            badgeClass += 'bg-emerald-500 text-white';
+          } else if (letter === userAnswer && letter !== q.correctLetter) {
+            btn.className += ' border-rose-500 bg-rose-50 dark:bg-rose-500/10 text-rose-900 dark:text-rose-200';
+            badgeClass += 'bg-rose-500 text-white';
+          } else {
+            btn.className += ' border-slate-200 dark:border-slate-800 opacity-60';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-500';
+          }
+        } else {
+          if (letter === userAnswer) {
+            btn.className += ' border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/15 text-indigo-900 dark:text-indigo-100';
+            badgeClass += 'bg-indigo-600 text-white';
+          } else {
+            btn.className += ' border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+          btn.addEventListener('click', () => selectOption(q, letter));
+        }
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="flex-1 leading-snug">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Feedback Box
+      const fb = document.getElementById('feedback-box');
+      if (showFeedback) {
+        fb.classList.remove('hidden');
+        if (!userAnswer) {
+          fb.className = 'mb-6 p-3.5 rounded-2xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          fb.textContent = `Unanswered. Correct answer: ${q.correctLetter}) ${q.correctText}`;
+        } else if (userAnswer === q.correctLetter) {
+          fb.className = 'mb-6 p-3.5 rounded-2xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30';
+          fb.textContent = `✓ Correct! ${q.correctLetter}) ${q.correctText}`;
+        } else {
+          fb.className = 'mb-6 p-3.5 rounded-2xl text-sm font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30';
+          fb.textContent = `✕ Incorrect. Correct answer is ${q.correctLetter}) ${q.correctText}`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = state.currentIndex === list.length - 1 ? 'Done' : 'Next';
+      document.getElementById('skip-btn').classList.toggle('hidden', state.inReviewMode || !!userAnswer);
+    }
+
+    function selectOption(q, letter) {
+      if (state.mode === 'practice' && state.answers[q.id]) return;
+
+      const wasAnswered = !!state.answers[q.id];
+      state.answers[q.id] = letter;
+
+      if (state.mode === 'practice' && !wasAnswered) {
+        if (letter === q.correctLetter) {
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        } else {
+          state.streak = 0;
+        }
+      }
+
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+
+      state.questions.forEach(q => {
+        if (state.answers[q.id] === q.correctLetter) correctCount++;
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progress = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('stat-score').textContent = (state.mode === 'practice' || state.inReviewMode) ? correctCount : '—';
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-streak').textContent = state.mode === 'practice' ? `${state.streak} 🔥` : '—';
+      document.getElementById('stat-accuracy').textContent = (state.mode === 'practice' || state.inReviewMode) ? `${accuracy}%` : '—';
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('nav-summary').textContent = `${answeredCount}/${total}`;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
+
+      state.displayQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        const ans = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = state.flagged.has(q.id);
+
+        let cls = 'h-9 rounded-xl text-xs font-bold transition relative border ';
+
+        if (ans) {
+          if (state.mode === 'practice' || state.inReviewMode) {
+            cls += ans === q.correctLetter
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else {
+            cls += 'bg-indigo-500 text-white border-indigo-600';
+          }
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        }
+
+        if (isCurrent) {
+          cls += ' ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900';
+        }
+
+        btn.className = cls;
+        btn.textContent = idx + 1;
+
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderNavigator();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // Navigation buttons
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.displayQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      } else if (!state.inReviewMode) {
+        finishQuiz();
+      }
+    });
+
+    document.getElementById('skip-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.displayQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('flag-btn').addEventListener('click', toggleFlag);
+
+    function toggleFlag() {
+      const q = state.displayQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+      else state.flagged.add(q.id);
+      renderQuestion();
+      renderNavigator();
+    }
+
+    document.getElementById('finish-btn').addEventListener('click', finishQuiz);
+
+    function finishQuiz() {
+      stopTimer();
+      state.inReviewMode = false;
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+
+      const total = state.questions.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      let calcStreak = 0;
+      let bestStreak = 0;
+
+      state.questions.forEach(q => {
+        const ans = state.answers[q.id];
+        if (!ans) {
+          skipped++;
+          calcStreak = 0;
+        } else if (ans === q.correctLetter) {
+          correct++;
+          calcStreak++;
+          if (calcStreak > bestStreak) bestStreak = calcStreak;
+        } else {
+          wrong++;
+          calcStreak = 0;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('res-score').textContent = `${correct}/${total}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(state.timerSeconds);
+      document.getElementById('res-streak').textContent = state.mode === 'practice' ? state.maxStreak : bestStreak;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-skipped').textContent = skipped;
+
+      const emoji = document.getElementById('results-emoji');
+      if (pct >= 80) emoji.textContent = '🏆';
+      else if (pct >= 50) emoji.textContent = '🎯';
+      else emoji.textContent = '📚';
+
+      document.getElementById('review-wrong-btn').disabled = wrong === 0;
+      updateStats();
+    }
+
+    // Review Buttons
+    document.getElementById('review-all-btn').addEventListener('click', () => {
+      enterReviewMode(state.questions, 'Reviewing All Questions');
+    });
+
+    document.getElementById('review-wrong-btn').addEventListener('click', () => {
+      const wrongList = state.questions.filter(q => state.answers[q.id] && state.answers[q.id] !== q.correctLetter);
+      if (!wrongList.length) return;
+      enterReviewMode(wrongList, 'Reviewing Wrong Answers');
+    });
+
+    document.getElementById('exit-review-btn').addEventListener('click', () => {
+      state.inReviewMode = false;
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+    });
+
+    function enterReviewMode(list, title) {
+      state.inReviewMode = true;
+      state.displayQuestions = list;
+      state.currentIndex = 0;
+
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      document.getElementById('review-banner').classList.remove('hidden');
+      document.getElementById('review-banner-text').textContent = `${title} (${list.length})`;
+
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden')) return;
+      const key = e.key.toUpperCase();
+      const q = state.displayQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (['A', 'B', 'C', 'D'].includes(key) && !state.inReviewMode) {
+        selectOption(q, key);
+      } else if (['1', '2', '3', '4'].includes(key) && !state.inReviewMode) {
+        selectOption(q, LETTERS[Number(key) - 1]);
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('next-btn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('prev-btn').click();
+      } else if (key === 'F') {
+        toggleFlag();
+      }
+    });
+  </script>
+</body>
+</html>

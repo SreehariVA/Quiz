@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indices & Rankings Quiz (1:26:54–2:00:41)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-teal-500/20">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Indices & Rankings Quiz</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Video segment 1:26:54 – 2:00:41 &bull; 30 MCQs</p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <button id="toggle-nav-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            <span class="hidden sm:inline">Navigator</span>
+          </button>
+
+          <button id="home-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+            </svg>
+            <span class="hidden sm:inline">Setup</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Stats Bar -->
+      <div id="stats-bar" class="hidden mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center sm:text-left mb-2.5">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Score</div>
+            <div id="stat-score" class="text-sm font-bold text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Answered</div>
+            <div id="stat-answered" class="text-sm font-bold">0 / 30</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Streak</div>
+            <div id="stat-streak" class="text-sm font-bold text-amber-600 dark:text-amber-400">0 🔥</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Accuracy</div>
+            <div id="stat-accuracy" class="text-sm font-bold text-teal-600 dark:text-teal-400">0%</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 flex sm:block items-center justify-between">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Timer</div>
+            <div id="stat-timer" class="text-sm font-bold tabular-nums">00:00</div>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- START / SETUP SCREEN -->
+    <section id="start-screen" class="max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-400 text-xs font-semibold mb-4">
+          <span>30 Questions</span>
+          <span>•</span>
+          <span>19 Indices & Rankings</span>
+          <span>•</span>
+          <span>1:26:54 – 2:00:41</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Indices & Rankings Quiz</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-6">
+          Test your knowledge of every global & national index, issuing organization, and timestamp covered from <strong>1:26:54 to 2:00:41</strong>. Use <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">A–D</kbd> or <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">1–4</kbd> to answer and <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">←</kbd> <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded">→</kbd> to navigate.
+        </p>
+
+        <!-- Mode Selector -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Quiz Mode</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button data-mode="practice" class="mode-option text-left p-4 rounded-2xl border-2 border-teal-500 bg-teal-50/50 dark:bg-teal-500/10 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sm">Instant Feedback</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 font-semibold">Practice</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">See right/wrong colors and a brief explanation immediately after answering.</p>
+            </button>
+
+            <button data-mode="exam" class="mode-option text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-sm">Exam Mode</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">Submit at End</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Answers are recorded silently and graded together when you submit.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-3 mb-8">
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div>
+              <div class="font-semibold text-sm">Shuffle Questions</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize the order of all 30 questions.</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="shuffle-q-toggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div>
+              <div class="font-semibold text-sm">Shuffle Options</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Randomize the A–D answer choices inside each question.</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="shuffle-opt-toggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="w-full py-3.5 px-6 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-lg shadow-teal-500/20 transition flex items-center justify-center gap-2">
+          <span>Start Quiz</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVE QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Question Card Column -->
+        <div class="lg:col-span-8">
+          <div id="review-banner" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between gap-3">
+            <span id="review-banner-text" class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300">Review Mode</span>
+            <button id="exit-review-btn" class="text-xs font-bold px-3 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 hover:bg-amber-300/70 transition">Back to Results</button>
+          </div>
+
+          <div id="question-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-8 animate-fade-in">
+            <!-- Top Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-counter-badge" class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-bold">
+                  Question 1 of 30
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="q-timestamp">1:26:54</span>
+                </span>
+              </div>
+
+              <!-- Flag Button -->
+              <button id="flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg id="flag-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+                <span id="flag-text">Flag</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-text" class="text-lg sm:text-xl font-bold leading-snug mb-6 text-slate-900 dark:text-slate-50">
+              Loading question...
+            </h2>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3 mb-6">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Feedback / Explanation Box -->
+            <div id="feedback-box" class="hidden mb-6 p-4 rounded-2xl text-sm space-y-1">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="prev-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                  Prev
+                </button>
+                <button id="skip-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 transition">
+                  Skip
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="finish-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-sm font-bold transition">
+                  Submit Quiz
+                </button>
+                <button id="next-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                  Next
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-center text-xs text-slate-400 dark:text-slate-500">
+            Shortcuts: <span class="font-semibold">A–D</span> / <span class="font-semibold">1–4</span> answer &bull; <span class="font-semibold">← / →</span> navigate &bull; <span class="font-semibold">F</span> flag
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside id="navigator-panel" class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Question Navigator</h3>
+            <span id="nav-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0/30</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span> Wrong</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-teal-500"></span> Answered</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Flagged</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700"></span> Unanswered</span>
+          </div>
+
+          <!-- Grid -->
+          <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="hidden max-w-2xl mx-auto animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 text-center">
+        <div id="results-emoji" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-teal-50 dark:bg-teal-500/15 flex items-center justify-center text-3xl">
+          📊
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1">Quiz Complete!</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Here is your breakdown for the Indices & Rankings Quiz (1:26:54–2:00:41).</p>
+
+        <!-- Primary Score Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Score</div>
+            <div id="res-score" class="text-xl font-extrabold text-teal-600 dark:text-teal-400">0/30</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Accuracy</div>
+            <div id="res-percent" class="text-xl font-extrabold">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Time Taken</div>
+            <div id="res-time" class="text-xl font-extrabold tabular-nums">00:00</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Max Streak</div>
+            <div id="res-streak" class="text-xl font-extrabold text-amber-600 dark:text-amber-400">0</div>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="grid grid-cols-3 gap-3 mb-8 text-sm">
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
+            <span id="res-correct" class="block text-lg font-extrabold">0</span>
+            Correct
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold">
+            <span id="res-wrong" class="block text-lg font-extrabold">0</span>
+            Incorrect
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+            <span id="res-skipped" class="block text-lg font-extrabold">0</span>
+            Unanswered
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-3 justify-center">
+          <button id="review-all-btn" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 text-white text-sm font-bold transition">
+            Review All
+          </button>
+          <button id="review-wrong-btn" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition disabled:opacity-40 disabled:pointer-events-none">
+            Review Wrong
+          </button>
+          <button id="review-flagged-btn" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition disabled:opacity-40 disabled:pointer-events-none">
+            Review Flagged
+          </button>
+          <button id="restart-btn" class="px-5 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition">
+            Restart Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 30 Multiple-Choice Questions covering every index, ranking, organization & exact timestamp (1:26:54–2:00:41)
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        ts: "1:26:54",
+        q: "Which organization releases the Export Preparedness Index 2026 discussed at 1:26:54?",
+        o: ["NITI Aayog", "Ministry of Commerce and Industry", "Reserve Bank of India", "World Trade Organization"],
+        a: "NITI Aayog",
+        exp: "NITI Aayog releases the Export Preparedness Index 2026 evaluating state rankings and export performance categories (1:26:54)."
+      },
+      {
+        id: 2,
+        ts: "1:26:54",
+        q: "What is the primary focus of NITI Aayog's Export Preparedness Index 2026? (1:26:54)",
+        o: ["State rankings and export performance categories", "Electric vehicle adoption and charging stations", "Renewable energy capacity by country", "Global airport passenger satisfaction"],
+        a: "State rankings and export performance categories",
+        exp: "The index benchmarks Indian states across export performance categories (1:26:54)."
+      },
+      {
+        id: 3,
+        ts: "1:29:00",
+        q: "Which organization releases the Corruption Perception Index 2026? (1:29:00)",
+        o: ["Transparency International", "World Economic Forum", "United Nations Development Programme", "Reporters Without Borders"],
+        a: "Transparency International",
+        exp: "Transparency International publishes the Corruption Perception Index covering top/bottom countries and India's rank (1:29:00)."
+      },
+      {
+        id: 4,
+        ts: "1:29:00",
+        q: "At what timestamp in the video does the Corruption Perception Index 2026 segment begin?",
+        o: ["1:29:00", "1:26:54", "1:31:07", "1:35:40"],
+        a: "1:29:00",
+        exp: "The Corruption Perception Index 2026 is covered starting at 1:29:00."
+      },
+      {
+        id: 5,
+        ts: "1:31:07",
+        q: "Which report covering top/bottom countries and India's position is presented at 1:31:07?",
+        o: ["World Happiness Report 2026", "Global Peace Index 2026", "Global Hunger Index 2026", "Press Freedom Index 2026"],
+        a: "World Happiness Report 2026",
+        exp: "The World Happiness Report 2026 is covered at 1:31:07."
+      },
+      {
+        id: 6,
+        ts: "1:33:31",
+        q: "Which index ranks countries based on terrorism impact at 1:33:31?",
+        o: ["Global Terrorism Index 2026", "Global Peace Index 2026", "Corruption Perception Index 2026", "Climate Risk Report 2026"],
+        a: "Global Terrorism Index 2026",
+        exp: "The Global Terrorism Index 2026 is discussed starting at 1:33:31."
+      },
+      {
+        id: 7,
+        ts: "1:34:35",
+        q: "What position does India hold globally in the Renewable Energy Capacity Rankings discussed at 1:34:35?",
+        o: ["3rd position", "1st position", "5th position", "8th position"],
+        a: "3rd position",
+        exp: "The video highlights India's 3rd position globally in Renewable Energy Capacity Rankings (1:34:35)."
+      },
+      {
+        id: 8,
+        ts: "1:35:40",
+        q: "Which global index assessing media freedom and India's standing is covered at 1:35:40?",
+        o: ["Press Freedom Index 2026", "Global Gender Gap Index 2026", "World Happiness Report 2026", "Global Cities Index 2026"],
+        a: "Press Freedom Index 2026",
+        exp: "The Press Freedom Index 2026 is presented at 1:35:40."
+      },
+      {
+        id: 9,
+        ts: "1:37:46",
+        q: "Which Indian body released the Electric Mobility Index 2026 covered at 1:37:46?",
+        o: ["NITI Aayog", "Ministry of Road Transport and Highways", "Bureau of Energy Efficiency", "Central Electricity Authority"],
+        a: "NITI Aayog",
+        exp: "NITI Aayog's Electric Mobility Index 2026 ranks states and union territories on EV adoption and infrastructure (1:37:46)."
+      },
+      {
+        id: 10,
+        ts: "1:37:46",
+        q: "What does the NITI Aayog Electric Mobility Index 2026 evaluate? (1:37:46)",
+        o: ["State and UT rankings on EV adoption and infrastructure", "Airport connectivity and passenger volume", "Start-up unicorn valuations across states", "Export readiness of coastal states"],
+        a: "State and UT rankings on EV adoption and infrastructure",
+        exp: "It evaluates states and union territories on EV adoption and charging infrastructure (1:37:46)."
+      },
+      {
+        id: 11,
+        ts: "1:39:13",
+        q: "Which index is discussed starting at 1:39:13 in the video?",
+        o: ["Global Gender Gap Index 2026", "Travel and Tourism Development Index 2026", "Global Hunger Index 2026", "Environmental Performance Index 2026"],
+        a: "Global Gender Gap Index 2026",
+        exp: "Key findings from the Global Gender Gap Index 2026 are covered at 1:39:13."
+      },
+      {
+        id: 12,
+        ts: "1:40:41",
+        q: "Which global ranking overview appears at 1:40:41?",
+        o: ["Travel and Tourism Development Index 2026", "World's Best Airports 2026", "Global Cities Index 2026", "Global Peace Index 2026"],
+        a: "Travel and Tourism Development Index 2026",
+        exp: "The Travel and Tourism Development Index 2026 overview begins at 1:40:41."
+      },
+      {
+        id: 13,
+        ts: "1:41:44",
+        q: "Which index examines top global cities and India's performance at 1:41:44?",
+        o: ["Global Cities Index 2026", "Global Unicorn Index 2026", "Travel and Tourism Development Index 2026", "World's Best Airports 2026"],
+        a: "Global Cities Index 2026",
+        exp: "The Global Cities Index 2026 is covered starting at 1:41:44."
+      },
+      {
+        id: 14,
+        ts: "1:42:55",
+        q: "What aspects of the Global Hunger Index 2026 are highlighted at 1:42:55?",
+        o: ["Methodology, food security factors, and findings", "Top unicorn hubs and start-up counts", "State-wise EV charging stations", "Airport lounge quality and punctuality"],
+        a: "Methodology, food security factors, and findings",
+        exp: "At 1:42:55, the video covers the methodology, food security factors, and key findings of the Global Hunger Index 2026."
+      },
+      {
+        id: 15,
+        ts: "1:47:01",
+        q: "Which index highlighting the most and least peaceful countries and India's rank begins at 1:47:01?",
+        o: ["Global Peace Index 2026", "Global Terrorism Index 2026", "World Happiness Report 2026", "Corruption Perception Index 2026"],
+        a: "Global Peace Index 2026",
+        exp: "The Global Peace Index 2026 is covered starting at 1:47:01."
+      },
+      {
+        id: 16,
+        ts: "1:49:42",
+        q: "Which index covering environmental indicators, top performers, and rankings is presented at 1:49:42?",
+        o: ["Environmental Performance Index 2026", "Climate Change Performance Index 2026", "Climate Risk Report 2026", "Energy Transition Index 2026"],
+        a: "Environmental Performance Index 2026",
+        exp: "The Environmental Performance Index 2026 starts at 1:49:42."
+      },
+      {
+        id: 17,
+        ts: "1:51:22",
+        q: "Which international organization is associated with the Sustainable Development Goals (SDG) Index 2026 covered at 1:51:22?",
+        o: ["United Nations (UN)", "World Economic Forum (WEF)", "Transparency International", "NITI Aayog"],
+        a: "United Nations (UN)",
+        exp: "The UN Sustainable Development Goals Index 2026 ranks countries on SDG progress (1:51:22)."
+      },
+      {
+        id: 18,
+        ts: "1:53:29",
+        q: "What does the Global Unicorn Index 2026 focus on at 1:53:29?",
+        o: ["Top unicorn hubs, leading start-ups, and India's unicorn count", "Export performance categories of Indian states", "Climate vulnerability rankings worldwide", "Renewable energy generation capacity"],
+        a: "Top unicorn hubs, leading start-ups, and India's unicorn count",
+        exp: "The Global Unicorn Index 2026 covers unicorn hubs, leading start-ups, and India's unicorn count (1:53:29)."
+      },
+      {
+        id: 19,
+        ts: "1:55:44",
+        q: "Which organization releases the Energy Transition Index 2026 discussed at 1:55:44?",
+        o: ["World Economic Forum (WEF)", "United Nations (UN)", "Transparency International", "NITI Aayog"],
+        a: "World Economic Forum (WEF)",
+        exp: "The World Economic Forum releases the Energy Transition Index 2026 (1:55:44)."
+      },
+      {
+        id: 20,
+        ts: "1:56:43",
+        q: "Which index examining climate performance standings and India's rank is covered at 1:56:43?",
+        o: ["Climate Change Performance Index 2026", "Climate Risk Report 2026", "Environmental Performance Index 2026", "Renewable Energy Capacity Rankings"],
+        a: "Climate Change Performance Index 2026",
+        exp: "The Climate Change Performance Index 2026 is presented starting at 1:56:43."
+      },
+      {
+        id: 21,
+        ts: "1:58:56",
+        q: "Which report highlighting the most affected countries and India's vulnerability ranking begins at 1:58:56?",
+        o: ["Climate Risk Report 2026", "Climate Change Performance Index 2026", "Environmental Performance Index 2026", "Global Hunger Index 2026"],
+        a: "Climate Risk Report 2026",
+        exp: "The Climate Risk Report 2026 focuses on climate-affected countries and India's vulnerability ranking (1:58:56)."
+      },
+      {
+        id: 22,
+        ts: "2:00:16",
+        q: "What is the final ranking covered in the 1:26:54–2:00:41 segment starting at 2:00:16?",
+        o: ["World's Best Airports 2026", "Global Cities Index 2026", "Travel and Tourism Development Index 2026", "Global Unicorn Index 2026"],
+        a: "World's Best Airports 2026",
+        exp: "World's Best Airports 2026 is the final ranking in this section, covered at 2:00:16."
+      },
+      {
+        id: 23,
+        ts: "1:26:54",
+        q: "Which pair of indices in the 1:26:54–2:00:41 segment are BOTH released by NITI Aayog?",
+        o: ["Export Preparedness Index 2026 and Electric Mobility Index 2026", "Corruption Perception Index 2026 and Press Freedom Index 2026", "Global Peace Index 2026 and Global Terrorism Index 2026", "Energy Transition Index 2026 and SDG Index 2026"],
+        a: "Export Preparedness Index 2026 and Electric Mobility Index 2026",
+        exp: "Both the Export Preparedness Index (1:26:54) and Electric Mobility Index (1:37:46) are released by NITI Aayog."
+      },
+      {
+        id: 24,
+        ts: "1:55:44",
+        q: "Which index is placed immediately between the Global Unicorn Index 2026 (1:53:29) and Climate Change Performance Index 2026 (1:56:43)?",
+        o: ["World Economic Forum Energy Transition Index 2026", "UN Sustainable Development Goals Index 2026", "Environmental Performance Index 2026", "Climate Risk Report 2026"],
+        a: "World Economic Forum Energy Transition Index 2026",
+        exp: "The WEF Energy Transition Index 2026 sits at 1:55:44, right between 1:53:29 and 1:56:43."
+      },
+      {
+        id: 25,
+        ts: "1:49:42",
+        q: "Which timestamp corresponds to the Environmental Performance Index 2026?",
+        o: ["1:49:42", "1:51:22", "1:56:43", "1:58:56"],
+        a: "1:49:42",
+        exp: "The Environmental Performance Index 2026 is covered at 1:49:42."
+      },
+      {
+        id: 26,
+        ts: "1:31:07",
+        q: "Which two topics appear back-to-back between 1:29:00 and 1:33:31?",
+        o: ["Corruption Perception Index 2026 and World Happiness Report 2026", "Press Freedom Index 2026 and Global Gender Gap Index 2026", "Global Cities Index 2026 and Global Hunger Index 2026", "Climate Risk Report 2026 and World's Best Airports 2026"],
+        a: "Corruption Perception Index 2026 and World Happiness Report 2026",
+        exp: "Corruption Perception Index is at 1:29:00 and World Happiness Report is at 1:31:07."
+      },
+      {
+        id: 27,
+        ts: "1:42:55",
+        q: "Which index begins at 1:42:55 and lasts over 4 minutes until Global Peace Index at 1:47:01?",
+        o: ["Global Hunger Index 2026", "Global Cities Index 2026", "Environmental Performance Index 2026", "Global Unicorn Index 2026"],
+        a: "Global Hunger Index 2026",
+        exp: "The Global Hunger Index 2026 runs from 1:42:55 to 1:47:01."
+      },
+      {
+        id: 28,
+        ts: "1:51:22",
+        q: "What does the acronym 'SDG' stand for in the UN index covered at 1:51:22?",
+        o: ["Sustainable Development Goals", "Social Development Governance", "Strategic Data Guidelines", "State Digital Growth"],
+        a: "Sustainable Development Goals",
+        exp: "The UN Sustainable Development Goals (SDG) Index 2026 is discussed at 1:51:22."
+      },
+      {
+        id: 29,
+        ts: "1:56:43",
+        q: "Which three climate/environment reports appear consecutively between 1:55:44 and 2:00:16?",
+        o: ["Energy Transition Index, Climate Change Performance Index, and Climate Risk Report", "Global Hunger Index, Global Peace Index, and SDG Index", "Export Preparedness Index, Corruption Perception Index, and Press Freedom Index", "Global Gender Gap Index, Tourism Index, and Global Cities Index"],
+        a: "Energy Transition Index, Climate Change Performance Index, and Climate Risk Report",
+        exp: "WEF Energy Transition Index (1:55:44), CCPI (1:56:43), and Climate Risk Report (1:58:56) follow one another."
+      },
+      {
+        id: 30,
+        ts: "1:34:35",
+        q: "Which ranking at 1:34:35 specifically mentions India holding the 3rd position globally?",
+        o: ["Renewable Energy Capacity Rankings", "Global Unicorn Index 2026", "World's Best Airports 2026", "Global Terrorism Index 2026"],
+        a: "Renewable Energy Capacity Rankings",
+        exp: "India's 3rd position is highlighted in the Renewable Energy Capacity Rankings at 1:34:35."
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Quiz State
+    let state = {
+      mode: 'practice',
+      shuffleQ: false,
+      shuffleOpt: false,
+      questions: [],
+      displayQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      streak: 0,
+      maxStreak: 0,
+      timerSeconds: 0,
+      timerInterval: null,
+      inReviewMode: false
+    };
+
+    // DOM References
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+    const statsBar = document.getElementById('stats-bar');
+    const toggleNavBtn = document.getElementById('toggle-nav-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const navigatorPanel = document.getElementById('navigator-panel');
+
+    // Theme Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Mode Selection
+    document.querySelectorAll('.mode-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-option').forEach(b => {
+          b.className = 'mode-option text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition';
+        });
+        btn.className = 'mode-option text-left p-4 rounded-2xl border-2 border-teal-500 bg-teal-50/50 dark:bg-teal-500/10 transition';
+      });
+    });
+
+    toggleNavBtn.addEventListener('click', () => navigatorPanel.classList.toggle('hidden'));
+
+    homeBtn.addEventListener('click', () => {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      statsBar.classList.add('hidden');
+      toggleNavBtn.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      resultsScreen.classList.add('hidden');
+      statsBar.classList.add('hidden');
+      toggleNavBtn.classList.add('hidden');
+      homeBtn.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    function startQuiz() {
+      state.shuffleQ = document.getElementById('shuffle-q-toggle').checked;
+      state.shuffleOpt = document.getElementById('shuffle-opt-toggle').checked;
+
+      const pool = state.shuffleQ ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+
+      state.questions = pool.map(item => {
+        const opts = state.shuffleOpt ? shuffleArray(item.o) : [...item.o];
+        const correctIdx = opts.indexOf(item.a);
+        return {
+          id: item.id,
+          ts: item.ts,
+          q: item.q,
+          o: opts,
+          correctLetter: LETTERS[correctIdx],
+          correctText: item.a,
+          exp: item.exp
+        };
+      });
+
+      state.displayQuestions = state.questions;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.timerSeconds = 0;
+      state.inReviewMode = false;
+
+      startScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      statsBar.classList.remove('hidden');
+      toggleNavBtn.classList.remove('hidden');
+      homeBtn.classList.remove('hidden');
+      navigatorPanel.classList.remove('hidden');
+      document.getElementById('review-banner').classList.add('hidden');
+
+      startTimer();
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        document.getElementById('stat-timer').textContent = formatTime(state.timerSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const list = state.displayQuestions;
+      if (!list.length) return;
+
+      const q = list[state.currentIndex];
+      const userAnswer = state.answers[q.id];
+      const showFeedback = (state.mode === 'practice' && !!userAnswer) || state.inReviewMode;
+
+      document.getElementById('q-counter-badge').textContent = `Question ${state.currentIndex + 1} of ${list.length}`;
+      document.getElementById('q-timestamp').textContent = q.ts;
+      document.getElementById('q-text').textContent = q.q;
+
+      // Flag button state
+      const isFlagged = state.flagged.has(q.id);
+      const flagBtn = document.getElementById('flag-btn');
+      const flagIcon = document.getElementById('flag-icon');
+      const flagText = document.getElementById('flag-text');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-500/15 text-xs font-bold text-amber-700 dark:text-amber-300 transition';
+        flagIcon.setAttribute('fill', 'currentColor');
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+        flagIcon.setAttribute('fill', 'none');
+        flagText.textContent = 'Flag';
+      }
+
+      // Options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.o.forEach((optText, idx) => {
+        const letter = LETTERS[idx];
+        const btn = document.createElement('button');
+        btn.className = 'option-card w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 text-sm sm:text-base font-medium';
+
+        let badgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ';
+
+        if (showFeedback) {
+          btn.disabled = true;
+          if (letter === q.correctLetter) {
+            btn.className += ' border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200';
+            badgeClass += 'bg-emerald-500 text-white';
+          } else if (letter === userAnswer && letter !== q.correctLetter) {
+            btn.className += ' border-rose-500 bg-rose-50 dark:bg-rose-500/10 text-rose-900 dark:text-rose-200';
+            badgeClass += 'bg-rose-500 text-white';
+          } else {
+            btn.className += ' border-slate-200 dark:border-slate-800 opacity-60';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-500';
+          }
+        } else {
+          if (letter === userAnswer) {
+            btn.className += ' border-teal-500 bg-teal-50/70 dark:bg-teal-500/15 text-teal-900 dark:text-teal-100';
+            badgeClass += 'bg-teal-600 text-white';
+          } else {
+            btn.className += ' border-slate-200 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-500 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+            badgeClass += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+          btn.addEventListener('click', () => selectOption(q, letter));
+        }
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letter}</span>
+          <span class="flex-1 leading-snug">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Feedback + Explanation Box
+      const fb = document.getElementById('feedback-box');
+      if (showFeedback) {
+        fb.classList.remove('hidden');
+        if (!userAnswer) {
+          fb.className = 'mb-6 p-4 rounded-2xl text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+          fb.innerHTML = `<div class="font-bold">Unanswered — Correct: ${q.correctLetter}) ${q.correctText}</div><p class="text-xs mt-1 opacity-90">${q.exp}</p>`;
+        } else if (userAnswer === q.correctLetter) {
+          fb.className = 'mb-6 p-4 rounded-2xl text-sm bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-500/30';
+          fb.innerHTML = `<div class="font-bold">✓ Correct! ${q.correctLetter}) ${q.correctText}</div><p class="text-xs mt-1 opacity-90">${q.exp}</p>`;
+        } else {
+          fb.className = 'mb-6 p-4 rounded-2xl text-sm bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-500/30';
+          fb.innerHTML = `<div class="font-bold">✕ Incorrect — Correct: ${q.correctLetter}) ${q.correctText}</div><p class="text-xs mt-1 opacity-90">${q.exp}</p>`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = state.currentIndex === list.length - 1 ? 'Done' : 'Next';
+      document.getElementById('skip-btn').classList.toggle('hidden', state.inReviewMode || !!userAnswer);
+    }
+
+    function selectOption(q, letter) {
+      if (state.mode === 'practice' && state.answers[q.id]) return;
+
+      const wasAnswered = !!state.answers[q.id];
+      state.answers[q.id] = letter;
+
+      if (state.mode === 'practice' && !wasAnswered) {
+        if (letter === q.correctLetter) {
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        } else {
+          state.streak = 0;
+        }
+      }
+
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+
+      state.questions.forEach(q => {
+        if (state.answers[q.id] === q.correctLetter) correctCount++;
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const progress = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('stat-score').textContent = (state.mode === 'practice' || state.inReviewMode) ? correctCount : '—';
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${total}`;
+      document.getElementById('stat-streak').textContent = state.mode === 'practice' ? `${state.streak} 🔥` : '—';
+      document.getElementById('stat-accuracy').textContent = (state.mode === 'practice' || state.inReviewMode) ? `${accuracy}%` : '—';
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('nav-summary').textContent = `${answeredCount}/${total}`;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
+
+      state.displayQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        const ans = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = state.flagged.has(q.id);
+
+        let cls = 'h-9 rounded-xl text-xs font-bold transition relative border ';
+
+        if (ans) {
+          if (state.mode === 'practice' || state.inReviewMode) {
+            cls += ans === q.correctLetter
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          } else {
+            cls += 'bg-teal-500 text-white border-teal-600';
+          }
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-400';
+        }
+
+        if (isCurrent) {
+          cls += ' ring-2 ring-offset-2 ring-teal-500 dark:ring-offset-slate-900';
+        }
+
+        btn.className = cls;
+        btn.textContent = idx + 1;
+
+        if (isFlagged) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderNavigator();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // Navigation buttons
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.displayQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      } else if (!state.inReviewMode) {
+        finishQuiz();
+      }
+    });
+
+    document.getElementById('skip-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.displayQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    document.getElementById('flag-btn').addEventListener('click', toggleFlag);
+
+    function toggleFlag() {
+      const q = state.displayQuestions[state.currentIndex];
+      if (!q) return;
+      if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+      else state.flagged.add(q.id);
+      renderQuestion();
+      renderNavigator();
+    }
+
+    document.getElementById('finish-btn').addEventListener('click', finishQuiz);
+
+    function finishQuiz() {
+      stopTimer();
+      state.inReviewMode = false;
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+
+      const total = state.questions.length;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      let calcStreak = 0;
+      let bestStreak = 0;
+
+      state.questions.forEach(q => {
+        const ans = state.answers[q.id];
+        if (!ans) {
+          skipped++;
+          calcStreak = 0;
+        } else if (ans === q.correctLetter) {
+          correct++;
+          calcStreak++;
+          if (calcStreak > bestStreak) bestStreak = calcStreak;
+        } else {
+          wrong++;
+          calcStreak = 0;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('res-score').textContent = `${correct}/${total}`;
+      document.getElementById('res-percent').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(state.timerSeconds);
+      document.getElementById('res-streak').textContent = state.mode === 'practice' ? state.maxStreak : bestStreak;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-skipped').textContent = skipped;
+
+      const emoji = document.getElementById('results-emoji');
+      if (pct >= 80) emoji.textContent = '🏆';
+      else if (pct >= 50) emoji.textContent = '📊';
+      else emoji.textContent = '📚';
+
+      document.getElementById('review-wrong-btn').disabled = wrong === 0;
+      document.getElementById('review-flagged-btn').disabled = state.flagged.size === 0;
+      updateStats();
+    }
+
+    // Review Modes
+    document.getElementById('review-all-btn').addEventListener('click', () => {
+      enterReviewMode(state.questions, 'Reviewing All Questions');
+    });
+
+    document.getElementById('review-wrong-btn').addEventListener('click', () => {
+      const wrongList = state.questions.filter(q => state.answers[q.id] && state.answers[q.id] !== q.correctLetter);
+      if (!wrongList.length) return;
+      enterReviewMode(wrongList, 'Reviewing Wrong Answers');
+    });
+
+    document.getElementById('review-flagged-btn').addEventListener('click', () => {
+      const flaggedList = state.questions.filter(q => state.flagged.has(q.id));
+      if (!flaggedList.length) return;
+      enterReviewMode(flaggedList, 'Reviewing Flagged Questions');
+    });
+
+    document.getElementById('exit-review-btn').addEventListener('click', () => {
+      state.inReviewMode = false;
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.remove('hidden');
+    });
+
+    function enterReviewMode(list, title) {
+      state.inReviewMode = true;
+      state.displayQuestions = list;
+      state.currentIndex = 0;
+
+      resultsScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      document.getElementById('review-banner').classList.remove('hidden');
+      document.getElementById('review-banner-text').textContent = `${title} (${list.length})`;
+
+      renderQuestion();
+      renderNavigator();
+      updateStats();
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden')) return;
+      const key = e.key.toUpperCase();
+      const q = state.displayQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (['A', 'B', 'C', 'D'].includes(key) && !state.inReviewMode) {
+        selectOption(q, key);
+      } else if (['1', '2', '3', '4'].includes(key) && !state.inReviewMode) {
+        selectOption(q, LETTERS[Number(key) - 1]);
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('next-btn').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('prev-btn').click();
+      } else if (key === 'F') {
+        toggleFlag();
+      }
+    });
+  </script>
+</body>
+</html>
