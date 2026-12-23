@@ -1,13 +1,24 @@
 # Quiz
 
-SSC CGL and RRB GK practice site. The app can store imported questions in the
-current browser or publish them to a shared Supabase question bank.
+SSC CGL and RRB GK practice site. It supports both personal question saves in
+the current browser and a shared Supabase question bank.
 
-## Enable global question publishing
+## Save questions for this browser
+
+1. Select **Import JSON** and paste a JSON array or choose a `.json` file.
+2. Select **Save Locally** to save those questions in this browser's
+   `localStorage`. They are loaded automatically the next time this browser
+   visits the site.
+
+Local saves belong to this browser profile and website origin. They are not
+shared with other visitors and may be removed when browser site data is
+cleared.
+
+## Publish questions globally
 
 1. Create a Supabase project.
-2. In the Supabase SQL Editor, run this once to create the shared question table
-   and its public read/insert policies:
+2. In its SQL Editor, run the following once to create the question table and
+   allow visitors to read and publish questions:
 
    ```sql
    create table public.questions (
@@ -25,7 +36,6 @@ current browser or publish them to a shared Supabase question bank.
    );
 
    alter table public.questions enable row level security;
-
    grant select, insert on public.questions to anon;
 
    create policy "Anyone can read shared questions"
@@ -35,20 +45,17 @@ current browser or publish them to a shared Supabase question bank.
      on public.questions for insert to anon with check (true);
    ```
 
-3. In `index.html`, replace `YOUR_PROJECT_ID` in `SUPABASE_CONFIG.url` with
-   your project's URL and `YOUR_SUPABASE_ANON_KEY` with its **anon/publishable
-   key**. Never put a Supabase service-role/secret key in this website.
-4. Deploy the updated site. On startup it loads shared questions. Use
-   **Import JSON → Publish Globally** to publish an array of questions. New
-   questions are immediately visible to all visitors; a question ID already
-   present in the shared table is left unchanged.
+3. Configure `SUPABASE_CONFIG` in `index.html` with the project URL and its
+   public anon/publishable key. Never put a service-role or secret key in this
+   website.
+4. Deploy the site. Shared questions load from Supabase for all visitors.
+   Select **Publish Globally** to make an uploaded question set available to
+   everyone. Existing IDs are left unchanged.
 
-The public anon policy is necessary for an unauthenticated static site, but
-means anyone can publish questions. Database constraints validate the record
-shape and prevent updates/deletes through this app; for a production site that
-needs spam protection or trusted contributors, add authentication/moderation
-or move publishing behind a server-side function. **Save Locally** continues
-to use this browser's localStorage and does not require Supabase.
+Global publishing is public and immediate: anyone who can access the site can
+submit questions. For trusted contributors or moderation, require
+authentication or move publishing behind a server-side function. Global
+publishing does not replace the **Save Locally** action.
 
 Question objects use this format:
 

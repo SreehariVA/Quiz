@@ -86,7 +86,7 @@
       <!-- Right Header Controls -->
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Import / Add JSON Button -->
-        <button onclick="openImportModal()" title="Import question batches locally or publish them globally" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">
+        <button onclick="openImportModal()" title="Save question batches in this browser" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span class="hidden md:inline">Import JSON</span>
         </button>
@@ -538,7 +538,7 @@
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <h3 class="text-lg font-bold text-slate-900 dark:text-white">Import / Add Question JSON</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Paste a JSON array or upload a <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.json</code> file. Save it in this browser or publish it for everyone.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Paste a JSON array or upload a <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.json</code> file. Save it for this browser or share it globally.</p>
         </div>
         <button onclick="closeImportModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -553,13 +553,14 @@
 
         <textarea id="importJsonTextarea" rows="8" placeholder='[{"id":"RRB-001","topic":"rrb_practice_1","type":"static","lastUpdated":"2026-12","question":"...","options":["A","B","C","D"],"answer":0,"description":"...","trick":"..."}]' class="w-full p-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
 
-        <div id="sharedQuestionsStatus" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+        <div id="localQuestionsStatus" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Local saves apply only to this browser. Use "Publish Globally" to share questions with everyone.</div>
+        <div id="sharedQuestionsStatus" class="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Loading globally shared questions...</div>
         <div id="importStatusMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
         <button onclick="resetImportedData()" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
-          Reset to Default 94 Qs
+          Clear Local Imports
         </button>
         <div class="flex items-center gap-2">
           <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
@@ -729,7 +730,7 @@
     let REMOTE_QUESTIONS = [];
     let sharedQuestionsError = '';
 
-    // Dynamic runtime data (defaults + localStorage imports + shared questions)
+    // Dynamic runtime data (defaults + globally shared + questions saved in this browser)
     let TOPICS = [];
     let QUESTION_BANKS = {};
     let ALL_QUESTIONS = [];
@@ -739,14 +740,17 @@
       TOPICS = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
       QUESTION_BANKS = JSON.parse(JSON.stringify(DEFAULT_QUESTION_BANKS));
 
+      applyQuestionItems(REMOTE_QUESTIONS, true);
       try {
         const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA)) || [];
+        if (!Array.isArray(custom)) throw new Error('Saved question data is not a valid list.');
         applyQuestionItems(custom);
       } catch (err) {
         console.warn('Could not load custom imported questions:', err);
+        const status = document.getElementById('localQuestionsStatus');
+        if (status) status.textContent = `Could not load saved questions from this browser: ${err.message}`;
       }
 
-      applyQuestionItems(REMOTE_QUESTIONS, true);
       ALL_QUESTIONS = Object.values(QUESTION_BANKS).flat();
       QUESTION_MAP = Object.fromEntries(ALL_QUESTIONS.map(q => [q.id, q]));
       builderConfig.topics = TOPICS.map(t => t.id);
@@ -770,6 +774,11 @@
             icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`
           });
         }
+        Object.keys(QUESTION_BANKS).forEach(existingTopicId => {
+          if (existingTopicId !== topicId) {
+            QUESTION_BANKS[existingTopicId] = QUESTION_BANKS[existingTopicId].filter(q => q.id !== item.id);
+          }
+        });
         const existingIdx = QUESTION_BANKS[topicId].findIndex(q => q.id === item.id);
         if (existingIdx >= 0) QUESTION_BANKS[topicId][existingIdx] = item;
         else QUESTION_BANKS[topicId].push(item);
@@ -818,6 +827,7 @@
       initKeyboardHandlers();
       renderDashboard();
       updateAutoAdvanceUI();
+      updateLocalQuestionsStatus();
       await loadSharedQuestions();
     }
 
@@ -849,32 +859,9 @@
       };
     }
 
-    function isValidSharedQuestion(q) {
-      return q
-        && typeof q.id === 'string'
-        && /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(q.id)
-        && typeof q.topic === 'string'
-        && /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(q.topic)
-        && (q.type === 'static' || q.type === 'dynamic')
-        && typeof q.question === 'string'
-        && q.question.trim().length > 0
-        && q.question.length <= 2000
-        && Array.isArray(q.options)
-        && q.options.length >= 2
-        && q.options.length <= 4
-        && q.options.every(option => typeof option === 'string' && option.trim().length > 0 && option.length <= 500)
-        && Number.isInteger(q.answer)
-        && q.answer >= 0
-        && q.answer < q.options.length
-        && typeof (q.description || '') === 'string'
-        && (q.description || '').length <= 5000
-        && typeof (q.trick || '') === 'string'
-        && (q.trick || '').length <= 1000;
-    }
-
     async function loadSharedQuestions() {
       if (!isSupabaseConfigured()) {
-        sharedQuestionsError = 'Global questions are not configured yet. Add your Supabase project URL and anon key in index.html.';
+        sharedQuestionsError = 'Global questions are not configured. Locally saved questions are still available.';
         setSharedQuestionsStatus(sharedQuestionsError, true);
         return;
       }
@@ -898,15 +885,52 @@
 
         REMOTE_QUESTIONS = rows
           .map(mapSharedQuestion)
-          .filter(q => isValidSharedQuestion(q) && !DEFAULT_QUESTION_IDS.has(q.id));
+          .filter(q => isValidQuestion(q) && !DEFAULT_QUESTION_IDS.has(q.id));
         sharedQuestionsError = '';
         rebuildDataStore();
-        renderDashboard();
-        setSharedQuestionsStatus(`Connected: ${REMOTE_QUESTIONS.length} globally shared question(s) loaded.`);
+        if (!activeSession) renderDashboard();
+        setSharedQuestionsStatus(`${REMOTE_QUESTIONS.length} globally shared question(s) loaded.`);
       } catch (err) {
         sharedQuestionsError = `Could not load global questions: ${err.message}`;
         console.error(sharedQuestionsError, err);
-        setSharedQuestionsStatus(sharedQuestionsError, true);
+        setSharedQuestionsStatus(`${sharedQuestionsError} Locally saved questions are still available.`, true);
+      }
+    }
+
+    function isValidQuestion(q) {
+      return q
+        && typeof q.id === 'string'
+        && /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(q.id)
+        && typeof q.topic === 'string'
+        && /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(q.topic)
+        && (q.type === 'static' || q.type === 'dynamic')
+        && typeof q.question === 'string'
+        && q.question.trim().length > 0
+        && q.question.length <= 2000
+        && Array.isArray(q.options)
+        && q.options.length >= 2
+        && q.options.length <= 4
+        && q.options.every(option => typeof option === 'string' && option.trim().length > 0 && option.length <= 500)
+        && Number.isInteger(q.answer)
+        && q.answer >= 0
+        && q.answer < q.options.length
+        && typeof q.lastUpdated === 'string'
+        && /^\d{4}-(0[1-9]|1[0-2])$/.test(q.lastUpdated)
+        && (q.description === undefined || (typeof q.description === 'string' && q.description.length <= 5000))
+        && (q.trick === undefined || (typeof q.trick === 'string' && q.trick.length <= 1000));
+    }
+
+    function updateLocalQuestionsStatus() {
+      const status = document.getElementById('localQuestionsStatus');
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA) || '[]');
+        if (!Array.isArray(saved)) throw new Error('Saved question data is not a valid list.');
+        status.textContent = saved.length
+          ? `${saved.length} custom question(s) are saved in this browser and load automatically on your next visit.`
+          : 'Local saves apply only to this browser. Use "Publish Globally" to share questions with everyone.';
+      } catch (err) {
+        console.error('Could not read saved questions from browser storage:', err);
+        status.textContent = `Could not read saved questions from this browser: ${err.message}`;
       }
     }
 
@@ -1668,7 +1692,7 @@
     function openImportModal() {
       document.getElementById('importStatusMsg').classList.add('hidden');
       document.getElementById('importModal').classList.remove('hidden');
-      if (sharedQuestionsError) setSharedQuestionsStatus(sharedQuestionsError, true);
+      updateLocalQuestionsStatus();
     }
 
     function closeImportModal() {
@@ -1707,29 +1731,63 @@
         showImportStatus('Please paste JSON text or upload a .json file first.', true);
         return;
       }
+      if (raw.length > 1024 * 1024) {
+        showImportStatus('JSON must be smaller than 1 MB.', true);
+        return;
+      }
+
+      let parsed;
       try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) {
-          showImportStatus('Invalid format: JSON must be an array of question objects.', true);
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        showImportStatus(`Invalid JSON: ${err.message}`, true);
+        return;
+      }
+      if (!Array.isArray(parsed) || parsed.length === 0 || parsed.length > 500) {
+        showImportStatus('JSON must be a non-empty array with no more than 500 questions.', true);
+        return;
+      }
+
+      const ids = new Set();
+      const questions = parsed.map(q => ({
+        ...q,
+        topic: q && q.topic ? q.topic : 'imported',
+        type: q && q.type ? q.type : 'static',
+        lastUpdated: q && q.lastUpdated ? q.lastUpdated : new Date().toISOString().slice(0, 7),
+        description: q && q.description !== undefined ? q.description : '',
+        trick: q && q.trick !== undefined ? q.trick : ''
+      }));
+      for (const q of questions) {
+        if (!isValidQuestion(q)) {
+          showImportStatus('Invalid question. Each question needs a safe ID and topic, text, 2–4 options, and a valid answer index.', true);
           return;
         }
-        const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA)) || [];
-        const mergedMap = new Map();
-        existing.forEach(q => { if (q && q.id) mergedMap.set(q.id, q); });
-        parsed.forEach(q => { if (q && q.id && q.question && Array.isArray(q.options)) mergedMap.set(q.id, q); });
+        if (ids.has(q.id)) {
+          showImportStatus(`Question ID "${q.id}" appears more than once in this JSON file.`, true);
+          return;
+        }
+        ids.add(q.id);
+      }
 
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_DATA, JSON.stringify(Array.from(mergedMap.values())));
+      try {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA) || '[]');
+        if (!Array.isArray(existing)) throw new Error('Saved question data is not a valid list.');
+        const merged = new Map(existing.filter(q => q && q.id).map(q => [q.id, q]));
+        questions.forEach(q => merged.set(q.id, q));
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_DATA, JSON.stringify(Array.from(merged.values())));
         rebuildDataStore();
         renderDashboard();
-        showImportStatus(`Imported ${parsed.length} question(s)! Total bank: ${ALL_QUESTIONS.length} questions.`);
+        updateLocalQuestionsStatus();
+        showImportStatus(`Saved ${questions.length} question(s) in this browser. Total bank: ${ALL_QUESTIONS.length} questions.`);
       } catch (err) {
-        showImportStatus(`JSON Parse Error: ${err.message}`, true);
+        console.error('Could not save questions in browser storage:', err);
+        showImportStatus(`Could not save questions in this browser: ${err.message}`, true);
       }
     }
 
     async function publishJsonImport() {
       if (!isSupabaseConfigured()) {
-        showImportStatus('Global publishing is not configured. Add your Supabase project URL and anon key in index.html.', true);
+        showImportStatus('Global publishing is not configured. Locally saved questions are unaffected.', true);
         return;
       }
 
@@ -1743,51 +1801,55 @@
         return;
       }
 
+      let parsed;
       try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || parsed.length === 0 || parsed.length > 500) {
-          showImportStatus('JSON must be a non-empty array with no more than 500 questions.', true);
+        parsed = JSON.parse(raw);
+      } catch (err) {
+        showImportStatus(`Invalid JSON: ${err.message}`, true);
+        return;
+      }
+      if (!Array.isArray(parsed) || parsed.length === 0 || parsed.length > 500) {
+        showImportStatus('JSON must be a non-empty array with no more than 500 questions.', true);
+        return;
+      }
+
+      const ids = new Set();
+      const questions = parsed.map(q => ({
+        ...q,
+        topic: q && q.topic ? q.topic : 'imported',
+        type: q && q.type ? q.type : 'static',
+        lastUpdated: q && q.lastUpdated ? q.lastUpdated : new Date().toISOString().slice(0, 7),
+        description: q && q.description !== undefined ? q.description : '',
+        trick: q && q.trick !== undefined ? q.trick : ''
+      }));
+      for (const q of questions) {
+        if (!isValidQuestion(q)) {
+          showImportStatus('Invalid question. Each question needs a safe ID and topic, text, 2–4 options, and a valid answer index.', true);
           return;
         }
-
-        const ids = new Set();
-        const questions = parsed.map(q => ({
-          ...q,
-          description: q.description || '',
-          trick: q.trick || '',
-          lastUpdated: q.lastUpdated || new Date().toISOString().slice(0, 7)
-        }));
-        for (const q of questions) {
-          if (!isValidSharedQuestion(q)) {
-            showImportStatus('Invalid question. Check that each entry has a safe ID/topic, 2–4 text options, a valid answer index, and supported field lengths.', true);
-            return;
-          }
-          if (DEFAULT_QUESTION_IDS.has(q.id)) {
-            showImportStatus(`Question ID "${q.id}" is already used by a built-in question.`, true);
-            return;
-          }
-          if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(q.lastUpdated)) {
-            showImportStatus(`Question "${q.id}" has an invalid lastUpdated date. Use YYYY-MM.`, true);
-            return;
-          }
-          if (ids.has(q.id)) {
-            showImportStatus(`Question ID "${q.id}" appears more than once in this JSON file.`, true);
-            return;
-          }
-          ids.add(q.id);
+        if (DEFAULT_QUESTION_IDS.has(q.id)) {
+          showImportStatus(`Question ID "${q.id}" is already used by a built-in question.`, true);
+          return;
         }
+        if (ids.has(q.id)) {
+          showImportStatus(`Question ID "${q.id}" appears more than once in this JSON file.`, true);
+          return;
+        }
+        ids.add(q.id);
+      }
 
-        const records = questions.map(q => ({
-          id: q.id,
-          topic: q.topic,
-          type: q.type,
-          last_updated: q.lastUpdated,
-          question: q.question,
-          options: q.options,
-          answer: q.answer,
-          description: q.description,
-          trick: q.trick
-        }));
+      const records = questions.map(q => ({
+        id: q.id,
+        topic: q.topic,
+        type: q.type,
+        last_updated: q.lastUpdated,
+        question: q.question,
+        options: q.options,
+        answer: q.answer,
+        description: q.description,
+        trick: q.trick
+      }));
+      try {
         const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/questions`, {
           method: 'POST',
           headers: {
@@ -1805,8 +1867,8 @@
         await loadSharedQuestions();
         showImportStatus(
           inserted.length
-            ? `Published ${inserted.length} new question(s) globally. Existing IDs were left unchanged.`
-            : 'No new questions published; all IDs already exist in the shared question bank.'
+            ? `Published ${inserted.length} question(s) globally. They are shared with all visitors. Existing IDs were left unchanged.`
+            : 'No new questions published; those IDs already exist in the global question bank.'
         );
       } catch (err) {
         console.error('Could not publish questions globally:', err);
@@ -1816,12 +1878,13 @@
 
     function resetImportedData() {
       openConfirmModal(
-        'Reset to Default 94 Questions?',
-        'This removes custom questions saved in this browser and restores the default sets. Globally published questions are not removed.',
+        'Clear Locally Saved Questions?',
+        'This removes custom imported questions saved in this browser. Questions shared through Supabase remain available.',
         () => {
           localStorage.removeItem(STORAGE_KEYS.CUSTOM_DATA);
           rebuildDataStore();
           renderDashboard();
+          updateLocalQuestionsStatus();
           closeImportModal();
         }
       );
