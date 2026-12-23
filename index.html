@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SSC CGL & RRB NTPC Revision Quiz Hub</title>
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14L50 23L32 32L14 23L32 14Z' fill='white'/%3E%3Cpath d='M21 28.5V39C21 43 26 46 32 46C38 46 43 43 43 39V28.5L32 34L21 28.5Z' fill='white' fill-opacity='0.9'/%3E%3Ccircle cx='49' cy='38' r='3' fill='%23fde047'/%3E%3C/svg%3E" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbars and subtle touch behavior */
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .swipe-card {
+      touch-action: pan-y;
+      transition: transform 0.18s ease-out, opacity 0.18s ease-out;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo (clickable to go Dashboard) -->
+      <button onclick="goDashboard()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl shadow-sm bg-gradient-to-br from-indigo-600 to-sky-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span>SSC & RRB</span>
+            <span class="text-indigo-600 dark:text-indigo-400">Quiz Hub</span>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">
+            Revision • Current Affairs • Static GK
+          </div>
+        </div>
+      </button>
+
+      <!-- Right Header Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Import / Add JSON Button -->
+        <button onclick="openImportModal()" title="Import future JSON question batches" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="hidden md:inline">Import JSON</span>
+        </button>
+
+        <!-- Saved Session Indicator Pill -->
+        <div id="savedIndicator" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Auto-saved</span>
+        </div>
+
+        <!-- Dashboard Shortcut Button (visible during quiz/results) -->
+        <button id="headerHomeBtn" onclick="handleHeaderHomeClick()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="hidden sm:inline">Dashboard</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg id="themeIconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ======================= VIEW 1: DASHBOARD ========================= -->
+    <section id="dashboardView" class="space-y-8 fade-in">
+      <!-- Hero Welcome Strip -->
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-sky-600 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -bottom-16 w-48 h-48 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide backdrop-blur-sm">
+              <span>UPDATED: DEC 2026</span>
+              <span class="opacity-60">•</span>
+              <span>SSC CGL & RRB NTPC</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Smart Revision Hub for<br class="hidden sm:block" /> Competitive Exams
+            </h1>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-xl">
+              Practice topic-wise or launch a random mixed mock with exam-level distractors, negative marking, auto-advance, swipe navigation, and deep memory tricks.
+            </p>
+          </div>
+          <!-- Quick Stats Badges -->
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 text-center border border-white/15">
+              <div id="statTotalQ" class="text-2xl sm:text-3xl font-extrabold">0</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Questions</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 text-center border border-white/15">
+              <div id="statTopics" class="text-2xl sm:text-3xl font-extrabold">0</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Topics</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 text-center border border-white/15">
+              <div id="statMastered" class="text-2xl sm:text-3xl font-extrabold">0</div>
+              <div class="text-[11px] text-indigo-100 font-medium mt-0.5">Answered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume Saved Session Banner (Dynamic) -->
+      <div id="resumeBanner" class="hidden rounded-2xl border-2 border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/90 dark:bg-indigo-950/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>Unfinished Session Found</span>
+              <span id="resumeModeBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-semibold">Practice</span>
+            </div>
+            <p id="resumeSummary" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+              Topic • 0/0 answered
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button onclick="discardSavedSession()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Discard
+          </button>
+          <button onclick="resumeSavedSession()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors flex items-center gap-1.5">
+            <span>Resume Quiz</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic-Wise Revision Cards -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Topic-Wise Revision</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pick a module to drill directly with instant explanations & memory hooks</p>
+          </div>
+          <button onclick="confirmResetAllProgress()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">
+            Reset All Progress
+          </button>
+        </div>
+        <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Random Mixed Quiz Builder -->
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </div>
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Random Mixed Quiz Builder</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Customize topics, question count, mode, and negative marking</p>
+            </div>
+          </div>
+          <span id="builderPoolCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start sm:self-auto">
+            0 questions available
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Topics multi-select -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Select Topics</label>
+            <div id="builderTopicsList" class="space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Question Limit & Type Filter -->
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Limit</label>
+              <div class="grid grid-cols-4 gap-2" id="limitButtons">
+                <button data-limit="10" onclick="setBuilderOption('limit', 10)" class="builder-limit-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">10</button>
+                <button data-limit="25" onclick="setBuilderOption('limit', 25)" class="builder-limit-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">25</button>
+                <button data-limit="50" onclick="setBuilderOption('limit', 50)" class="builder-limit-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">50</button>
+                <button data-limit="0" onclick="setBuilderOption('limit', 0)" class="builder-limit-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">All</button>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Type</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button data-type="all" onclick="setBuilderOption('type', 'all')" class="builder-type-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">All</button>
+                <button data-type="dynamic" onclick="setBuilderOption('type', 'dynamic')" class="builder-type-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">Dynamic</button>
+                <button data-type="static" onclick="setBuilderOption('type', 'static')" class="builder-type-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors">Static</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Mode -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mode</label>
+            <div class="space-y-2">
+              <button data-mode="practice" onclick="setBuilderOption('mode', 'practice')" class="builder-mode-btn w-full text-left p-3 rounded-xl border transition-colors flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <div>
+                  <div class="text-xs font-bold">Practice Mode</div>
+                  <div class="text-[11px] opacity-75">Instant feedback, description & tricks</div>
+                </div>
+              </button>
+              <button data-mode="exam" onclick="setBuilderOption('mode', 'exam')" class="builder-mode-btn w-full text-left p-3 rounded-xl border transition-colors flex items-start gap-2.5">
+                <svg class="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div>
+                  <div class="text-xs font-bold">Exam / Test Mode</div>
+                  <div class="text-[11px] opacity-75">Timed, answers shown after submit</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Negative Marking Preset & Start -->
+          <div class="space-y-4 flex flex-col justify-between">
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Marking Scheme</label>
+              <select id="scoringPresetSelect" onchange="setBuilderOption('scoring', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="ssc">SSC CGL (+2 / -0.50)</option>
+                <option value="rrb">RRB NTPC (+1 / -0.33)</option>
+                <option value="none">No Negative (+1 / 0)</option>
+              </select>
+            </div>
+            <button onclick="startMixedQuiz()" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Start Mixed Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact GitHub Pages / Scalability Tip -->
+      <div class="text-center text-xs text-slate-500 dark:text-slate-400 pb-4">
+        Built for <span class="font-semibold text-slate-700 dark:text-slate-300">GitHub Pages</span> (<code class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">SreehariVA/Quiz</code>) • All progress saved locally in your browser.
+      </div>
+    </section>
+
+    <!-- ======================= VIEW 2: ACTIVE QUIZ ======================= -->
+    <section id="quizView" class="hidden space-y-4 fade-in">
+      <!-- Compact Sticky Sub-Bar (Progress, Timer, Auto-Advance, Palette Toggle) -->
+      <div class="sticky top-16 z-30 -mx-4 sm:mx-0 px-4 sm:px-5 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sm:rounded-2xl border-y sm:border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 shrink-0">Practice</span>
+          <span id="quizTitleLabel" class="font-bold text-sm sm:text-base truncate text-slate-900 dark:text-white">Topic</span>
+          <span id="quizProgressLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">1 / 10</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Timer -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-mono font-bold text-slate-700 dark:text-slate-200">
+            <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="quizTimerDisplay">00:00</span>
+          </div>
+
+          <!-- Auto-Advance Toggle -->
+          <button id="autoAdvanceToggleBtn" onclick="toggleAutoAdvance()" title="Automatically move to next question when selecting an option" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+            <span class="hidden sm:inline">Auto-Next:</span>
+            <span id="autoAdvanceState">ON</span>
+          </button>
+
+          <!-- Mobile Palette Drawer Trigger -->
+          <button onclick="toggleMobilePalette(true)" class="lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Grid</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Two-Column Responsive Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- LEFT: Main Question Card -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="questionCard" class="swipe-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-7 space-y-5">
+            <!-- Card Metadata Row -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="qNumberPill" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">Q1</span>
+                <span id="qTopicPill" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Topic</span>
+                <span id="qTypePill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold">Dynamic</span>
+                <span id="qUpdatedPill" class="text-[11px] text-slate-400 font-medium hidden sm:inline">2026-12</span>
+              </div>
+              <button id="bookmarkBtn" onclick="toggleBookmarkCurrent()" title="Bookmark question (B)" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-400 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="questionText" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+              Loading question...
+            </h2>
+
+            <!-- Optional Question Image -->
+            <div id="questionImageWrap" class="hidden rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+              <img id="questionImage" src="" alt="Question illustration" class="w-full max-h-64 object-contain bg-slate-50 dark:bg-slate-950" />
+            </div>
+
+            <!-- Options Container (Thumb-friendly) -->
+            <div id="optionsContainer" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Practice Mode Explanation & Trick Panel -->
+            <div id="learningPanel" class="hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 sm:p-5 space-y-3 fade-in">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Deep Description</span>
+              </div>
+              <p id="learningDescription" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+              <div id="learningTrickBox" class="rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 p-3.5 flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                <div class="text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                  <span class="font-bold">Shortcut / Memory Trick:</span>
+                  <span id="learningTrick"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Swipe Hint on Touch / Shortcut Hint on Desktop -->
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+              <span class="sm:hidden">Swipe left / right to navigate questions</span>
+              <span class="hidden sm:inline">Shortcuts: <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1–4</kbd> option • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">← →</kbd> navigate • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">B</kbd> bookmark</span>
+              <button onclick="clearCurrentAnswer()" class="text-slate-500 hover:text-rose-500 font-medium transition-colors">Clear Answer</button>
+            </div>
+          </div>
+
+          <!-- Navigation Action Bar -->
+          <div class="flex items-center justify-between gap-3">
+            <button id="prevBtn" onclick="navigateQuestion(-1)" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 flex items-center gap-1.5 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              <span>Prev</span>
+            </button>
+
+            <button onclick="saveAndExitQuiz()" class="px-3.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 transition-colors">
+              Save & Exit
+            </button>
+
+            <button id="nextBtn" onclick="navigateQuestion(1)" class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm flex items-center gap-1.5 transition-colors">
+              <span id="nextBtnLabel">Next</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Desktop Question Palette Sidebar -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-36">
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white">Question Palette</h3>
+              <span id="paletteAnsweredStats" class="text-xs font-semibold text-slate-500">0/0 Answered</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Answered</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Bookmarked</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600"></span>Current</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span>Unvisited</div>
+            </div>
+
+            <!-- Grid -->
+            <div id="desktopPaletteGrid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Submit Button -->
+            <button onclick="submitQuiz()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition-colors">
+              Finish & View Results
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= VIEW 3: RESULTS & REVIEW ================== -->
+    <section id="resultsView" class="hidden space-y-6 fade-in">
+      <!-- Score Card -->
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Session Summary</span>
+            <h2 id="resultsTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5">Quiz Complete!</h2>
+            <p id="resultsSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Marking Scheme: SSC CGL (+2 / -0.50)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="retakeIncorrectBtn" onclick="retakeIncorrect()" class="px-4 py-2.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors">
+              Retake Incorrect
+            </button>
+            <button onclick="goDashboard()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-center">
+            <div id="resNetScore" class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">0</div>
+            <div class="text-[11px] font-semibold text-indigo-600/80 dark:text-indigo-400 mt-0.5">Net Score</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 text-center">
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">0</div>
+            <div class="text-[11px] font-semibold text-emerald-600/80 dark:text-emerald-400 mt-0.5">Correct</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 text-center">
+            <div id="resWrong" class="text-2xl font-extrabold text-rose-700 dark:text-rose-300">0</div>
+            <div class="text-[11px] font-semibold text-rose-600/80 dark:text-rose-400 mt-0.5">Wrong</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+            <div id="resSkipped" class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">0</div>
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">Unattempted</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 text-center">
+            <div id="resAccuracy" class="text-2xl font-extrabold text-sky-700 dark:text-sky-300">0%</div>
+            <div class="text-[11px] font-semibold text-sky-600/80 dark:text-sky-400 mt-0.5">Accuracy</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+            <div id="resTime" class="text-2xl font-extrabold font-mono text-slate-700 dark:text-slate-200">00:00</div>
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">Time Taken</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Filters & List -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Detailed Answer Review</h3>
+          <div class="flex flex-wrap gap-2" id="reviewFilterBar">
+            <button data-filter="all" onclick="setReviewFilter('all')" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors">All</button>
+            <button data-filter="wrong" onclick="setReviewFilter('wrong')" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors">Incorrect</button>
+            <button data-filter="bookmarked" onclick="setReviewFilter('bookmarked')" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors">Bookmarked</button>
+            <button data-filter="correct" onclick="setReviewFilter('correct')" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors">Correct</button>
+          </div>
+        </div>
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Question Palette Slide-Over Drawer -->
+  <div id="mobilePaletteModal" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div onclick="toggleMobilePalette(false)" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-slate-900 shadow-2xl p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">Question Palette</h3>
+        <button onclick="toggleMobilePalette(false)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="mobilePaletteGrid" class="grid grid-cols-5 gap-2 overflow-y-auto flex-1 pr-1 content-start">
+        <!-- Populated by JS -->
+      </div>
+      <button onclick="toggleMobilePalette(false); submitQuiz();" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">
+        Finish & View Results
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No alert/confirm!) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeConfirmModal()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-6 space-y-4 fade-in">
+      <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import / Add JSON Modal -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeImportModal()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4 fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Import / Add Question JSON</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Paste a JSON array or upload a <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.json</code> file (e.g., SSC CGL 2026 or RRB Practice sets) to merge into localStorage.</p>
+        </div>
+        <button onclick="closeImportModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Upload JSON File</label>
+          <input id="importFileInput" type="file" accept=".json,application/json" onchange="handleImportFileUpload(event)" class="text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950/60 dark:file:text-indigo-300" />
+        </div>
+
+        <textarea id="importJsonTextarea" rows="8" placeholder='[{"id":"RRB-001","topic":"rrb_practice_1","type":"static","lastUpdated":"2026-12","question":"...","options":["A","B","C","D"],"answer":0,"description":"...","trick":"..."}]' class="w-full p-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+
+        <div id="importStatusMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <button onclick="resetImportedData()" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+          Reset to Default 94 Qs
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+          <button onclick="applyJsonImport()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm">Merge & Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & SCALABLE DATA LAYER                               -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * SCALABLE DATA ARCHITECTURE (Embedded 94 Qs + localStorage JSON Merging)
+     * =========================================================================
+     */
+    const DEFAULT_TOPICS = [
+      {
+        id: 'appointments',
+        title: 'Appointments',
+        subtitle: 'Constitutional heads, regulatory chiefs, governors & defence',
+        type: 'dynamic',
+        lastUpdated: '2026-12',
+        color: 'indigo',
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+      },
+      {
+        id: 'awards',
+        title: 'Awards & Honours',
+        subtitle: 'National Film, Jnanpith, Indira Gandhi Peace, Pulitzer & Sports',
+        type: 'dynamic',
+        lastUpdated: '2026-12',
+        color: 'amber',
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`
+      },
+      {
+        id: 'indices',
+        title: 'Indices & Rankings',
+        subtitle: 'Global reports, India’s rank & issuing bodies',
+        type: 'dynamic',
+        lastUpdated: '2026-12',
+        color: 'sky',
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+      }
+    ];
+
+    const DEFAULT_QUESTION_BANKS = {
+      appointments: [
+        { id: "APP-001", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who received a one-year extension as Advisor to Prime Minister Narendra Modi?", options: ["T.V. Somanathan", "Tarun Kapoor", "Anurag Jain", "P.K. Mishra"], answer: 1, description: "Tarun Kapoor, a 1987-batch IAS officer of the Himachal Pradesh cadre and former Petroleum & Natural Gas Secretary, received a one-year extension as Advisor to the Prime Minister in the PMO.", trick: "Kapoor = 'Cabinet/PMO Core Advisor' (HP cadre, former Petroleum Secy)." },
+        { id: "APP-002", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Inspector General (IG) of the National Investigation Agency (NIA) after leading anti-Maoist operations in Bastar?", options: ["Praveer Ranjan", "Alok Kumar Mittal", "Sundarraj Pattilingam", "Amit Garg"], answer: 2, description: "IPS officer Sundarraj Pattilingam, widely known for overseeing anti-Maoist operations in Chhattisgarh's Bastar region, was appointed Inspector General (IG) in the National Investigation Agency (NIA).", trick: "Bastar (Chhattisgarh) anti-Maoist IG → Sundarraj P. → NIA." },
+        { id: "APP-003", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed as the Chief of the Army Staff (COAS) in the discussed defence leadership reshuffle?", options: ["Lt. Gen. Dhiraj Seth", "Air Marshal Ashutosh Dixit", "Vice Admiral Krishna Swaminathan", "Lt. Gen. N.S. Raja Subramani"], answer: 0, description: "Lt. Gen. Dhiraj Seth was elevated in the discussed Army leadership update. Always verify the exact incumbent on the date of your exam since top service chiefs rotate every 2–3 years or at age 62.", trick: "Service trio: Army = Dhiraj Seth (Lt. Gen.), Air = Ashutosh Dixit, Navy = Krishna Swaminathan." },
+        { id: "APP-004", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairman of the High-Level Technical Expert Committee on Labour Statistics?", options: ["Ashok Kumar Lahiri", "Prof. Alakh N. Sharma", "Suman Ray", "Ravi Agrawal"], answer: 1, description: "Prof. Alakh N. Sharma was appointed to chair the High-Level Technical Expert Committee on Labour Statistics, tasked with periodic review of labour market indicators.", trick: "Alakh N. Sharma = Labour Studies (Institute for Human Development)." },
+        { id: "APP-005", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who took charge as Chief Executive Officer (CEO) of the IndiaAI Mission?", options: ["Abhishek Singh", "Mandeep Bhandari", "Saurabh Vijay", "S. Krishnan"], answer: 2, description: "Saurabh Vijay took charge as CEO of the IndiaAI Mission (also associated with UIDAI leadership), driving India's national AI compute infrastructure under MeitY.", trick: "IndiaAI Mission = AI 'Vijay' (Saurabh Vijay)." },
+        { id: "APP-006", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairman of the Central Board of Secondary Education (CBSE)?", options: ["Deepti Gaur Mukherjee", "Nidhi Chhibber", "Rahul Singh", "Mandeep Bhandari"], answer: 3, description: "Mandeep Bhandari was appointed Chairman of CBSE, the national board managing secondary and senior secondary school education across India under the Ministry of Education.", trick: "CBSE = 'Bhandari' (Board)." },
+        { id: "APP-007", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "For how many years was Tushar Mehta reappointed as the Solicitor General of India, and which body approves this appointment?", options: ["2 years — Law Commission", "3 years — Appointments Committee of the Cabinet (ACC)", "5 years — Collegium", "1 year — President directly"], answer: 1, description: "Senior Advocate Tushar Mehta received a three-year reappointment as Solicitor General of India (the second-highest law officer after the Attorney General), approved by the ACC.", trick: "SG is an executive post (unlike AG under Art. 76) → approved by ACC for 3 years." },
+        { id: "APP-008", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chief of the National Commission for Minorities (NCM), which functions under the Ministry of Minority Affairs?", options: ["Sadhvi Niranjan Jyoti", "V. Ramasubramanian", "Harjit Singh Grewal", "Iqbal Singh Lalpura"], answer: 2, description: "Harjit Singh Grewal was appointed Chairperson of the National Commission for Minorities (NCM), a statutory body established under the NCM Act, 1992.", trick: "Minorities Commission (NCM) = Harjit Singh Grewal; Backward Classes (NCBC) = Sadhvi Niranjan Jyoti." },
+        { id: "APP-009", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairperson of the National Commission for Backward Classes (NCBC)?", options: ["Sadhvi Niranjan Jyoti", "Hansraj Gangaram Ahir", "Harjit Singh Grewal", "Ranjana Prakash Desai"], answer: 0, description: "Sadhvi Niranjan Jyoti was appointed Chairperson of the NCBC, which holds constitutional status under Article 338B (102nd Constitutional Amendment Act, 2018).", trick: "Art. 338B = NCBC (102nd Amendment)." },
+        { id: "APP-010", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed as the Chief Executive Officer (CEO) of NITI Aayog?", options: ["B.V.R. Subrahmanyam", "Anurag Jain", "Ashok Kumar Lahiri", "Parameswaran Iyer"], answer: 1, description: "Anurag Jain was appointed CEO of NITI Aayog (National Institution for Transforming India), the apex public policy think tank chaired ex-officio by the Prime Minister.", trick: "NITI Aayog duo: CEO = Anurag Jain, Vice-Chair = Ashok Kumar Lahiri." },
+        { id: "APP-011", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Vice-Chairperson of NITI Aayog?", options: ["Suman Bery", "Ashok Kumar Lahiri", "Alakh N. Sharma", "Rajiv Kumar"], answer: 1, description: "Economist Ashok Kumar Lahiri (former Chief Economic Advisor and member of the 15th Finance Commission) was appointed Vice-Chairperson of NITI Aayog.", trick: "Lahiri = Economist → Vice-Chair (Cabinet Minister rank)." },
+        { id: "APP-012", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Union Minister of Education in the discussed cabinet update?", options: ["Pralhad Joshi", "Dharmendra Pradhan", "Bhupender Yadav", "Kiren Rijiju"], answer: 0, description: "Pralhad Joshi was named Minister of Education in the discussed cabinet update. Always verify Union Cabinet portfolios just prior to SSC/RRB exams.", trick: "Education portfolio update = Pralhad Joshi." },
+        { id: "APP-013", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed as the Union Cabinet Secretary, India's top civil servant?", options: ["Govind Mohan", "Rajiv Gauba", "T.V. Somanathan", "Rajesh Kumar Singh"], answer: 2, description: "T.V. Somanathan (1987-batch IAS officer of Tamil Nadu cadre, former Finance Secretary) serves as the Union Cabinet Secretary, the ex-officio head of the Civil Services Board.", trick: "Cabinet Secy = T.V. Somanathan (TN cadre, former Finance Secy)." },
+        { id: "APP-014", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed as the Union Home Secretary?", options: ["Ajay Kumar Bhalla", "Govind Mohan", "T.V. Somanathan", "Anurag Jain"], answer: 1, description: "Govind Mohan (1989-batch IAS officer of Sikkim cadre) took over as the Union Home Secretary, heading the Ministry of Home Affairs (MHA).", trick: "MHA Home Secy = Govind Mohan (succeeded Ajay Bhalla)." },
+        { id: "APP-015", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed as Secretary, Department of Higher Education?", options: ["Ravneet Kaur", "Manisha Mhaiskar", "Deepti Gaur Mukherjee", "K. Sanjay Murthy"], answer: 2, description: "Deepti Gaur Mukherjee was appointed Secretary of the Department of Higher Education under the Ministry of Education, overseeing universities, UGC, and NEP 2020 reforms.", trick: "Higher Education Secy = Deepti Gaur Mukherjee." },
+        { id: "APP-016", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who created history by becoming Kargil's first woman officer?", options: ["Stanzin Tsangyang", "Shivangi Singh", "Avani Chaturvedi", "Shaliza Dhami"], answer: 0, description: "Stanzin Tsangyang became Kargil's first woman officer, a milestone frequently tested in SSC/RRB 'First Woman' current affairs questions.", trick: "Ladakh / Kargil name marker: Stanzin Tsangyang." },
+        { id: "APP-017", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Executive Director of the Reserve Bank of India (RBI)?", options: ["Michael Patra", "Suman Ray", "T. Rabi Sankar", "Sanjay Malhotra"], answer: 1, description: "Suman Ray was appointed Executive Director of the Reserve Bank of India (RBI), overseeing key regulatory and policy departments.", trick: "RBI ED = Suman Ray (distinct from Deputy Governors/Governor)." },
+        { id: "APP-018", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "In the six-state gubernatorial reshuffle discussed, who was appointed Governor of Tamil Nadu?", options: ["Om Prakash Mathur", "R.N. Ravi", "Rajendra Vishwanath Arlekar", "Dushyant Gautam"], answer: 2, description: "Rajendra Vishwanath Arlekar (formerly Governor of Kerala and Bihar) was appointed Governor of Tamil Nadu in the discussed gubernatorial reshuffle.", trick: "Governor trio: TN = Arlekar, Kerala = Om Prakash Mathur, Sikkim = Dushyant Gautam." },
+        { id: "APP-019", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Governor of Kerala in the discussed six-state governor reshuffle?", options: ["Rajendra Vishwanath Arlekar", "Om Prakash Mathur", "Arif Mohammed Khan", "Hari Babu Kambhampati"], answer: 1, description: "Om Prakash Mathur was named Governor of Kerala in the discussed reshuffle (verify current incumbent before exam date as governors are frequently shifted).", trick: "Arlekar moved to TN → Om Prakash Mathur to Kerala." },
+        { id: "APP-020", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Governor of Sikkim in the discussed gubernatorial update?", options: ["Dushyant Gautam", "Om Prakash Mathur", "Lakshman Acharya", "Raghubar Das"], answer: 0, description: "Dushyant Gautam was appointed Governor of Sikkim in the discussed update covering six state governors.", trick: "Sikkim = Dushyant Gautam." },
+        { id: "APP-021", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who received a one-year extension as the Union Defence Secretary?", options: ["Giridhar Aramane", "Rajesh Kumar Singh", "Anugraha Narayana Das", "Govind Mohan"], answer: 1, description: "Rajesh Kumar Singh (1989-batch IAS officer of Kerala cadre) received a one-year extension as Defence Secretary, heading the Department of Defence.", trick: "Defence Secy = Rajesh Kumar Singh (Kerala cadre)." },
+        { id: "APP-022", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chief of the Air Staff (Indian Air Force)?", options: ["Air Marshal A.P. Singh", "Air Marshal Ashutosh Dixit", "Air Marshal Vivek Ram Chaudhari", "Air Marshal S.P. Dharkar"], answer: 1, description: "Air Marshal Ashutosh Dixit was appointed Chief of the Air Staff in the discussed defence leadership appointments.", trick: "IAF = Ashutosh Dixit ('Air' ↔ 'Ashutosh')." },
+        { id: "APP-023", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chief of the Naval Staff (Indian Navy)?", options: ["Admiral Dinesh K. Tripathi", "Vice Admiral Krishna Swaminathan", "Lt. Gen. Dhiraj Seth", "Vice Admiral Sanjay Jasjit Singh"], answer: 1, description: "Vice Admiral Krishna Swaminathan was named Chief of the Naval Staff in the discussed appointments segment.", trick: "Navy = Krishna Swaminathan." },
+        { id: "APP-024", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who became Maharashtra's second woman Chief Secretary?", options: ["Sujata Saunik", "Manisha Mhaiskar", "Ravneet Kaur", "Deepti Gaur Mukherjee"], answer: 1, description: "IAS officer Manisha Mhaiskar became Maharashtra's second woman Chief Secretary (following Sujata Saunik, who was the first woman Chief Secretary of Maharashtra).", trick: "Maharashtra woman Chief Secretaries: 1st = Sujata Saunik, 2nd = Manisha Mhaiskar." },
+        { id: "APP-025", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Director General of Akashvani (All India Radio) and who was named Chairman of Prasar Bharati respectively?", options: ["Prasoon Joshi & L. Madhu Nag", "L. Madhu Nag & Prasoon Joshi", "Sandeep Sarkar & Prasoon Joshi", "L. Madhu Nag & Navneet Kumar Sehgal"], answer: 1, description: "L. Madhu Nag was appointed Director General of Akashvani (All India Radio), while Prasoon Joshi was appointed Chairman of Prasar Bharati, India's public broadcaster.", trick: "Akashvani = L. Madhu Nag; Prasar Bharati = Prasoon Joshi ('P' for 'P')." },
+        { id: "APP-026", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Secretary of the Central Vigilance Commission (CVC) in November 2026?", options: ["Praveen Vashista", "Sandeep Sarkar", "A.S. Rajeev", "Amit Garg"], answer: 1, description: "Sandeep Sarkar was appointed Secretary of the Central Vigilance Commission (CVC) in November 2026. Do not confuse with Vigilance Commissioner (Praveen Vashista) or Acting CVC (A.S. Rajeev).", trick: "CVC trio: Secretary = Sandeep Sarkar, Vigilance Commissioner = Praveen Vashista." },
+        { id: "APP-027", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was re-elected unopposed as Chairman of the International Cricket Council (ICC)?", options: ["Roger Binny", "Sourav Ganguly", "Jay Shah", "Arun Dhumal"], answer: 2, description: "Jay Shah was re-elected unopposed as Chairman of the International Cricket Council (ICC), the global governing body of cricket headquartered in Dubai, UAE.", trick: "ICC Chair = Jay Shah (unopposed)." },
+        { id: "APP-028", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Director General of the Central Industrial Security Force (CISF)?", options: ["Amit Garg", "Praveer Ranjan", "Jitendra Kumar", "Alok Kumar Mittal"], answer: 1, description: "Praveer Ranjan was appointed Director General (DG) of the CISF, which protects airports, metro networks, nuclear installations, and major PSUs.", trick: "CISF DG = Praveer Ranjan (vs. RPF DG = Jitendra Kumar)." },
+        { id: "APP-029", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Director of the National Crime Records Bureau (NCRB)?", options: ["Praveer Ranjan", "Mahesh Dixit", "Amit Garg", "Alok Kumar Mittal"], answer: 2, description: "Amit Garg was appointed Director of the NCRB, the MHA agency responsible for collecting and analysing crime data across India (annual 'Crime in India' report).", trick: "NCRB (crime data) = Amit Garg." },
+        { id: "APP-030", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairperson of the National Human Rights Commission (NHRC)?", options: ["Justice Rajesh Bindal", "Justice Ranjana Prakash Desai", "Justice V. Ramasubramanian", "Justice Arun Mishra"], answer: 2, description: "Former Supreme Court judge Justice V. Ramasubramanian was appointed Chairperson of the NHRC, a statutory body under the Protection of Human Rights Act, 1993.", trick: "NHRC = Justice V. Ramasubramanian." },
+        { id: "APP-031", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who became the first woman Chairperson of the Competition Commission of India (CCI)?", options: ["Manisha Mhaiskar", "Deepti Gaur Mukerjee", "Ravneet Kaur", "Sadhvi Niranjan Jyoti"], answer: 2, description: "IAS officer Ravneet Kaur became the first woman Chairperson of the CCI, the statutory antitrust regulator established under the Competition Act, 2002.", trick: "First woman CCI Chair = Ravneet Kaur." },
+        { id: "APP-032", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairperson of the National Company Law Appellate Tribunal (NCLAT)?", options: ["Justice V. Ramasubramanian", "Justice Rajesh Bindal", "Justice Ranjana Prakash Desai", "Justice Ashok Bhushan"], answer: 1, description: "Justice Rajesh Bindal was appointed Chairperson of NCLAT, which hears appeals against orders of the NCLT, IBBI, and CCI.", trick: "NCLAT = Justice Rajesh Bindal (vs. NHRC = V. Ramasubramanian)." },
+        { id: "APP-033", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Whose tenure was extended as Chairperson of the Central Board of Direct Taxes (CBDT)?", options: ["Sanjay Kumar Agarwal", "Ravi Agrawal", "Ajay Seth", "Suman Ray"], answer: 1, description: "Ravi Agrawal's tenure was extended as Chairperson of the CBDT, the apex statutory body administering direct taxes (Income Tax) under the Ministry of Finance.", trick: "CBDT (Direct Tax) = Ravi Agrawal." },
+        { id: "APP-034", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairman of the National Highways Authority of India (NHAI)?", options: ["Anurag Jain", "Tarun Kapoor", "Santosh Kumar Yadav", "Deepak Gupta"], answer: 2, description: "Santosh Kumar Yadav was appointed Chairman of NHAI, the nodal agency under MoRTH responsible for building and maintaining India's national highways.", trick: "NHAI = Santosh Kumar Yadav." },
+        { id: "APP-035", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was named Brand Ambassador for India's Census 2027?", options: ["Prasoon Joshi", "Neeraj Chopra", "Sudarsan Pattnaik", "Amitabh Bachchan"], answer: 2, description: "Renowned Odisha sand artist Sudarsan Pattnaik (also winner of the Russia Grand Sand Master Cup 2026) was appointed Brand Ambassador for Census 2027.", trick: "Census 2027 + Russia Sand Cup = Sudarsan Pattnaik." },
+        { id: "APP-036", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Director General of the Bureau of Police Research and Development (BPR&D)?", options: ["Sundarraj Pattilingam", "Praveer Ranjan", "Alok Kumar Mittal", "Jitendra Kumar"], answer: 2, description: "Alok Kumar Mittal was appointed Director General of BPR&D, the MHA institution dedicated to police modernization and training standards.", trick: "BPR&D = Alok Kumar Mittal." },
+        { id: "APP-037", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairperson of the Press Council of India (PCI)?", options: ["Justice Ravneet Kaur", "Justice Ranjana Prakash Desai", "Justice V. Ramasubramanian", "Justice Rajesh Bindal"], answer: 1, description: "Former Supreme Court judge Justice Ranjana Prakash Desai was appointed Chairperson of the Press Council of India (PCI), a statutory watchdog for print media freedom.", trick: "PCI = Justice Ranjana Prakash Desai." },
+        { id: "APP-038", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairman of the Atomic Energy Regulatory Board (AERB)?", options: ["Dr. V. Narayanan", "A.K. Balasubrahmanian", "Sunil Kumar", "Deepak Gupta"], answer: 1, description: "A.K. Balasubrahmanian was appointed Chairman of the AERB, which regulates nuclear and radiation safety in India.", trick: "AERB (Nuclear safety) = A.K. Balasubrahmanian (vs. ISRO = V. Narayanan)." },
+        { id: "APP-039", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairman of Oil and Natural Gas Corporation (ONGC)?", options: ["Deepak Gupta", "Sanjay Khanna", "Sunil Kumar", "Arun Kumar Singh"], answer: 2, description: "Sunil Kumar was appointed Chairman of ONGC, India's largest Maharatna crude oil and natural gas explorer.", trick: "Energy PSU pair: ONGC = Sunil Kumar; GAIL = Deepak Gupta." },
+        { id: "APP-040", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chairman and Managing Director (CMD) of GAIL (India) Limited?", options: ["Sunil Kumar", "Deepak Gupta", "Sanjay Khanna", "Sandeep Kumar Gupta"], answer: 1, description: "Deepak Gupta was appointed CMD of GAIL (India) Limited, India's largest state-owned natural gas processing and distribution company.", trick: "GAIL (Gas) = Deepak Gupta." },
+        { id: "APP-041", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Controller General of Defence Accounts (CGDA)?", options: ["Rajesh Kumar Singh", "Anugraha Narayana Das", "T.V. Somanathan", "Govind Mohan"], answer: 1, description: "Anugraha Narayana Das was appointed CGDA, heading the Defence Accounts Department responsible for financial advice, accounting, and audit for the armed forces.", trick: "CGDA = Anugraha Narayana Das." },
+        { id: "APP-042", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Director of the Intelligence Bureau (IB) in June 2026?", options: ["Parag Jain", "Tapan Kumar Deka", "Mahesh Dixit", "Amit Garg"], answer: 2, description: "Mahesh Dixit was appointed Director of the Intelligence Bureau (IB) in June 2026. IB is India's premier internal intelligence agency under the MHA.", trick: "Intelligence duo: IB (Internal) = Mahesh Dixit; RAW (External) = Parag Jain." },
+        { id: "APP-043", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Chief of the Research and Analysis Wing (RAW)?", options: ["Mahesh Dixit", "Ravi Sinha", "Parag Jain", "Praveer Ranjan"], answer: 2, description: "Parag Jain was appointed Chief of RAW, India's external intelligence agency functioning under the Cabinet Secretariat.", trick: "RAW (External) = Parag Jain." },
+        { id: "APP-044", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Who was appointed Director General of the Railway Protection Force (RPF)?", options: ["Amit Garg", "Jitendra Kumar", "Alok Kumar Mittal", "Praveer Ranjan"], answer: 1, description: "Jitendra Kumar was appointed Director General of the RPF, the security force under the Ministry of Railways protecting railway property and passengers.", trick: "RPF = Jitendra Kumar (RRB exam staple!)." },
+        { id: "APP-045", topic: "appointments", type: "dynamic", lastUpdated: "2026-12", question: "Which top bureaucratic duo received one-year tenure extensions approved by the ACC in August 2026?", options: ["Ajay Seth & Vikram Misri", "T.V. Somanathan & Govind Mohan", "Anurag Jain & Ashok Kumar Lahiri", "Rajesh Kumar Singh & Deepti Gaur Mukerjee"], answer: 1, description: "On August 5, 2026, the ACC approved one-year extensions for both Union Cabinet Secretary Dr. T.V. Somanathan (1987 TN cadre) and Union Home Secretary Govind Mohan (1989 Sikkim cadre).", trick: "Aug 2026 double extension: Cabinet Secy (Somanathan) + Home Secy (Govind Mohan)." }
+      ],
+      awards: [
+        { id: "AWD-001", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who received the Dadasaheb Phalke Award at the 72nd National Film Awards presented in September 2026?", options: ["Mammootty", "Anant Nag", "Ilaiyaraaja", "R. Vairamuthu"], answer: 1, description: "Veteran Kannada actor Anant Nag was honoured with the Dadasaheb Phalke Award (for 2024) at the 72nd National Film Awards ceremony in Kevadia, Gujarat on September 22, 2026.", trick: "72nd NFA Phalke = Anant Nag (Kannada); 1st ever winner (1969) = Devika Rani." },
+        { id: "AWD-002", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "At the 72nd National Film Awards, which film won Best Feature Film and who shared the Best Actor in a Leading Role award?", options: ["Kalki 2898 AD — Allu Arjun & Kartik Aaryan", "Amaran — Mammootty & Sivakarthikeyan", "Article 370 — Mammootty & Kartik Aaryan", "Maharaja — Vijay Sethupathi & Mammootty"], answer: 2, description: "Article 370 (Hindi) won Best Feature Film. Best Actor in a Leading Role was shared by Mammootty (Bramayugam) and Kartik Aaryan (Chandu Champion).", trick: "72nd NFA trio: Best Film = Article 370, Popular = Kalki 2898 AD, Best Actor = Mammootty + Kartik." },
+        { id: "AWD-003", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who was conferred the Lokmanya Tilak National Award 2026 in Pune, Maharashtra?", options: ["S. Jaishankar", "Gen. Anil Chauhan", "Ajit Doval", "Sunil Bharti Mittal"], answer: 2, description: "National Security Advisor (NSA) Ajit Doval received the Lokmanya Tilak National Award 2026 on August 1, 2026 in Pune for his contribution to India's national security.", trick: "Tilak Award (Aug 1, Pune) = NSA Ajit Doval." },
+        { id: "AWD-004", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the 2026 Cambridge Dedicated Teacher Award for the South Asia region?", options: ["Supriya Sahu", "Soma Mandal", "Barkha Subba", "Runa Khan"], answer: 1, description: "Soma Mandal won the 2026 Cambridge Dedicated Teacher Award for South Asia, recognizing exceptional teaching impact and innovation.", trick: "Cambridge Teacher (South Asia) = Soma Mandal." },
+        { id: "AWD-005", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which organization was awarded the UNESCO/Guillermo Cano World Press Freedom Prize?", options: ["Reporters Without Borders (RSF)", "Committee to Protect Journalists (CPJ)", "Sudanese Journalists Syndicate", "International Press Institute (IPI)"], answer: 2, description: "The Sudanese Journalists Syndicate was honoured with the UNESCO/Guillermo Cano World Press Freedom Prize, awarded annually on World Press Freedom Day (May 3).", trick: "Guillermo Cano = UNESCO press freedom prize → Sudanese Journalists Syndicate." },
+        { id: "AWD-006", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which pair of journalists/creators won the 2026 Pulitzer Prize featured in the discussed honours?", options: ["Cipra Mukherjee and Mrinmoy Pramanik", "Anand RK and Suparna Sharma", "Barkha Subba and Parveen Shaikh", "Tommy Koh and Bo Kyi"], answer: 1, description: "Anand RK and Suparna Sharma were recognized in the 2026 Pulitzer Prize segment, administered by Columbia University (USA).", trick: "Pulitzer = Anand RK & Suparna Sharma." },
+        { id: "AWD-007", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the Russia Grand Sand Master Cup 2026?", options: ["Naina Kalu", "Sudarsan Pattnaik", "Smit Machchhar", "Mahesh Kakde"], answer: 1, description: "Renowned Odisha sand artist and Padma Shri awardee Sudarsan Pattnaik won the Russia Grand Sand Master Cup 2026.", trick: "Sand art = Sudarsan Pattnaik (also brand ambassador for Census 2027)." },
+        { id: "AWD-008", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the Whitley Awards (often called the 'Green Oscars') for wildlife conservation?", options: ["Supriya Sahu and Soma Mandal", "Barkha Subba and Parveen Shaikh", "Anand RK and Suparna Sharma", "Parveen Shaikh and Runa Khan"], answer: 1, description: "Barkha Subba and Parveen Shaikh won the Whitley Awards for grassroots biodiversity conservation. Parveen Shaikh also won the Sanctuary Wildlife Service Award.", trick: "Whitley ('Green Oscar') = Barkha Subba + Parveen Shaikh." },
+        { id: "AWD-009", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who was crowned Miss World 2026?", options: ["Krystyna Pyszková (Czech Republic)", "Joheirry Mola (Dominican Republic)", "Runa Khan (Bangladesh)", "Alexia Putellas (Spain)"], answer: 1, description: "Joheirry Mola representing the Dominican Republic was crowned Miss World 2026.", trick: "Miss World 2026 = Joheirry Mola (Dominican Republic)." },
+        { id: "AWD-010", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which trio of recipients was named for the Ramon Magsaysay Awards?", options: ["Mahesh Kakde, Kaveh Madani, and Veerbhadra Ramanathan", "Tommy Koh, Bo Kyi, and Runa Khan", "Sunil Bharti Mittal, Ajit Doval, and Smit Machchhar", "Anant Nag, Mammootty, and R. Vairamuthu"], answer: 1, description: "The Ramon Magsaysay Award—widely regarded as Asia's Nobel Prize—honoured Tommy Koh, Bo Kyi, and Runa Khan.", trick: "Magsaysay ('Asia's Nobel') = Koh, Bo Kyi, Runa Khan." },
+        { id: "AWD-011", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which Indian pilot received the UAE's First Class Order of Zayed II?", options: ["Sudarsan Pattnaik", "Sunil Bharti Mittal", "Smit Machchhar", "Anand RK"], answer: 2, description: "Indian pilot Smit Machchhar was conferred the First Class Order of Zayed II by the United Arab Emirates.", trick: "UAE Order of Zayed II (Indian pilot) = Smit Machchhar." },
+        { id: "AWD-012", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the 2026 Ramanujan Prize for Young Mathematicians for work in algebraic number theory?", options: ["Veerbhadra Ramanathan", "Kaveh Madani", "Mahesh Kakde", "Cipra Mukherjee"], answer: 2, description: "Mathematician Mahesh Kakde won the 2026 Ramanujan Prize (algebraic number theory). Distinct from the A.K. Ramanujan Prize (Cipra Mukherjee & Mrinmoy Pramanik).", trick: "Maths Ramanujan Prize = Mahesh Kakde." },
+        { id: "AWD-013", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which Indian business leader was conferred France's highest civilian honour, the Legion of Honour (Légion d'honneur)?", options: ["Mukesh Ambani", "N. Chandrasekaran", "Sunil Bharti Mittal", "Ratan Tata"], answer: 2, description: "Bharti Enterprises Chairman Sunil Bharti Mittal received France's highest civilian order, the Légion d'honneur.", trick: "France highest civilian (Indian biz leader) = Sunil Bharti Mittal." },
+        { id: "AWD-014", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the 2026 Ballon d'Or titles (Men's and Women's) in the discussed football awards segment?", options: ["Kylian Mbappé and Aitana Bonmatí", "Harry Kane and Alexia Putellas", "Erling Haaland and Sam Kerr", "Jude Bellingham and Alexia Putellas"], answer: 1, description: "Harry Kane and Alexia Putellas were listed as the 2026 Ballon d'Or winners, presented alongside the Kopa Trophy (U-21) and Yashin Trophy (goalkeeper).", trick: "Ballon d'Or side trophies: Kopa = Young/U-21, Yashin = Goalkeeper." },
+        { id: "AWD-015", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who was chosen as the recipient of the 2026 Indira Gandhi Prize for Peace, Disarmament and Development?", options: ["Graca Machel", "Azim Premji", "Dalai Lama", "Michelle Bachelet"], answer: 1, description: "UPDATE (Dec 23, 2026): Wipro founder-chairman Azim Premji was awarded the 2026 Indira Gandhi Prize for Peace, Disarmament and Development for his philanthropic work in public education, healthcare, and social justice. (Older video notes inaccurately listed Graca Machel.)", trick: "2026 Indira Gandhi Peace Prize = Azim Premji (Wipro)." },
+        { id: "AWD-016", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which event set a Guinness World Record with its synchronized drone display?", options: ["57th IFFI Closing Ceremony", "Mysore Dasara Drone Show", "Archery Premier League Opening", "Ajanta-Ellora Film Festival"], answer: 1, description: "The Mysore Dasara Drone Show in Karnataka set a Guinness World Record for its large-scale aerial drone display.", trick: "Drone Guinness record = Mysore Dasara." },
+        { id: "AWD-017", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which prestigious top honour is presented at the 57th International Film Festival of India (IFFI)?", options: ["Padmapani Award", "Golden Peacock Award", "Turner Prize", "Crafoord Prize"], answer: 1, description: "The Golden Peacock Award is the highest competitive honour presented for Best Film at the International Film Festival of India (IFFI), held annually in Goa.", trick: "IFFI Goa top prize = Golden Peacock." },
+        { id: "AWD-018", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the 2026 Booker Prize for the novel 'The End of Everything'?", options: ["R. Vairamuthu", "M. John Harrison", "Perumal Murugan", "Cipra Mukherjee"], answer: 1, description: "M. John Harrison won the 2026 Booker Prize for 'The End of Everything'. The Booker Prize honours the best original English novel published in the UK or Ireland.", trick: "'The End of Everything' = M. John Harrison (Booker)." },
+        { id: "AWD-019", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which pair of government initiatives are evaluated annually for urban cleanliness and street-vendor welfare awards respectively?", options: ["AMRUT 2.0 and PM Awas Yojana", "Swachh Survekshan 2026 and PM SVANidhi Awards", "Smart Cities Mission and PM Vishwakarma", "Swachh Bharat Gramin and PM Mudra"], answer: 1, description: "Swachh Survekshan (MoHUA) ranks India's cleanest cities, while PM SVANidhi Awards recognize top performance under the micro-credit scheme for street vendors.", trick: "Clean cities = Swachh Survekshan; Street vendors = PM SVANidhi." },
+        { id: "AWD-020", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who received the Padmapani Award at the Ajanta-Ellora International Film Festival?", options: ["Anant Nag", "Ilaiyaraaja", "Mammootty", "R. Vairamuthu"], answer: 1, description: "Legendary Indian film composer Ilaiyaraaja was honoured with the Padmapani Lifetime Achievement Award at the Ajanta-Ellora Film Festival.", trick: "Padmapani (Ajanta-Ellora) = Maestro Ilaiyaraaja." },
+        { id: "AWD-021", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the Largest AI Film Award for the film 'Lily'?", options: ["M. John Harrison", "Soubair Lassi", "Bo Kyi", "Naina Kalu"], answer: 1, description: "Tunisian filmmaker Soubair Lassi won the Largest AI Film Award for 'Lily'.", trick: "AI Film 'Lily' = Soubair Lassi (Tunisia)." },
+        { id: "AWD-022", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which Indian league was named the Emerging Professional Sport Event of the Year?", options: ["Pro Kabaddi League", "Archery Premier League", "Premier Badminton League", "Indian Super League"], answer: 1, description: "The Archery Premier League was honoured as the Emerging Professional Sport Event of the Year.", trick: "Emerging Sport Event = Archery Premier League." },
+        { id: "AWD-023", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the Crafoord Prize in Geosciences?", options: ["Mahesh Kakde", "Veerbhadra Ramanathan", "Kaveh Madani", "Supriya Sahu"], answer: 1, description: "Indian-American climate scientist Veerbhadra Ramanathan won the Crafoord Prize for geosciences, awarded by the Royal Swedish Academy of Sciences.", trick: "Crafoord (Geoscience / Climate) = Veerbhadra Ramanathan." },
+        { id: "AWD-024", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won Best Audio Book at the 2026 Grammy Awards?", options: ["Ilaiyaraaja", "Dalai Lama", "R. Vairamuthu", "Graca Machel"], answer: 1, description: "The Dalai Lama won the Grammy Award for Best Audio Book, Narration & Storytelling Recording at the 2026 Grammy Awards.", trick: "Grammy Audio Book 2026 = Dalai Lama." },
+        { id: "AWD-025", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which Manipuri film was among the notable winners at the BAFTA Awards 2026?", options: ["Article 370", "Bo", "Lily", "Bramayugam"], answer: 1, description: "The Manipuri film 'Bo' received recognition at the 2026 BAFTA Awards (British Academy Film Awards).", trick: "Manipuri BAFTA winner = 'Bo'." },
+        { id: "AWD-026", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Which conservationist won BOTH the Whitley Award and the Sanctuary Wildlife Service Award?", options: ["Supriya Sahu", "Barkha Subba", "Parveen Shaikh", "Soma Mandal"], answer: 2, description: "Parveen Shaikh received double conservation recognition—winning both the Whitley Award and the Sanctuary Wildlife Service Award.", trick: "Double wildlife winner (Whitley + Sanctuary) = Parveen Shaikh." },
+        { id: "AWD-027", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who received the UNEP Champions of the Earth Award?", options: ["Parveen Shaikh", "Supriya Sahu", "Graca Machel", "Runa Khan"], answer: 1, description: "IAS officer and environmental leader Supriya Sahu received the UN Environment Programme (UNEP) Champions of the Earth Award—the UN's highest environmental honour.", trick: "UNEP Champions of the Earth = Supriya Sahu." },
+        { id: "AWD-028", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the Turner Prize for contemporary art?", options: ["Sudarsan Pattnaik", "Naina Kalu", "Soubair Lassi", "Soma Mandal"], answer: 1, description: "Artist Naina Kalu won the prestigious Turner Prize for contemporary art.", trick: "Turner Prize (Art) = Naina Kalu." },
+        { id: "AWD-029", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who was conferred the 60th Jnanpith Award, becoming the first Tamil writer honoured specifically for poetry?", options: ["Perumal Murugan", "R. Vairamuthu", "Jayakanthan", "Akilan"], answer: 1, description: "Tamil poet R. Vairamuthu received the 60th Jnanpith Award (announced March 2026). He is the 3rd Tamil recipient overall (after Akilan in 1975 and Jayakanthan in 2002) and the first for poetry.", trick: "Tamil Jnanpith order: Akilan (1975) → Jayakanthan (2002) → Vairamuthu (60th)." },
+        { id: "AWD-030", topic: "awards", type: "dynamic", lastUpdated: "2026-12", question: "Who won the Stockholm Water Prize?", options: ["Veerbhadra Ramanathan", "Kaveh Madani", "Mahesh Kakde", "Tommy Koh"], answer: 1, description: "Water resources scientist Kaveh Madani won the Stockholm Water Prize, often called the 'Nobel Prize of Water'.", trick: "Stockholm Water Prize = Kaveh Madani." }
+      ],
+      indices: [
+        { id: "IND-001", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which Indian institution releases the Export Preparedness Index (EPI) evaluating state-level export performance and readiness?", options: ["Ministry of Commerce and Industry", "NITI Aayog", "Directorate General of Foreign Trade (DGFT)", "Reserve Bank of India (RBI)"], answer: 1, description: "The Export Preparedness Index (EPI) is released by NITI Aayog. It benchmarks states and UTs across export policy, business ecosystem, export ecosystem, and export performance.", trick: "NITI Aayog = E² (Export Preparedness + Electric Mobility)." },
+        { id: "IND-002", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which global watchdog publishes the annual Corruption Perceptions Index (CPI)?", options: ["World Economic Forum (WEF)", "Transparency International", "UN Office on Drugs and Crime (UNODC)", "Financial Action Task Force (FATF)"], answer: 1, description: "Transparency International (Berlin, Germany) publishes the CPI annually, scoring 180 countries on a 0–100 scale based on perceived public sector corruption.", trick: "Corruption ↔ Transparency (Transparency International, Berlin)." },
+        { id: "IND-003", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which organization publishes the annual World Happiness Report?", options: ["United Nations Development Programme (UNDP)", "Oxford Wellbeing Research Centre / UN SDSN", "World Health Organization (WHO)", "Institute for Economics & Peace (IEP)"], answer: 1, description: "Published annually around March 20 by Oxford's Wellbeing Research Centre with UN SDSN and Gallup, evaluating GDP per capita, social support, life expectancy, freedom, and generosity.", trick: "March 20 (Happiness Day) → Oxford + UN SDSN + Gallup." },
+        { id: "IND-004", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which think tank publishes both the Global Terrorism Index (GTI) and the Global Peace Index (GPI)?", options: ["Stockholm International Peace Research Institute (SIPRI)", "Institute for Economics & Peace (IEP)", "Amnesty International", "Transparency International"], answer: 1, description: "The Institute for Economics & Peace (IEP), headquartered in Sydney, Australia, publishes both the Global Terrorism Index and the Global Peace Index.", trick: "Peace & Terrorism are two sides of the same coin → both by IEP (Sydney)." },
+        { id: "IND-005", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "In the global Renewable Energy Capacity Rankings highlighted in the discussed report, what position does India hold?", options: ["2nd position", "3rd position", "4th position", "5th position"], answer: 1, description: "India holds the 3rd position globally in total renewable energy installed capacity (behind China and the United States).", trick: "Renewable Energy Capacity: China, US, India (3rd)." },
+        { id: "IND-006", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which international body releases the annual World Press Freedom Index?", options: ["UNESCO", "Committee to Protect Journalists (CPJ)", "Reporters Without Borders (RSF)", "Freedom House"], answer: 2, description: "Reporters Without Borders (RSF), headquartered in Paris, releases the World Press Freedom Index annually around May 3 (World Press Freedom Day).", trick: "Press Freedom = RSF (Paris)." },
+        { id: "IND-007", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which Indian agency released the Electric Mobility Index (EMI) evaluating state and UT EV adoption and charging infrastructure?", options: ["Bureau of Energy Efficiency (BEE)", "Ministry of Road Transport and Highways (MoRTH)", "NITI Aayog", "Central Electricity Authority (CEA)"], answer: 2, description: "NITI Aayog's India Electric Mobility Index benchmarks Indian states and UTs on transport electrification progress, charging infrastructure, and EV innovation.", trick: "Same publisher as Export Preparedness Index → NITI Aayog." },
+        { id: "IND-008", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which organization releases the Global Gender Gap Index?", options: ["UN Women", "World Economic Forum (WEF)", "World Bank", "UNDP"], answer: 1, description: "The World Economic Forum (WEF, Geneva) publishes the Global Gender Gap Index across four dimensions: Economic, Education, Health, and Political Empowerment.", trick: "WEF trio: Gender Gap, Travel & Tourism, Energy Transition." },
+        { id: "IND-009", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which organization publishes the Travel & Tourism Development Index (TTDI)?", options: ["UN Tourism (formerly UNWTO)", "World Economic Forum (WEF)", "International Air Transport Association (IATA)", "World Travel & Tourism Council (WTTC)"], answer: 1, description: "The World Economic Forum (WEF) publishes the TTDI in collaboration with the University of Surrey.", trick: "Exam trap! Most students guess UN Tourism, but TTDI is published by WEF." },
+        { id: "IND-010", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "What is the primary focus of the Global Cities Index covered in the rankings?", options: ["Evaluating airport punctuality and passenger lounges", "Ranking top global cities on business, human capital, economy, and India's urban performance", "Tracking state-level EV charging stations in India", "Measuring rural food security and child stunting"], answer: 1, description: "The Global Cities Index evaluates leading metropolitan areas worldwide across economic strength, human capital, quality of life, environment, and governance.", trick: "Global Cities Index = urban competitiveness & global performance." },
+        { id: "IND-011", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which pair of European NGOs jointly publishes the annual Global Hunger Index (GHI)?", options: ["FAO and World Food Programme", "Concern Worldwide and Welthungerhilfe", "Oxfam and Amnesty International", "UNICEF and WHO"], answer: 1, description: "The Global Hunger Index is jointly published by Concern Worldwide (Ireland) and Welthungerhilfe (Germany) using undernourishment, child stunting, wasting, and mortality.", trick: "GHI = Concern + Welthungerhilfe (4 indicators)." },
+        { id: "IND-012", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which institutions release the biennial Environmental Performance Index (EPI)?", options: ["UNEP and IPCC", "Yale University and Columbia University (with WEF)", "Germanwatch and NewClimate Institute", "World Bank and OECD"], answer: 1, description: "The Environmental Performance Index (EPI) is produced by Yale University and Columbia University's CIESIN in collaboration with WEF.", trick: "Environmental Performance (EPI) = Yale + Columbia." },
+        { id: "IND-013", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "The UN Sustainable Development Goals (SDG) Index tracks global progress toward achieving how many SDGs by 2030?", options: ["12 goals", "15 goals", "17 goals", "20 goals"], answer: 2, description: "The SDG Index (UN SDSN) measures country progress across the 17 UN Sustainable Development Goals adopted in 2015 under Agenda 2030.", trick: "UN Agenda 2030 = 17 SDGs (169 targets)." },
+        { id: "IND-014", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "In the Global Unicorn Index, what does the term 'unicorn' refer to?", options: ["A publicly listed company with revenue over $10 billion", "A privately held start-up valued at $1 billion or more", "A state-owned enterprise exporting green energy", "A fintech firm operating in over 10 countries"], answer: 1, description: "Published by the Hurun Research Institute, the Global Unicorn Index tracks privately held start-ups valued at USD 1 billion or more.", trick: "Unicorn = Private ≥ $1B; Decacorn = ≥ $10B." },
+        { id: "IND-015", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which organization releases the annual Energy Transition Index (ETI)?", options: ["International Energy Agency (IEA)", "World Economic Forum (WEF)", "IRENA", "UNEP"], answer: 1, description: "The World Economic Forum (WEF) publishes the Energy Transition Index, benchmarking countries on energy system performance and transition readiness.", trick: "WEF's 3 big indices: Gender Gap, Travel & Tourism, Energy Transition." },
+        { id: "IND-016", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which group of organizations publishes the Climate Change Performance Index (CCPI), which famously leaves the top three ranks empty?", options: ["IPCC and UNEP", "Germanwatch, NewClimate Institute, and Climate Action Network", "Yale University and Columbia University", "World Meteorological Organization (WMO)"], answer: 1, description: "CCPI is published annually by Germanwatch, NewClimate Institute, and Climate Action Network (CAN). Ranks 1–3 are left empty as no country meets the full Paris pathway.", trick: "CCPI = 'No 1, 2, or 3' → Germanwatch + NewClimate + CAN." },
+        { id: "IND-017", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "How does the Climate Risk Index / Report differ from the Climate Change Performance Index (CCPI)?", options: ["Climate Risk focuses on extreme weather vulnerability and fatalities/losses, whereas CCPI evaluates mitigation policy and emissions", "Climate Risk is published by NITI Aayog, whereas CCPI is by WEF", "Climate Risk ranks only European countries", "Climate Risk measures airport carbon footprints"], answer: 0, description: "The Climate Risk Index (Germanwatch) quantifies damage/fatalities from extreme weather events, whereas CCPI tracks emissions and climate mitigation policy.", trick: "CCPI = Mitigation/Policy; Climate Risk = Vulnerability/Damage." },
+        { id: "IND-018", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which UK-based aviation rating organization publishes the annual World's Best Airports rankings?", options: ["IATA", "Skytrax", "Airports Council International (ACI)", "ICAO"], answer: 1, description: "Skytrax publishes the annual World Airport Awards based on global passenger satisfaction surveys.", trick: "Best Airports & Airlines = Skytrax." },
+        { id: "IND-019", topic: "indices", type: "dynamic", lastUpdated: "2026-12", question: "Which pair of national indices covered in the revision set are BOTH published by NITI Aayog?", options: ["Global Hunger Index and SDG Index", "Export Preparedness Index and Electric Mobility Index", "Energy Transition Index and Renewable Energy Capacity Rankings", "Global Cities Index and Travel & Tourism Development Index"], answer: 1, description: "Both the Export Preparedness Index and the Electric Mobility Index are flagship domestic indices released by NITI Aayog.", trick: "NITI Aayog pair = Export Preparedness + Electric Mobility." }
+      ]
+    };
+
+    const STORAGE_KEYS = {
+      THEME: 'ssc_rrb_theme_v1',
+      SESSION: 'ssc_rrb_active_session_v1',
+      STATS: 'ssc_rrb_topic_stats_v1',
+      AUTO_ADVANCE: 'ssc_rrb_auto_advance_v1',
+      CUSTOM_DATA: 'ssc_rrb_custom_imported_data_v1'
+    };
+
+    // Dynamic runtime data (defaults + any user-imported JSON merged from localStorage)
+    let TOPICS = [];
+    let QUESTION_BANKS = {};
+    let ALL_QUESTIONS = [];
+    let QUESTION_MAP = {};
+
+    function rebuildDataStore() {
+      TOPICS = JSON.parse(JSON.stringify(DEFAULT_TOPICS));
+      QUESTION_BANKS = JSON.parse(JSON.stringify(DEFAULT_QUESTION_BANKS));
+
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA)) || [];
+        if (Array.isArray(custom)) {
+          custom.forEach(item => {
+            if (!item || !item.id || !item.question || !Array.isArray(item.options) || item.options.length < 2) return;
+            const topicId = item.topic || 'imported';
+            if (!QUESTION_BANKS[topicId]) {
+              QUESTION_BANKS[topicId] = [];
+              TOPICS.push({
+                id: topicId,
+                title: topicId.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+                subtitle: 'Imported custom question set',
+                type: item.type || 'static',
+                lastUpdated: item.lastUpdated || '2026-12',
+                color: 'emerald',
+                icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`
+              });
+            }
+            const existingIdx = QUESTION_BANKS[topicId].findIndex(q => q.id === item.id);
+            if (existingIdx >= 0) QUESTION_BANKS[topicId][existingIdx] = item;
+            else QUESTION_BANKS[topicId].push(item);
+          });
+        }
+      } catch (err) {
+        console.warn('Could not load custom imported questions:', err);
+      }
+
+      ALL_QUESTIONS = Object.values(QUESTION_BANKS).flat();
+      QUESTION_MAP = Object.fromEntries(ALL_QUESTIONS.map(q => [q.id, q]));
+      builderConfig.topics = TOPICS.map(t => t.id);
+    }
+
+    const SCORING_PRESETS = {
+      ssc:  { label: 'SSC CGL (+2 / -0.50)', correct: 2, wrong: -0.5 },
+      rrb:  { label: 'RRB NTPC (+1 / -0.33)', correct: 1, wrong: -1/3 },
+      none: { label: 'No Negative (+1 / 0)', correct: 1, wrong: 0 }
+    };
+
+    // =========================================================================
+    // APP STATE
+    // =========================================================================
+    let builderConfig = {
+      topics: [],
+      limit: 25,
+      type: 'all',
+      mode: 'practice',
+      scoring: 'ssc'
+    };
+
+    let activeSession = null;
+    let timerInterval = null;
+    let autoAdvanceTimeout = null;
+    let autoAdvanceEnabled = localStorage.getItem(STORAGE_KEYS.AUTO_ADVANCE) !== 'false';
+    let currentReviewFilter = 'all';
+    let confirmCallback = null;
+
+    // Color theme helper for topic cards
+    const COLOR_MAP = {
+      indigo:  { bg: 'bg-indigo-50 dark:bg-indigo-950/50', text: 'text-indigo-600 dark:text-indigo-400', bar: 'bg-indigo-600' },
+      amber:   { bg: 'bg-amber-50 dark:bg-amber-950/50', text: 'text-amber-600 dark:text-amber-400', bar: 'bg-amber-500' },
+      sky:     { bg: 'bg-sky-50 dark:bg-sky-950/50', text: 'text-sky-600 dark:text-sky-400', bar: 'bg-sky-500' },
+      emerald: { bg: 'bg-emerald-50 dark:bg-emerald-950/50', text: 'text-emerald-600 dark:text-emerald-400', bar: 'bg-emerald-500' }
+    };
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    function init() {
+      rebuildDataStore();
+      initTheme();
+      initSwipeHandlers();
+      initKeyboardHandlers();
+      renderDashboard();
+      updateAutoAdvanceUI();
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // LOCAL STORAGE HELPERS
+    // =========================================================================
+    function getTopicStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.STATS)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveTopicAnswerRecord(questionId, isCorrect) {
+      const stats = getTopicStats();
+      stats[questionId] = { correct: isCorrect, ts: Date.now() };
+      localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(stats));
+    }
+
+    function getSavedSession() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION));
+      } catch {
+        return null;
+      }
+    }
+
+    function persistSession() {
+      if (activeSession) {
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(activeSession));
+      }
+    }
+
+    function clearSavedSession() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+    }
+
+    // =========================================================================
+    // VIEW SWITCHING
+    // =========================================================================
+    function showView(viewId) {
+      ['dashboardView', 'quizView', 'resultsView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      const homeBtn = document.getElementById('headerHomeBtn');
+      homeBtn.classList.toggle('hidden', viewId === 'dashboardView');
+      homeBtn.classList.toggle('flex', viewId !== 'dashboardView');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHeaderHomeClick() {
+      if (!document.getElementById('quizView').classList.contains('hidden')) {
+        saveAndExitQuiz();
+      } else {
+        goDashboard();
+      }
+    }
+
+    function goDashboard() {
+      stopTimer();
+      clearTimeout(autoAdvanceTimeout);
+      renderDashboard();
+      showView('dashboardView');
+    }
+
+    // =========================================================================
+    // DASHBOARD RENDERING
+    // =========================================================================
+    function renderDashboard() {
+      const stats = getTopicStats();
+      const totalAnsweredAll = Object.keys(stats).filter(id => QUESTION_MAP[id]).length;
+
+      document.getElementById('statTotalQ').textContent = ALL_QUESTIONS.length;
+      document.getElementById('statTopics').textContent = TOPICS.length;
+      document.getElementById('statMastered').textContent = totalAnsweredAll;
+
+      // Resume Banner
+      const saved = getSavedSession();
+      const banner = document.getElementById('resumeBanner');
+      if (saved && saved.questionIds && saved.questionIds.length > 0) {
+        const answeredCount = Object.keys(saved.answers || {}).length;
+        document.getElementById('resumeModeBadge').textContent = saved.mode === 'exam' ? 'Exam Mode' : 'Practice Mode';
+        document.getElementById('resumeSummary').textContent =
+          `${saved.title} • ${answeredCount}/${saved.questionIds.length} answered • Saved progress ready`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Topic Cards
+      const grid = document.getElementById('topicsGrid');
+      grid.innerHTML = TOPICS.map(topic => {
+        const questions = QUESTION_BANKS[topic.id] || [];
+        const answeredInTopic = questions.filter(q => stats[q.id]).length;
+        const pct = questions.length ? Math.round((answeredInTopic / questions.length) * 100) : 0;
+        const c = COLOR_MAP[topic.color] || COLOR_MAP.indigo;
+        const isDynamic = topic.type === 'dynamic';
+
+        return `
+          <div class="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-11 h-11 rounded-2xl ${c.bg} ${c.text} flex items-center justify-center shrink-0">
+                  ${topic.icon}
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isDynamic ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'}">
+                  ${topic.type}
+                </span>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">${topic.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${topic.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span>${questions.length} Questions</span>
+                <span>Updated ${topic.lastUpdated}</span>
+              </div>
+              <div class="space-y-1">
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full ${c.bar} rounded-full transition-all" style="width:${pct}%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span>Progress</span>
+                  <span>${answeredInTopic}/${questions.length} (${pct}%)</span>
+                </div>
+              </div>
+              <button onclick="startTopicQuiz('${topic.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                <span>Start Practice</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderBuilderControls();
+    }
+
+    // =========================================================================
+    // RANDOM MIXED QUIZ BUILDER
+    // =========================================================================
+    function renderBuilderControls() {
+      const list = document.getElementById('builderTopicsList');
+      list.innerHTML = TOPICS.map(t => {
+        const checked = builderConfig.topics.includes(t.id);
+        return `
+          <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer transition-colors ${checked ? 'border-indigo-300 bg-indigo-50/70 dark:border-indigo-700 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBuilderTopic('${t.id}')" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 flex-1">${t.title}</span>
+            <span class="text-[11px] text-slate-400">${(QUESTION_BANKS[t.id] || []).length}</span>
+          </label>
+        `;
+      }).join('');
+
+      // Limit Buttons
+      document.querySelectorAll('.builder-limit-btn').forEach(btn => {
+        const val = parseInt(btn.dataset.limit, 10);
+        const active = builderConfig.limit === val;
+        btn.className = `builder-limit-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
+      });
+
+      // Type Buttons
+      document.querySelectorAll('.builder-type-btn').forEach(btn => {
+        const active = builderConfig.type === btn.dataset.type;
+        btn.className = `builder-type-btn px-2 py-2 rounded-xl text-xs font-semibold border transition-colors ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
+      });
+
+      // Mode Buttons
+      document.querySelectorAll('.builder-mode-btn').forEach(btn => {
+        const active = builderConfig.mode === btn.dataset.mode;
+        btn.className = `builder-mode-btn w-full text-left p-3 rounded-xl border transition-colors flex items-start gap-2.5 ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}`;
+      });
+
+      document.getElementById('scoringPresetSelect').value = builderConfig.scoring;
+
+      const pool = getFilteredPool();
+      document.getElementById('builderPoolCount').textContent = `${pool.length} questions available`;
+    }
+
+    function toggleBuilderTopic(topicId) {
+      if (builderConfig.topics.includes(topicId)) {
+        if (builderConfig.topics.length > 1) {
+          builderConfig.topics = builderConfig.topics.filter(id => id !== topicId);
+        }
+      } else {
+        builderConfig.topics.push(topicId);
+      }
+      renderBuilderControls();
+    }
+
+    function setBuilderOption(key, value) {
+      builderConfig[key] = value;
+      renderBuilderControls();
+    }
+
+    function getFilteredPool() {
+      return ALL_QUESTIONS.filter(q => {
+        if (!builderConfig.topics.includes(q.topic)) return false;
+        if (builderConfig.type !== 'all' && q.type !== builderConfig.type) return false;
+        return true;
+      });
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // START / RESUME QUIZ
+    // =========================================================================
+    function startTopicQuiz(topicId) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      const qs = QUESTION_BANKS[topicId] || [];
+      if (!qs.length) return;
+      createSession({
+        title: topic.title,
+        mode: 'practice',
+        scoring: 'ssc',
+        questionIds: qs.map(q => q.id)
+      });
+    }
+
+    function startMixedQuiz() {
+      const pool = getFilteredPool();
+      if (!pool.length) return;
+      const shuffled = shuffleArray(pool);
+      const selected = builderConfig.limit > 0 ? shuffled.slice(0, builderConfig.limit) : shuffled;
+      createSession({
+        title: `Mixed Quiz (${selected.length} Qs)`,
+        mode: builderConfig.mode,
+        scoring: builderConfig.scoring,
+        questionIds: selected.map(q => q.id)
+      });
+    }
+
+    function createSession({ title, mode, scoring, questionIds }) {
+      activeSession = {
+        title,
+        mode,
+        scoring,
+        questionIds,
+        answers: {},
+        bookmarks: {},
+        currentIndex: 0,
+        elapsedSeconds: 0,
+        startedAt: Date.now()
+      };
+      persistSession();
+      openQuizView();
+    }
+
+    function resumeSavedSession() {
+      const saved = getSavedSession();
+      if (!saved) return;
+      activeSession = saved;
+      openQuizView();
+    }
+
+    function discardSavedSession() {
+      clearSavedSession();
+      renderDashboard();
+    }
+
+    function openQuizView() {
+      showView('quizView');
+      document.getElementById('quizTitleLabel').textContent = activeSession.title;
+      document.getElementById('quizModeBadge').textContent = activeSession.mode === 'exam' ? 'Exam Mode' : 'Practice';
+      startTimer();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    // =========================================================================
+    // TIMER
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        if (!activeSession) return;
+        activeSession.elapsedSeconds += 1;
+        updateTimerText();
+        if (activeSession.elapsedSeconds % 5 === 0) persistSession();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60).toString().padStart(2, '0');
+      const s = (totalSec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerText() {
+      document.getElementById('quizTimerDisplay').textContent = formatTime(activeSession ? activeSession.elapsedSeconds : 0);
+    }
+
+    // =========================================================================
+    // AUTO-ADVANCE TOGGLE
+    // =========================================================================
+    function toggleAutoAdvance() {
+      autoAdvanceEnabled = !autoAdvanceEnabled;
+      localStorage.setItem(STORAGE_KEYS.AUTO_ADVANCE, String(autoAdvanceEnabled));
+      updateAutoAdvanceUI();
+    }
+
+    function updateAutoAdvanceUI() {
+      const btn = document.getElementById('autoAdvanceToggleBtn');
+      const state = document.getElementById('autoAdvanceState');
+      state.textContent = autoAdvanceEnabled ? 'ON' : 'OFF';
+      btn.className = autoAdvanceEnabled
+        ? 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-colors'
+        : 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors';
+    }
+
+    // =========================================================================
+    // QUESTION RENDERING & INTERACTION
+    // =========================================================================
+    function getCurrentQuestion() {
+      const qId = activeSession.questionIds[activeSession.currentIndex];
+      return QUESTION_MAP[qId];
+    }
+
+    function renderCurrentQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const idx = activeSession.currentIndex;
+      const total = activeSession.questionIds.length;
+      const selected = activeSession.answers[q.id];
+      const isPractice = activeSession.mode === 'practice';
+      const isBookmarked = !!activeSession.bookmarks[q.id];
+      const topicObj = TOPICS.find(t => t.id === q.topic);
+
+      document.getElementById('quizProgressLabel').textContent = `${idx + 1} / ${total}`;
+      document.getElementById('quizProgressBar').style.width = `${((idx + 1) / total) * 100}%`;
+      document.getElementById('qNumberPill').textContent = `Q${idx + 1}`;
+      document.getElementById('qTopicPill').textContent = topicObj ? topicObj.title : q.topic;
+      document.getElementById('qUpdatedPill').textContent = `Updated ${q.lastUpdated}`;
+
+      const typePill = document.getElementById('qTypePill');
+      typePill.textContent = q.type === 'dynamic' ? 'Dynamic' : 'Static';
+      typePill.className = q.type === 'dynamic'
+        ? 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+        : 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+
+      // Bookmark button state
+      const bmBtn = document.getElementById('bookmarkBtn');
+      bmBtn.className = isBookmarked
+        ? 'p-2 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-500 transition-colors'
+        : 'p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-400 transition-colors';
+      bmBtn.querySelector('svg').setAttribute('fill', isBookmarked ? 'currentColor' : 'none');
+
+      // Text & Optional Image
+      document.getElementById('questionText').textContent = q.question;
+      const imgWrap = document.getElementById('questionImageWrap');
+      if (q.image) {
+        document.getElementById('questionImage').src = q.image;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('optionsContainer');
+      optContainer.innerHTML = q.options.map((optText, i) => {
+        const isSelected = selected === i;
+        const isCorrectOpt = i === q.answer;
+        let classes = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100';
+        let badgeClasses = 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200';
+
+        if (isPractice && selected !== undefined) {
+          if (isCorrectOpt) {
+            classes = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+            badgeClasses = 'bg-emerald-500 text-white';
+          } else if (isSelected && !isCorrectOpt) {
+            classes = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+            badgeClasses = 'bg-rose-500 text-white';
+          }
+        } else if (!isPractice && isSelected) {
+          classes = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-100 ring-1 ring-indigo-600';
+          badgeClasses = 'bg-indigo-600 text-white';
+        }
+
+        return `
+          <button onclick="selectOption(${i})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ${classes}">
+            <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClasses}">
+              ${letters[i]}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug flex-1">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Learning Panel (Practice Mode after answering)
+      const panel = document.getElementById('learningPanel');
+      if (isPractice && selected !== undefined) {
+        document.getElementById('learningDescription').textContent = q.description;
+        document.getElementById('learningTrick').textContent = q.trick || '';
+        document.getElementById('learningTrickBox').classList.toggle('hidden', !q.trick);
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtnLabel').textContent = idx === total - 1 ? 'Submit' : 'Next';
+    }
+
+    function selectOption(optionIndex) {
+      clearTimeout(autoAdvanceTimeout);
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      activeSession.answers[q.id] = optionIndex;
+      saveTopicAnswerRecord(q.id, optionIndex === q.answer);
+      persistSession();
+      renderCurrentQuestion();
+      renderPalette();
+
+      // Auto-Advance if enabled and not on the last question
+      if (autoAdvanceEnabled && activeSession.currentIndex < activeSession.questionIds.length - 1) {
+        const delay = activeSession.mode === 'exam' ? 250 : 1100;
+        autoAdvanceTimeout = setTimeout(() => {
+          navigateQuestion(1);
+        }, delay);
+      }
+    }
+
+    function clearCurrentAnswer() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      delete activeSession.answers[q.id];
+      persistSession();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function toggleBookmarkCurrent() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (activeSession.bookmarks[q.id]) {
+        delete activeSession.bookmarks[q.id];
+      } else {
+        activeSession.bookmarks[q.id] = true;
+      }
+      persistSession();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function navigateQuestion(delta) {
+      clearTimeout(autoAdvanceTimeout);
+      if (!activeSession) return;
+      const nextIdx = activeSession.currentIndex + delta;
+      if (nextIdx >= activeSession.questionIds.length) {
+        submitQuiz();
+        return;
+      }
+      if (nextIdx < 0) return;
+      activeSession.currentIndex = nextIdx;
+      persistSession();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function jumpToQuestion(index) {
+      clearTimeout(autoAdvanceTimeout);
+      activeSession.currentIndex = index;
+      persistSession();
+      renderCurrentQuestion();
+      renderPalette();
+      toggleMobilePalette(false);
+    }
+
+    function saveAndExitQuiz() {
+      clearTimeout(autoAdvanceTimeout);
+      persistSession();
+      goDashboard();
+    }
+
+    // =========================================================================
+    // QUESTION PALETTE
+    // =========================================================================
+    function renderPalette() {
+      if (!activeSession) return;
+      const answeredCount = Object.keys(activeSession.answers).length;
+      const total = activeSession.questionIds.length;
+      document.getElementById('paletteAnsweredStats').textContent = `${answeredCount}/${total} Answered`;
+
+      const html = activeSession.questionIds.map((id, i) => {
+        const isCurrent = i === activeSession.currentIndex;
+        const isAnswered = activeSession.answers[id] !== undefined;
+        const isBookmarked = !!activeSession.bookmarks[id];
+
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (isAnswered) cls = 'bg-emerald-500 text-white';
+        if (isBookmarked) cls = 'bg-amber-400 text-slate-900';
+        if (isCurrent) cls += ' ring-2 ring-offset-2 ring-indigo-600 dark:ring-offset-slate-900';
+
+        return `<button onclick="jumpToQuestion(${i})" class="h-10 rounded-xl text-xs font-bold transition-all ${cls}">${i + 1}</button>`;
+      }).join('');
+
+      document.getElementById('desktopPaletteGrid').innerHTML = html;
+      document.getElementById('mobilePaletteGrid').innerHTML = html;
+    }
+
+    function toggleMobilePalette(show) {
+      document.getElementById('mobilePaletteModal').classList.toggle('hidden', !show);
+    }
+
+    // =========================================================================
+    // SWIPE LEFT / RIGHT & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function initSwipeHandlers() {
+      const card = document.getElementById('questionCard');
+      let startX = 0, startY = 0, tracking = false;
+
+      card.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      card.addEventListener('touchend', (e) => {
+        if (!tracking || !activeSession) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        // Only trigger if horizontal swipe clearly exceeds vertical scroll
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) navigateQuestion(1);   // Swipe Left -> Next
+          else navigateQuestion(-1);         // Swipe Right -> Prev
+        }
+      }, { passive: true });
+    }
+
+    function initKeyboardHandlers() {
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('quizView').classList.contains('hidden')) return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowRight') navigateQuestion(1);
+        else if (e.key === 'ArrowLeft') navigateQuestion(-1);
+        else if (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'f') toggleBookmarkCurrent();
+        else if (['1', '2', '3', '4'].includes(e.key)) {
+          selectOption(parseInt(e.key, 10) - 1);
+        } else if (['a', 'b', 'c', 'd'].includes(e.key.toLowerCase())) {
+          selectOption(['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase()));
+        }
+      });
+    }
+
+    // =========================================================================
+    // RESULTS & REVIEW
+    // =========================================================================
+    let lastCompletedSession = null;
+
+    function submitQuiz() {
+      stopTimer();
+      clearTimeout(autoAdvanceTimeout);
+      if (!activeSession) return;
+
+      lastCompletedSession = JSON.parse(JSON.stringify(activeSession));
+      clearSavedSession();
+      renderResults();
+      showView('resultsView');
+    }
+
+    function renderResults() {
+      const sess = lastCompletedSession;
+      const preset = SCORING_PRESETS[sess.scoring] || SCORING_PRESETS.ssc;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      sess.questionIds.forEach(id => {
+        const q = QUESTION_MAP[id];
+        const ans = sess.answers[id];
+        if (ans === undefined) skipped++;
+        else if (ans === q.answer) correct++;
+        else wrong++;
+      });
+
+      const attempted = correct + wrong;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const netScore = (correct * preset.correct) + (wrong * preset.wrong);
+
+      document.getElementById('resultsTitle').textContent = `${sess.title} — Completed`;
+      document.getElementById('resultsSubtitle').textContent = `Marking Scheme: ${preset.label}`;
+      document.getElementById('resNetScore').textContent = netScore.toFixed(2).replace(/\.00$/, '');
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resSkipped').textContent = skipped;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resTime').textContent = formatTime(sess.elapsedSeconds);
+
+      document.getElementById('retakeIncorrectBtn').classList.toggle('hidden', wrong === 0);
+      currentReviewFilter = 'all';
+      renderReviewList();
+    }
+
+    function setReviewFilter(filter) {
+      currentReviewFilter = filter;
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === currentReviewFilter;
+        btn.className = `review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'}`;
+      });
+
+      const sess = lastCompletedSession;
+      const letters = ['A', 'B', 'C', 'D'];
+      const items = sess.questionIds
+        .map((id, index) => ({ q: QUESTION_MAP[id], index, userAns: sess.answers[id], isBm: !!sess.bookmarks[id] }))
+        .filter(({ q, userAns, isBm }) => {
+          if (currentReviewFilter === 'correct') return userAns === q.answer;
+          if (currentReviewFilter === 'wrong') return userAns !== undefined && userAns !== q.answer;
+          if (currentReviewFilter === 'bookmarked') return isBm;
+          return true;
+        });
+
+      const container = document.getElementById('reviewListContainer');
+      if (!items.length) {
+        container.innerHTML = `<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">No questions match this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(({ q, index, userAns, isBm }) => {
+        const status = userAns === undefined
+          ? { label: 'Skipped', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }
+          : userAns === q.answer
+            ? { label: 'Correct', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' }
+            : { label: 'Incorrect', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' };
+
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-500">Q${index + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${status.cls}">${status.label}</span>
+                ${isBm ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">Bookmarked</span>` : ''}
+              </div>
+              <span class="text-[11px] text-slate-400">ID: ${q.id}</span>
+            </div>
+
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              ${q.options.map((opt, i) => {
+                let c = 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+                if (i === q.answer) c = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-semibold';
+                else if (i === userAns) c = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200';
+                return `<div class="px-3 py-2 rounded-xl border ${c}"><span class="font-bold mr-1.5">${letters[i]}.</span>${opt}</div>`;
+              }).join('')}
+            </div>
+
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+              <p><span class="font-bold text-slate-900 dark:text-white">Explanation:</span> ${q.description}</p>
+              ${q.trick ? `<p class="text-amber-800 dark:text-amber-300"><span class="font-bold">💡 Shortcut Trick:</span> ${q.trick}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retakeIncorrect() {
+      if (!lastCompletedSession) return;
+      const wrongIds = lastCompletedSession.questionIds.filter(id => {
+        const q = QUESTION_MAP[id];
+        const ans = lastCompletedSession.answers[id];
+        return ans !== undefined && ans !== q.answer;
+      });
+      if (!wrongIds.length) return;
+      createSession({
+        title: `Retry Incorrect (${wrongIds.length} Qs)`,
+        mode: 'practice',
+        scoring: lastCompletedSession.scoring,
+        questionIds: wrongIds
+      });
+    }
+
+    // =========================================================================
+    // CUSTOM CONFIRM MODAL
+    // =========================================================================
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    function confirmResetAllProgress() {
+      openConfirmModal(
+        'Reset All Progress?',
+        'This will clear your saved quiz session and topic progress stored in this browser.',
+        () => {
+          localStorage.removeItem(STORAGE_KEYS.STATS);
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+          activeSession = null;
+          renderDashboard();
+        }
+      );
+    }
+
+    // =========================================================================
+    // IMPORT / ADD JSON MODAL
+    // =========================================================================
+    function openImportModal() {
+      document.getElementById('importStatusMsg').classList.add('hidden');
+      document.getElementById('importModal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      document.getElementById('importModal').classList.add('hidden');
+    }
+
+    function showImportStatus(msg, isError = false) {
+      const el = document.getElementById('importStatusMsg');
+      el.textContent = msg;
+      el.className = isError
+        ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+        : 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      el.classList.remove('hidden');
+    }
+
+    function handleImportFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('importJsonTextarea').value = e.target.result;
+        showImportStatus(`Loaded "${file.name}". Click "Merge & Save" to import.`);
+      };
+      reader.readAsText(file);
+    }
+
+    function applyJsonImport() {
+      const raw = document.getElementById('importJsonTextarea').value.trim();
+      if (!raw) {
+        showImportStatus('Please paste JSON text or upload a .json file first.', true);
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          showImportStatus('Invalid format: JSON must be an array of question objects.', true);
+          return;
+        }
+        const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA)) || [];
+        const mergedMap = new Map();
+        existing.forEach(q => { if (q && q.id) mergedMap.set(q.id, q); });
+        parsed.forEach(q => { if (q && q.id && q.question && Array.isArray(q.options)) mergedMap.set(q.id, q); });
+
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_DATA, JSON.stringify(Array.from(mergedMap.values())));
+        rebuildDataStore();
+        renderDashboard();
+        showImportStatus(`Imported ${parsed.length} question(s)! Total bank: ${ALL_QUESTIONS.length} questions.`);
+      } catch (err) {
+        showImportStatus(`JSON Parse Error: ${err.message}`, true);
+      }
+    }
+
+    function resetImportedData() {
+      openConfirmModal(
+        'Reset to Default 94 Questions?',
+        'This will remove all custom imported JSON batches from localStorage and restore the default Appointments, Awards, and Indices sets.',
+        () => {
+          localStorage.removeItem(STORAGE_KEYS.CUSTOM_DATA);
+          rebuildDataStore();
+          renderDashboard();
+          closeImportModal();
+        }
+      );
+    }
+
+    // Boot App
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
