@@ -1927,6 +1927,17 @@
       el.classList.remove('hidden');
     }
 
+    function normalizeImportedQuestion(q) {
+      return {
+        ...q,
+        topic: q && q.topic ? q.topic : 'imported',
+        type: q && q.type === 'current' ? 'dynamic' : q && q.type ? q.type : 'static',
+        lastUpdated: q && q.lastUpdated ? q.lastUpdated : new Date().toISOString().slice(0, 7),
+        description: q && q.description !== undefined ? q.description : '',
+        trick: q && q.trick !== undefined ? q.trick : ''
+      };
+    }
+
     function handleImportFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1968,14 +1979,7 @@
       }
 
       const ids = new Set();
-      const questions = parsed.map(q => ({
-        ...q,
-        topic: q && q.topic ? q.topic : 'imported',
-        type: q && q.type ? q.type : 'static',
-        lastUpdated: q && q.lastUpdated ? q.lastUpdated : new Date().toISOString().slice(0, 7),
-        description: q && q.description !== undefined ? q.description : '',
-        trick: q && q.trick !== undefined ? q.trick : ''
-      }));
+      const questions = parsed.map(normalizeImportedQuestion);
       for (const q of questions) {
         if (!isValidQuestion(q)) {
           showImportStatus('Invalid question. Each question needs a safe ID and topic, text, 2–4 options, and a valid answer index.', true);
@@ -2033,14 +2037,7 @@
       }
 
       const ids = new Set();
-      const questions = parsed.map(q => ({
-        ...q,
-        topic: q && q.topic ? q.topic : 'imported',
-        type: q && q.type ? q.type : 'static',
-        lastUpdated: q && q.lastUpdated ? q.lastUpdated : new Date().toISOString().slice(0, 7),
-        description: q && q.description !== undefined ? q.description : '',
-        trick: q && q.trick !== undefined ? q.trick : ''
-      }));
+      const questions = parsed.map(normalizeImportedQuestion);
       for (const q of questions) {
         if (!isValidQuestion(q)) {
           showImportStatus('Invalid question. Each question needs a safe ID and topic, text, 2–4 options, and a valid answer index.', true);

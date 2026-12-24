@@ -83,3 +83,5 @@ Question objects use this format:
   }
 ]
 ```
+
+Imports that use `"type": "current"` are treated as `"dynamic"` questions.
