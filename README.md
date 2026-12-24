@@ -14,6 +14,15 @@ Local saves belong to this browser profile and website origin. They are not
 shared with other visitors and may be removed when browser site data is
 cleared.
 
+## Personal revision list
+
+While taking a quiz, use **Save for revision** on a question to add or remove
+that question from the browser's personal revision list. The **Saved for
+Revision** section on the dashboard shows the saved questions, their answers,
+and explanations. Start a practice quiz from that list or remove individual
+questions. This list persists in localStorage and is separate from the
+question import and quiz progress features.
+
 ## Publish questions globally
 
 1. Create a Supabase project.

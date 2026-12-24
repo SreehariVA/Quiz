@@ -43,6 +43,26 @@
       touch-action: pan-y;
       transition: transform 0.18s ease-out, opacity 0.18s ease-out;
     }
+    .swipe-card.question-enter-from-right {
+      animation: questionEnterFromRight 0.24s ease-out both;
+    }
+    .swipe-card.question-enter-from-left {
+      animation: questionEnterFromLeft 0.24s ease-out both;
+    }
+    @keyframes questionEnterFromRight {
+      from { opacity: 0.55; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes questionEnterFromLeft {
+      from { opacity: 0.55; transform: translateX(-24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .swipe-card.question-enter-from-right,
+      .swipe-card.question-enter-from-left {
+        animation-duration: 0.01ms;
+      }
+    }
     .fade-in {
       animation: fadeIn 0.22s ease-out;
     }
@@ -198,6 +218,23 @@
         </div>
       </div>
 
+      <!-- Questions saved by the user for revision -->
+      <section id="revisionQuestionsSection" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Saved for Revision</h2>
+            <p id="revisionQuestionsSummary" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Save questions while practicing to build your personal revision list.</p>
+          </div>
+          <button id="startSavedRevisionBtn" onclick="startSavedRevision()" class="hidden px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+            Revise Saved Questions
+          </button>
+        </div>
+        <div id="revisionQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+        <div id="revisionStatusMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+      </section>
+
       <!-- Random Mixed Quiz Builder -->
       <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-7 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -340,10 +377,18 @@
                 <span id="qTypePill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold">Dynamic</span>
                 <span id="qUpdatedPill" class="text-[11px] text-slate-400 font-medium hidden sm:inline">2026-12</span>
               </div>
-              <button id="bookmarkBtn" onclick="toggleBookmarkCurrent()" title="Bookmark question (B)" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-400 transition-colors">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="revisionSaveBtn" onclick="toggleRevisionSaveCurrent()" aria-label="Save question for revision" title="Save question for revision" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  <span id="revisionSaveLabel" class="hidden sm:inline">Save for revision</span>
+                </button>
+                <button id="bookmarkBtn" onclick="toggleBookmarkCurrent()" title="Mark in this quiz palette (B)" aria-label="Mark in this quiz palette" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-400 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                </button>
+              </div>
             </div>
+
+            <div id="revisionActionFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
 
             <!-- Question Text -->
             <h2 id="questionText" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
@@ -718,7 +763,8 @@
       SESSION: 'ssc_rrb_active_session_v1',
       STATS: 'ssc_rrb_topic_stats_v1',
       AUTO_ADVANCE: 'ssc_rrb_auto_advance_v1',
-      CUSTOM_DATA: 'ssc_rrb_custom_imported_data_v1'
+      CUSTOM_DATA: 'ssc_rrb_custom_imported_data_v1',
+      REVISION_QUESTIONS: 'ssc_rrb_revision_questions_v1'
     };
 
     const SUPABASE_CONFIG = {
@@ -934,6 +980,161 @@
       }
     }
 
+    function getRevisionQuestions() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.REVISION_QUESTIONS) || '[]');
+      if (!Array.isArray(saved)) throw new Error('Saved revision questions are not a valid list.');
+      if (saved.some(question => !isValidQuestion(question))) {
+        throw new Error('Some saved revision questions are invalid. Remove or replace the damaged saved data before continuing.');
+      }
+      return saved;
+    }
+
+    function showRevisionStatus(message, isError = false) {
+      const status = document.getElementById('revisionStatusMsg');
+      if (!status) return;
+      status.textContent = message;
+      status.className = isError
+        ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+        : 'text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      status.classList.remove('hidden');
+    }
+
+    function showRevisionFeedback(message, isError = false) {
+      const feedback = document.getElementById('revisionActionFeedback');
+      feedback.textContent = message;
+      feedback.className = isError
+        ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+        : 'text-xs font-semibold px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800';
+    }
+
+    function updateRevisionSaveButton(question) {
+      const button = document.getElementById('revisionSaveBtn');
+      const label = document.getElementById('revisionSaveLabel');
+      let isSaved = false;
+      try {
+        isSaved = getRevisionQuestions().some(saved => saved.id === question.id);
+      } catch (err) {
+        console.error('Could not check the saved revision list:', err);
+        showRevisionFeedback(`Could not check saved questions: ${err.message}`, true);
+      }
+      label.textContent = isSaved ? 'Saved for revision' : 'Save for revision';
+      button.title = isSaved ? 'Remove question from your revision list' : 'Save question for revision';
+      button.setAttribute('aria-label', button.title);
+      button.setAttribute('aria-pressed', String(isSaved));
+      button.className = isSaved
+        ? 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 dark:border-indigo-600 text-indigo-700 dark:text-indigo-200 text-xs font-semibold transition-colors'
+        : 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors';
+      button.querySelector('svg').setAttribute('fill', isSaved ? 'currentColor' : 'none');
+    }
+
+    function toggleRevisionSaveCurrent() {
+      const question = getCurrentQuestion();
+      if (!question) return;
+
+      try {
+        const saved = getRevisionQuestions();
+        const existingIndex = saved.findIndex(item => item.id === question.id);
+        if (existingIndex >= 0) {
+          saved.splice(existingIndex, 1);
+        } else {
+          saved.push(JSON.parse(JSON.stringify(question)));
+        }
+        localStorage.setItem(STORAGE_KEYS.REVISION_QUESTIONS, JSON.stringify(saved));
+        renderCurrentQuestion();
+        renderSavedRevisionQuestions();
+        showRevisionFeedback(existingIndex >= 0
+          ? 'Removed from your personal revision list.'
+          : 'Saved to your personal revision list.');
+      } catch (err) {
+        console.error('Could not update your revision list:', err);
+        showRevisionFeedback(`Could not save this question: ${err.message}`, true);
+      }
+    }
+
+    function renderSavedRevisionQuestions() {
+      const list = document.getElementById('revisionQuestionsList');
+      const summary = document.getElementById('revisionQuestionsSummary');
+      const startButton = document.getElementById('startSavedRevisionBtn');
+      if (!list || !summary || !startButton) return;
+
+      let questions;
+      try {
+        questions = getRevisionQuestions();
+      } catch (err) {
+        console.error('Could not render saved revision questions:', err);
+        summary.textContent = 'Your saved revision list could not be loaded.';
+        list.innerHTML = '';
+        startButton.classList.add('hidden');
+        showRevisionStatus(`Could not load saved questions: ${err.message}`, true);
+        return;
+      }
+
+      document.getElementById('revisionStatusMsg').classList.add('hidden');
+      summary.textContent = questions.length
+        ? `${questions.length} question(s) saved in your personal revision list.`
+        : 'Save questions while practicing to build your personal revision list.';
+      startButton.classList.toggle('hidden', questions.length === 0);
+
+      if (!questions.length) {
+        list.innerHTML = '<p class="text-sm text-slate-500 dark:text-slate-400 md:col-span-2">Your saved questions will appear here.</p>';
+        return;
+      }
+
+      list.innerHTML = questions.map(question => `
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">${escapeHtml(question.topic.replace(/_/g, ' '))} · ${escapeHtml(question.id)}</p>
+              <p class="mt-1 text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(question.question)}</p>
+            </div>
+            <button onclick="removeRevisionQuestion('${escapeHtml(question.id)}')" aria-label="Remove question from revision list" title="Remove from revision list" class="shrink-0 rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><span class="font-bold text-emerald-700 dark:text-emerald-400">Answer:</span> ${escapeHtml(question.options[question.answer])}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(question.description || 'No explanation provided.')}</p>
+        </article>
+      `).join('');
+    }
+
+    function removeRevisionQuestion(questionId) {
+      try {
+        const saved = getRevisionQuestions();
+        const remaining = saved.filter(question => question.id !== questionId);
+        if (remaining.length === saved.length) return;
+        localStorage.setItem(STORAGE_KEYS.REVISION_QUESTIONS, JSON.stringify(remaining));
+        rebuildDataStore();
+        renderDashboard();
+        updateLocalQuestionsStatus();
+        showRevisionStatus('Question removed from your revision list.');
+      } catch (err) {
+        console.error('Could not remove question from your revision list:', err);
+        showRevisionStatus(`Could not remove the saved question: ${err.message}`, true);
+      }
+    }
+
+    function startSavedRevision() {
+      let questions;
+      try {
+        questions = getRevisionQuestions();
+      } catch (err) {
+        console.error('Could not start saved-question revision:', err);
+        showRevisionStatus(`Could not load your saved questions: ${err.message}`, true);
+        return;
+      }
+      if (!questions.length) return;
+
+      questions.forEach(question => {
+        if (!QUESTION_MAP[question.id]) QUESTION_MAP[question.id] = question;
+      });
+      createSession({
+        title: `Saved Questions (${questions.length})`,
+        mode: 'practice',
+        scoring: 'ssc',
+        questionIds: questions.map(question => question.id)
+      });
+    }
+
     function initTheme() {
       const saved = localStorage.getItem(STORAGE_KEYS.THEME);
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -1084,6 +1285,7 @@
         `;
       }).join('');
 
+      renderSavedRevisionQuestions();
       renderBuilderControls();
     }
 
@@ -1284,6 +1486,7 @@
     function renderCurrentQuestion() {
       const q = getCurrentQuestion();
       if (!q) return;
+      document.getElementById('revisionActionFeedback').classList.add('hidden');
 
       const idx = activeSession.currentIndex;
       const total = activeSession.questionIds.length;
@@ -1310,6 +1513,7 @@
         ? 'p-2 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-500 transition-colors'
         : 'p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-slate-400 transition-colors';
       bmBtn.querySelector('svg').setAttribute('fill', isBookmarked ? 'currentColor' : 'none');
+      updateRevisionSaveButton(q);
 
       // Text & Optional Image
       document.getElementById('questionText').textContent = q.question;
@@ -1411,7 +1615,7 @@
       renderPalette();
     }
 
-    function navigateQuestion(delta) {
+    function navigateQuestion(delta, animate = false) {
       clearTimeout(autoAdvanceTimeout);
       if (!activeSession) return;
       const nextIdx = activeSession.currentIndex + delta;
@@ -1424,6 +1628,7 @@
       persistSession();
       renderCurrentQuestion();
       renderPalette();
+      if (animate) animateQuestionCard(delta);
     }
 
     function jumpToQuestion(index) {
@@ -1492,10 +1697,24 @@
         const dy = e.changedTouches[0].clientY - startY;
         // Only trigger if horizontal swipe clearly exceeds vertical scroll
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx < 0) navigateQuestion(1);   // Swipe Left -> Next
-          else navigateQuestion(-1);         // Swipe Right -> Prev
+          if (dx < 0) navigateQuestion(1, true);   // Swipe Left -> Next
+          else navigateQuestion(-1, true);         // Swipe Right -> Prev
         }
       }, { passive: true });
+    }
+
+    function animateQuestionCard(direction) {
+      const card = document.getElementById('questionCard');
+      const enterClass = direction > 0 ? 'question-enter-from-right' : 'question-enter-from-left';
+      card.classList.remove('question-enter-from-right', 'question-enter-from-left');
+      void card.offsetWidth;
+      card.classList.add(enterClass);
+      const handleAnimationEnd = event => {
+        if (event.target !== card) return;
+        card.classList.remove(enterClass);
+        card.removeEventListener('animationend', handleAnimationEnd);
+      };
+      card.addEventListener('animationend', handleAnimationEnd);
     }
 
     function initKeyboardHandlers() {
