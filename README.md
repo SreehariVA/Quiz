@@ -17,9 +17,9 @@ cleared.
 ## Personal revision list
 
 While taking a quiz, use **Save for revision** on a question to add or remove
-that question from the browser's personal revision list. The **Saved for
-Revision** section on the dashboard shows the saved questions, their answers,
-and explanations. Start a practice quiz from that list or remove individual
+that question from the browser's personal revision list. Open **Saved for
+Revision** from the dashboard to see saved questions, their answers, and
+explanations. Start a practice quiz from that section or remove individual
 questions. This list persists in localStorage and is separate from the
 question import and quiz progress features.
 
