@@ -477,10 +477,6 @@
       border: 1px solid rgba(var(--cyber-secondary-rgb), 0.26);
       border-radius: 50%;
       animation: cyber-cursor-spin 4.5s linear infinite;
-      animation-play-state: paused;
-    }
-    #cyberCursor.is-moving .cursor-orbit {
-      animation-play-state: running;
     }
     #cyberCursor .cursor-orbit::after {
       content: '';
@@ -543,10 +539,6 @@
       background: radial-gradient(circle, rgba(var(--cyber-primary-rgb), 0.62), rgba(var(--cyber-primary-rgb), 0.2) 48%, transparent 76%);
       box-shadow: 0 0 22px 8px rgba(var(--cyber-primary-rgb), 0.34);
       animation: cyber-cursor-glow 1.3s ease-in-out infinite alternate;
-      animation-play-state: paused;
-    }
-    #cyberCursor.is-moving[data-style="glow"]::before {
-      animation-play-state: running;
     }
     #cyberCursor[data-style="glow"]::after {
       top: 14px;

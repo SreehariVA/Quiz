@@ -10,19 +10,23 @@ and six distinct cursor effects, including a glowing orb and hologram diamond.
 These preferences are stored locally in the current browser and do not change
 the light theme. The custom cursor remains disabled on touch devices and
 respects the operating system's reduced-motion preference. Its movement is
-locked to the pointer, and orbit effects pause when the pointer stops.
+locked to the pointer, and orbit effects keep animating while the pointer is visible.
 
 ## Project structure
 
 - `index.html` contains the app layout and loads the classic scripts in order.
 - `assets/css/app.css` contains the shared and cyberpunk theme styles.
+- `assets/css/tailwind.css` is the generated production utility stylesheet.
+- `tailwind.config.cjs` and `assets/css/tailwind.input.css` configure its build.
 - `js/question-bank.js` contains built-in topics, questions, storage keys, and
   the optional Supabase connection settings.
 - `js/settings.js` manages local appearance preferences and cursor behavior.
 - `js/app.js` contains quiz state, navigation, rendering, and interaction logic.
 
-The app uses ordered classic scripts instead of JavaScript modules so existing
-inline event handlers and local `file://` testing continue to work.
+Install dependencies and generate the stylesheet with `npm install` and
+`npm run build:css`. Rebuild it after adding or changing Tailwind classes.
+The app loads the compiled CSS directly, and keeps ordered classic scripts so
+existing inline event handlers and local `file://` testing continue to work.
 
 ## Save questions for this browser
 

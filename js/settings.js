@@ -119,15 +119,11 @@ function initCyberCursor() {
   let frameRequested = false;
   let pointerX = 0;
   let pointerY = 0;
-  let movementTimeout = 0;
   const interactiveSelector = 'a, button, [role="button"], input, select, textarea, label';
   document.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
     const target = event.target instanceof Element ? event.target : null;
     cursor.classList.toggle('is-interactive', !!(target && target.closest(interactiveSelector)));
-    cursor.classList.add('is-moving');
-    window.clearTimeout(movementTimeout);
-    movementTimeout = window.setTimeout(() => cursor.classList.remove('is-moving'), 110);
     pointerX = event.clientX;
     pointerY = event.clientY;
     if (frameRequested) return;
@@ -140,8 +136,5 @@ function initCyberCursor() {
   }, { passive: true });
   document.addEventListener('pointerdown', () => cursor.classList.add('is-pressed'));
   document.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'));
-  document.addEventListener('pointerleave', () => {
-    window.clearTimeout(movementTimeout);
-    cursor.classList.remove('is-visible', 'is-pressed', 'is-interactive', 'is-moving');
-  });
+  document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible', 'is-pressed', 'is-interactive'));
 }
