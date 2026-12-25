@@ -218,22 +218,21 @@
         </div>
       </div>
 
-      <!-- Questions saved by the user for revision -->
-      <section id="revisionQuestionsSection" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-7 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Saved for Revision</h2>
-            <p id="revisionQuestionsSummary" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Save questions while practicing to build your personal revision list.</p>
-          </div>
-          <button id="startSavedRevisionBtn" onclick="startSavedRevision()" class="hidden px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
-            Revise Saved Questions
-          </button>
-        </div>
-        <div id="revisionQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <!-- Populated dynamically by JS -->
-        </div>
-        <div id="revisionStatusMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
-      </section>
+      <!-- Shortcut to the separate personal revision list -->
+      <button onclick="openSavedRevisionView()" class="w-full text-left rounded-3xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/70 dark:bg-indigo-950/30 p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-700 transition-all">
+        <span class="flex items-center justify-between gap-4">
+          <span class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            </span>
+            <span>
+              <span class="block text-lg font-bold text-slate-900 dark:text-white">Saved for Revision</span>
+              <span id="revisionQuestionsCount" class="block text-xs sm:text-sm text-slate-600 dark:text-slate-300">Open your personal list of saved questions.</span>
+            </span>
+          </span>
+          <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </button>
 
       <!-- Random Mixed Quiz Builder -->
       <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-5 sm:p-7 space-y-6">
@@ -327,7 +326,29 @@
       </div>
     </section>
 
-    <!-- ======================= VIEW 2: ACTIVE QUIZ ======================= -->
+    <!-- =================== VIEW 2: SAVED REVISION ======================= -->
+    <section id="revisionQuestionsView" class="hidden space-y-6 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Saved for Revision</h1>
+          <p id="revisionQuestionsSummary" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Save questions while practicing to build your personal revision list.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="goDashboard()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Back to Dashboard
+          </button>
+          <button id="startSavedRevisionBtn" onclick="startSavedRevision()" class="hidden px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+            Revise Saved Questions
+          </button>
+        </div>
+      </div>
+      <div id="revisionStatusMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+      <div id="revisionQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ======================= VIEW 3: ACTIVE QUIZ ======================= -->
     <section id="quizView" class="hidden space-y-4 fade-in">
       <!-- Compact Sticky Sub-Bar (Progress, Timer, Auto-Advance, Palette Toggle) -->
       <div class="sticky top-16 z-30 -mx-4 sm:mx-0 px-4 sm:px-5 py-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sm:rounded-2xl border-y sm:border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
@@ -1055,7 +1076,8 @@
       const list = document.getElementById('revisionQuestionsList');
       const summary = document.getElementById('revisionQuestionsSummary');
       const startButton = document.getElementById('startSavedRevisionBtn');
-      if (!list || !summary || !startButton) return;
+      const count = document.getElementById('revisionQuestionsCount');
+      if (!list || !summary || !startButton || !count) return;
 
       let questions;
       try {
@@ -1063,6 +1085,7 @@
       } catch (err) {
         console.error('Could not render saved revision questions:', err);
         summary.textContent = 'Your saved revision list could not be loaded.';
+        count.textContent = 'Your saved revision list could not be loaded.';
         list.innerHTML = '';
         startButton.classList.add('hidden');
         showRevisionStatus(`Could not load saved questions: ${err.message}`, true);
@@ -1073,6 +1096,9 @@
       summary.textContent = questions.length
         ? `${questions.length} question(s) saved in your personal revision list.`
         : 'Save questions while practicing to build your personal revision list.';
+      count.textContent = questions.length
+        ? `${questions.length} question(s) saved. Select to review or practice them.`
+        : 'No questions saved yet. Save a question during practice, then find it here.';
       startButton.classList.toggle('hidden', questions.length === 0);
 
       if (!questions.length) {
@@ -1105,6 +1131,7 @@
         localStorage.setItem(STORAGE_KEYS.REVISION_QUESTIONS, JSON.stringify(remaining));
         rebuildDataStore();
         renderDashboard();
+        showView('revisionQuestionsView');
         updateLocalQuestionsStatus();
         showRevisionStatus('Question removed from your revision list.');
       } catch (err) {
@@ -1188,7 +1215,7 @@
     // VIEW SWITCHING
     // =========================================================================
     function showView(viewId) {
-      ['dashboardView', 'quizView', 'resultsView'].forEach(id => {
+      ['dashboardView', 'revisionQuestionsView', 'quizView', 'resultsView'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== viewId);
       });
       const homeBtn = document.getElementById('headerHomeBtn');
@@ -1210,6 +1237,11 @@
       clearTimeout(autoAdvanceTimeout);
       renderDashboard();
       showView('dashboardView');
+    }
+
+    function openSavedRevisionView() {
+      renderSavedRevisionQuestions();
+      showView('revisionQuestionsView');
     }
 
     // =========================================================================
