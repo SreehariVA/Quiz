@@ -3,6 +3,27 @@
 SSC CGL and RRB GK practice site. It supports both personal question saves in
 the current browser and a shared Supabase question bank.
 
+## Appearance settings
+
+Open the appearance button in the header to choose one of six dark-mode styles
+and six distinct cursor effects, including a glowing orb and hologram diamond.
+These preferences are stored locally in the current browser and do not change
+the light theme. The custom cursor remains disabled on touch devices and
+respects the operating system's reduced-motion preference. Its movement is
+locked to the pointer, and orbit effects pause when the pointer stops.
+
+## Project structure
+
+- `index.html` contains the app layout and loads the classic scripts in order.
+- `assets/css/app.css` contains the shared and cyberpunk theme styles.
+- `js/question-bank.js` contains built-in topics, questions, storage keys, and
+  the optional Supabase connection settings.
+- `js/settings.js` manages local appearance preferences and cursor behavior.
+- `js/app.js` contains quiz state, navigation, rendering, and interaction logic.
+
+The app uses ordered classic scripts instead of JavaScript modules so existing
+inline event handlers and local `file://` testing continue to work.
+
 ## Save questions for this browser
 
 1. Select **Import JSON** and paste a JSON array or choose a `.json` file.
@@ -54,9 +75,9 @@ question import and quiz progress features.
      on public.questions for insert to anon with check (true);
    ```
 
-3. Configure `SUPABASE_CONFIG` in `index.html` with the project URL and its
-   public anon/publishable key. Never put a service-role or secret key in this
-   website.
+3. Configure `SUPABASE_CONFIG` in `js/question-bank.js` with the project URL
+   and its public anon/publishable key. Never put a service-role or secret key
+   in this website.
 4. Deploy the site. Shared questions load from Supabase for all visitors.
    Select **Publish Globally** to make an uploaded question set available to
    everyone. Existing IDs are left unchanged.
