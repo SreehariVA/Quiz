@@ -68,7 +68,7 @@
         </button>
 
         <!-- Dark / Light Mode Toggle -->
-        <button onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+        <button id="themeModeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
           <svg id="themeIconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -581,7 +581,7 @@
     </div>
   </div>
 
-  <!-- Dark-mode-only appearance preferences -->
+  <!-- Locally saved appearance preferences -->
   <div id="appearanceSettingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <button onclick="closeSettingsModal()" aria-label="Close settings" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></button>
     <section role="dialog" aria-modal="true" aria-labelledby="appearanceSettingsTitle" class="relative z-10 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl fade-in">
@@ -589,7 +589,7 @@
         <div>
           <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-cyan-300">Personalize</p>
           <h2 id="appearanceSettingsTitle" class="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">Appearance Settings</h2>
-          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Choose your dark-mode accent colors and pointer style.</p>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Choose a focused exam layout or customize the dark cyberpunk style.</p>
         </div>
         <button onclick="closeSettingsModal()" aria-label="Close settings" class="rounded-xl p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 6-12 12M6 6l12 12"/></svg>
@@ -597,6 +597,14 @@
       </div>
 
       <p id="settingsDarkModeHint" class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"></p>
+
+      <label class="mt-5 block space-y-2">
+        <span class="text-sm font-bold text-slate-800 dark:text-slate-100">Interface style</span>
+        <select id="appearancePresetSelect" onchange="updateAppearanceSettingsAvailability()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
+          <option value="cyberpunk">Cyberpunk</option>
+          <option value="exam">Exam Hall</option>
+        </select>
+      </label>
 
       <fieldset id="cyberSettingsFields" class="mt-5 space-y-5">
         <label class="block space-y-2">

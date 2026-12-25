@@ -5,17 +5,19 @@ the current browser and a shared Supabase question bank.
 
 ## Appearance settings
 
-Open the appearance button in the header to choose one of six dark-mode styles
-and six distinct cursor effects, including a glowing orb and hologram diamond.
-These preferences are stored locally in the current browser and do not change
-the light theme. The custom cursor remains disabled on touch devices and
-respects the operating system's reduced-motion preference. Its movement is
-locked to the pointer, and orbit effects keep animating while the pointer is visible.
+Open the appearance button in the header to select the provider-neutral Exam
+Hall practice preset or choose one of six dark-mode Cyberpunk palettes and six
+distinct cursor effects. Appearance preferences are saved locally in the
+current browser. Cyberpunk palettes and cursor effects apply only in dark
+mode; the Exam Hall style uses a neutral, high-contrast layout in either mode.
+The custom cursor remains disabled on touch devices and respects the operating
+system's reduced-motion preference. Its movement is locked to the pointer, and
+orbit effects keep animating while the pointer is visible.
 
 ## Project structure
 
 - `index.html` contains the app layout and loads the classic scripts in order.
-- `assets/css/app.css` contains the shared and cyberpunk theme styles.
+- `assets/css/app.css` contains shared, Cyberpunk, and Exam Hall theme styles.
 - `assets/css/tailwind.css` is the generated production utility stylesheet.
 - `tailwind.config.cjs` and `assets/css/tailwind.input.css` configure its build.
 - `js/question-bank.js` contains built-in topics, questions, storage keys, and
