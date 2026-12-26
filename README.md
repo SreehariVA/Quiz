@@ -10,6 +10,15 @@ Hall practice preset or choose one of six dark-mode Cyberpunk palettes and six
 distinct cursor effects. Appearance preferences are saved locally in the
 current browser. Cyberpunk palettes and cursor effects apply only in dark
 mode; the Exam Hall style uses a neutral, high-contrast layout in either mode.
+
+## Topic practice sessions
+
+Topic-wise practice saves answers, bookmarks, question order, and elapsed time
+in the current browser so an unfinished section can be resumed from its
+dashboard card. Completed topic results can be reviewed there, including the
+score and time. Use **Reset Section** on a topic card to clear that section's
+saved session, result, and progress. New practice and test sessions shuffle
+answer choices, and submitting either mode requires confirmation.
 The custom cursor remains disabled on touch devices and respects the operating
 system's reduced-motion preference. Its movement is locked to the pointer, and
 orbit effects keep animating while the pointer is visible.

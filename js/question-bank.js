@@ -139,6 +139,7 @@ const DEFAULT_QUESTION_BANKS = {
 const STORAGE_KEYS = {
   THEME: 'ssc_rrb_theme_v1',
   SESSION: 'ssc_rrb_active_session_v1',
+  TOPIC_SESSIONS: 'ssc_rrb_topic_sessions_v1',
   STATS: 'ssc_rrb_topic_stats_v1',
   AUTO_ADVANCE: 'ssc_rrb_auto_advance_v1',
   CUSTOM_DATA: 'ssc_rrb_custom_imported_data_v1',

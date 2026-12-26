@@ -422,6 +422,30 @@ function getSavedSession() {
 function persistSession() {
   if (activeSession) {
     localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(activeSession));
+    if (activeSession.topicId) {
+      const records = getTopicSessionRecords();
+      records[activeSession.topicId] = {
+        ...records[activeSession.topicId],
+        activeSession: JSON.parse(JSON.stringify(activeSession))
+      };
+      localStorage.setItem(STORAGE_KEYS.TOPIC_SESSIONS, JSON.stringify(records));
+    }
+  }
+}
+
+function getTopicSessionRecords() {
+  try {
+    const records = JSON.parse(localStorage.getItem(STORAGE_KEYS.TOPIC_SESSIONS) || '{}');
+    if (!records || typeof records !== 'object' || Array.isArray(records)) return {};
+    return Object.fromEntries(Object.entries(records)
+      .filter(([, record]) => record && typeof record === 'object' && !Array.isArray(record))
+      .map(([topicId, record]) => [topicId, {
+        activeSession: record.activeSession && typeof record.activeSession === 'object' ? record.activeSession : null,
+        lastResult: record.lastResult && Array.isArray(record.lastResult.questionIds) ? record.lastResult : null
+      }]));
+  } catch (error) {
+    console.warn('Could not read saved topic sessions:', error);
+    return {};
   }
 }
 
@@ -556,6 +580,17 @@ function renderDashboard() {
     const questions = QUESTION_BANKS[topic.id] || [];
     const answeredInTopic = questions.filter(q => stats[q.id]).length;
     const pct = questions.length ? Math.round((answeredInTopic / questions.length) * 100) : 0;
+    const savedTopic = getTopicSessionRecords()[topic.id] || {};
+    const savedPractice = savedTopic.activeSession
+      && Array.isArray(savedTopic.activeSession.questionIds)
+      && savedTopic.activeSession.questionIds.every(id => QUESTION_MAP[id])
+      ? savedTopic.activeSession
+      : null;
+    const lastResult = savedTopic.lastResult
+      && savedTopic.lastResult.questionIds.every(id => QUESTION_MAP[id])
+      ? savedTopic.lastResult
+      : null;
+    const lastSummary = lastResult ? lastResult.summary || getSessionSummary(lastResult) : null;
     const c = COLOR_MAP[topic.color] || COLOR_MAP.indigo;
     const isDynamic = topic.type === 'dynamic';
 
@@ -590,10 +625,15 @@ function renderDashboard() {
               <span>${answeredInTopic}/${questions.length} (${pct}%)</span>
             </div>
           </div>
-          <button onclick="startTopicQuiz('${topic.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
-            <span>Start Practice</span>
+          ${lastSummary ? `<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Last result: ${lastSummary.correct}/${lastResult.questionIds.length} correct · Score ${lastSummary.netScore} · ${formatTime(lastResult.elapsedSeconds || 0)}</p>` : ''}
+          <div class="grid ${lastResult ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+            <button onclick="startTopicQuiz('${topic.id}')" class="py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+            <span>${savedPractice ? 'Resume Practice' : 'Start Practice'}</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
           </button>
+            ${lastResult ? `<button onclick="reviewTopicResult('${topic.id}')" class="py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-50 dark:hover:bg-indigo-950/40">Review Result</button>` : ''}
+            <button onclick="confirmResetTopic('${topic.id}')" class="col-span-full py-2 rounded-xl border border-rose-200 dark:border-rose-900/70 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/30">Reset Section</button>
+          </div>
         </div>
       </div>
     `;
@@ -684,10 +724,22 @@ function startTopicQuiz(topicId) {
   const topic = TOPICS.find(t => t.id === topicId);
   const qs = QUESTION_BANKS[topicId] || [];
   if (!qs.length) return;
+  const saved = getTopicSessionRecords()[topicId];
+  if (saved && saved.activeSession) {
+    try {
+      activeSession = getResumableSession(saved.activeSession);
+      persistSession();
+      openQuizView();
+      return;
+    } catch (error) {
+      console.error('Could not resume the saved topic practice:', error);
+    }
+  }
   createSession({
     title: topic.title,
     mode: 'practice',
     scoring: 'ssc',
+    topicId,
     questionIds: qs.map(q => q.id)
   });
 }
@@ -705,14 +757,19 @@ function startMixedQuiz() {
   });
 }
 
-function createSession({ title, mode, scoring, questionIds }) {
+function createSession({ title, mode, scoring, questionIds, topicId = null }) {
   activeSession = {
     title,
     mode,
     scoring,
+    topicId,
     questionIds,
     answers: {},
     bookmarks: {},
+    optionOrder: Object.fromEntries(questionIds.map(id => [
+      id,
+      shuffleArray(QUESTION_MAP[id].options.map((_, index) => index))
+    ])),
     currentIndex: 0,
     elapsedSeconds: 0,
     startedAt: Date.now()
@@ -748,6 +805,16 @@ function getResumableSession(saved = getSavedSession()) {
   if (missing.length) {
     throw new Error(`This saved quiz references ${missing.length} question(s) that are not loaded. Reconnect and try again.`);
   }
+  session.optionOrder = session.optionOrder && typeof session.optionOrder === 'object' ? session.optionOrder : {};
+  session.questionIds.forEach(id => {
+    const options = QUESTION_MAP[id].options;
+    const order = session.optionOrder[id];
+    if (!Array.isArray(order) || order.length !== options.length
+      || new Set(order).size !== options.length
+      || order.some(index => !Number.isInteger(index) || index < 0 || index >= options.length)) {
+      session.optionOrder[id] = options.map((_, index) => index);
+    }
+  });
   return session;
 }
 
@@ -765,6 +832,19 @@ function resumeSavedSession() {
 }
 
 function discardSavedSession() {
+  const saved = getSavedSession();
+  if (activeSession && saved && activeSession.startedAt === saved.startedAt) {
+    stopTimer();
+    activeSession = null;
+  }
+  if (saved && saved.topicId) {
+    const records = getTopicSessionRecords();
+    if (records[saved.topicId]) {
+      records[saved.topicId].activeSession = null;
+      if (!records[saved.topicId].lastResult) delete records[saved.topicId];
+      localStorage.setItem(STORAGE_KEYS.TOPIC_SESSIONS, JSON.stringify(records));
+    }
+  }
   clearSavedSession();
   renderDashboard();
 }
@@ -842,6 +922,8 @@ function renderCurrentQuestion() {
   const total = activeSession.questionIds.length;
   const selected = activeSession.answers[q.id];
   const isPractice = activeSession.mode === 'practice';
+  const optionOrder = getSessionOptionOrder(activeSession, q);
+  const correctOptionIndex = optionOrder.indexOf(q.answer);
   const isBookmarked = !!activeSession.bookmarks[q.id];
   const topicObj = TOPICS.find(t => t.id === q.topic);
 
@@ -878,9 +960,10 @@ function renderCurrentQuestion() {
   // Options
   const letters = ['A', 'B', 'C', 'D'];
   const optContainer = document.getElementById('optionsContainer');
-  optContainer.innerHTML = q.options.map((optText, i) => {
+  optContainer.innerHTML = optionOrder.map((originalIndex, i) => {
+    const optText = q.options[originalIndex];
     const isSelected = selected === i;
-    const isCorrectOpt = i === q.answer;
+    const isCorrectOpt = i === correctOptionIndex;
     let classes = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100';
     let badgeClasses = 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200';
 
@@ -929,7 +1012,7 @@ function selectOption(optionIndex) {
   if (!q) return;
 
   activeSession.answers[q.id] = optionIndex;
-  saveTopicAnswerRecord(q.id, optionIndex === q.answer);
+  saveTopicAnswerRecord(q.id, optionIndex === getSessionOptionOrder(activeSession, q).indexOf(q.answer));
   persistSession();
   renderCurrentQuestion();
   renderPalette();
@@ -1070,6 +1153,7 @@ function animateQuestionCard(direction) {
 function initKeyboardHandlers() {
   document.addEventListener('keydown', (e) => {
     if (document.getElementById('quizView').classList.contains('hidden')) return;
+    if (!document.getElementById('confirmModal').classList.contains('hidden')) return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
 
     if (e.key === 'ArrowRight') navigateQuestion(1);
@@ -1089,32 +1173,71 @@ function initKeyboardHandlers() {
 let lastCompletedSession = null;
 
 function submitQuiz() {
+  if (!activeSession) return;
+  const answeredCount = Object.keys(activeSession.answers).length;
+  const skippedCount = activeSession.questionIds.length - answeredCount;
+  openConfirmModal(
+    'Submit this quiz?',
+    `${answeredCount} answered · ${skippedCount} unanswered. Confirm to finish and view your results, or cancel to continue.`,
+    completeQuizSubmission
+  );
+}
+
+function completeQuizSubmission() {
   stopTimer();
   clearTimeout(autoAdvanceTimeout);
-  if (!activeSession) return;
-
   lastCompletedSession = JSON.parse(JSON.stringify(activeSession));
+  lastCompletedSession.summary = getSessionSummary(lastCompletedSession);
+  if (activeSession.topicId) {
+    const records = getTopicSessionRecords();
+    records[activeSession.topicId] = {
+      ...records[activeSession.topicId],
+      activeSession: null,
+      lastResult: JSON.parse(JSON.stringify(lastCompletedSession))
+    };
+    localStorage.setItem(STORAGE_KEYS.TOPIC_SESSIONS, JSON.stringify(records));
+  }
   clearSavedSession();
   renderResults();
   showView('resultsView');
 }
 
+function getSessionOptionOrder(session, question) {
+  const order = session.optionOrder && session.optionOrder[question.id];
+  return Array.isArray(order) && order.length === question.options.length
+    ? order
+    : question.options.map((_, index) => index);
+}
+
+function getSessionCorrectAnswer(session, question) {
+  return getSessionOptionOrder(session, question).indexOf(question.answer);
+}
+
+function getSessionSummary(session) {
+  let correct = 0, wrong = 0, skipped = 0;
+  session.questionIds.forEach(id => {
+    const q = QUESTION_MAP[id];
+    const answer = session.answers[id];
+    if (answer === undefined) skipped++;
+    else if (answer === getSessionCorrectAnswer(session, q)) correct++;
+    else wrong++;
+  });
+  const preset = SCORING_PRESETS[session.scoring] || SCORING_PRESETS.ssc;
+  return {
+    correct,
+    wrong,
+    skipped,
+    netScore: (correct * preset.correct) + (wrong * preset.wrong)
+  };
+}
+
 function renderResults() {
   const sess = lastCompletedSession;
   const preset = SCORING_PRESETS[sess.scoring] || SCORING_PRESETS.ssc;
-  let correct = 0, wrong = 0, skipped = 0;
-
-  sess.questionIds.forEach(id => {
-    const q = QUESTION_MAP[id];
-    const ans = sess.answers[id];
-    if (ans === undefined) skipped++;
-    else if (ans === q.answer) correct++;
-    else wrong++;
-  });
+  const { correct, wrong, skipped, netScore } = sess.summary || getSessionSummary(sess);
 
   const attempted = correct + wrong;
   const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
-  const netScore = (correct * preset.correct) + (wrong * preset.wrong);
 
   document.getElementById('resultsTitle').textContent = `${sess.title} — Completed`;
   document.getElementById('resultsSubtitle').textContent = `Marking Scheme: ${preset.label}`;
@@ -1156,8 +1279,8 @@ function renderReviewList() {
   const items = sess.questionIds
     .map((id, index) => ({ q: QUESTION_MAP[id], index, userAns: sess.answers[id], isBm: !!sess.bookmarks[id] }))
     .filter(({ q, userAns, isBm }) => {
-      if (currentReviewFilter === 'correct') return userAns === q.answer;
-      if (currentReviewFilter === 'wrong') return userAns !== undefined && userAns !== q.answer;
+      if (currentReviewFilter === 'correct') return userAns === getSessionCorrectAnswer(sess, q);
+      if (currentReviewFilter === 'wrong') return userAns !== undefined && userAns !== getSessionCorrectAnswer(sess, q);
       if (currentReviewFilter === 'bookmarked') return isBm;
       return true;
     });
@@ -1171,7 +1294,7 @@ function renderReviewList() {
   container.innerHTML = items.map(({ q, index, userAns, isBm }) => {
     const status = userAns === undefined
       ? { label: 'Skipped', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }
-      : userAns === q.answer
+      : userAns === getSessionCorrectAnswer(sess, q)
         ? { label: 'Correct', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' }
         : { label: 'Incorrect', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' };
 
@@ -1189,9 +1312,10 @@ function renderReviewList() {
         <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(q.question)}</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
-          ${q.options.map((opt, i) => {
+          ${getSessionOptionOrder(sess, q).map((originalIndex, i) => {
+            const opt = q.options[originalIndex];
             let c = 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
-            if (i === q.answer) c = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-semibold';
+            if (i === getSessionCorrectAnswer(sess, q)) c = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-semibold';
             else if (i === userAns) c = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200';
             return `<div class="px-3 py-2 rounded-xl border ${c}"><span class="font-bold mr-1.5">${letters[i]}.</span>${escapeHtml(opt)}</div>`;
           }).join('')}
@@ -1211,7 +1335,7 @@ function retakeIncorrect() {
   const wrongIds = lastCompletedSession.questionIds.filter(id => {
     const q = QUESTION_MAP[id];
     const ans = lastCompletedSession.answers[id];
-    return ans !== undefined && ans !== q.answer;
+    return ans !== undefined && ans !== getSessionCorrectAnswer(lastCompletedSession, q);
   });
   if (!wrongIds.length) return;
   createSession({
@@ -1220,6 +1344,19 @@ function retakeIncorrect() {
     scoring: lastCompletedSession.scoring,
     questionIds: wrongIds
   });
+}
+
+function reviewTopicResult(topicId) {
+  const record = getTopicSessionRecords()[topicId];
+  if (!record || !record.lastResult) return;
+  try {
+    lastCompletedSession = getResumableSession(record.lastResult);
+    renderResults();
+    showView('resultsView');
+  } catch (error) {
+    console.error('Could not open the saved topic result:', error);
+    openConfirmModal('Saved result unavailable', error.message, () => {});
+  }
 }
 
 // =========================================================================
@@ -1245,11 +1382,40 @@ document.getElementById('confirmModalActionBtn').addEventListener('click', () =>
 function confirmResetAllProgress() {
   openConfirmModal(
     'Reset All Progress?',
-    'This will clear your saved quiz session and topic progress stored in this browser.',
+    'This will clear saved quiz sessions, section history, and topic progress stored in this browser.',
     () => {
       localStorage.removeItem(STORAGE_KEYS.STATS);
       localStorage.removeItem(STORAGE_KEYS.SESSION);
+      localStorage.removeItem(STORAGE_KEYS.TOPIC_SESSIONS);
       activeSession = null;
+      stopTimer();
+      renderDashboard();
+    }
+  );
+}
+
+function confirmResetTopic(topicId) {
+  const topic = TOPICS.find(item => item.id === topicId);
+  if (!topic) return;
+  openConfirmModal(
+    `Reset ${topic.title}?`,
+    "This clears this section's saved answers, bookmarks, time, result history, and progress. You can start the section again from scratch.",
+    () => {
+      const questionIds = new Set((QUESTION_BANKS[topicId] || []).map(question => question.id));
+      const stats = getTopicStats();
+      questionIds.forEach(id => delete stats[id]);
+      localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(stats));
+
+      const records = getTopicSessionRecords();
+      delete records[topicId];
+      localStorage.setItem(STORAGE_KEYS.TOPIC_SESSIONS, JSON.stringify(records));
+
+      if (activeSession && activeSession.topicId === topicId) {
+        stopTimer();
+        activeSession = null;
+      }
+      const savedSession = getSavedSession();
+      if (savedSession && savedSession.topicId === topicId) clearSavedSession();
       renderDashboard();
     }
   );
